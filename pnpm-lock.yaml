@@ -27,8 +27,8 @@ importers:
         specifier: ^2.0.0
         version: 2.1.1(next@16.4.6(@babel/core@7.29.16(supports-color@7.2.0))(@playwright/test@1.65.1)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       a5-js:
-        specifier: ^0.10.0
-        version: 0.10.1
+        specifier: ^1.0.0
+        version: 1.0.0
       glyphcss:
         specifier: ^0.3.0
         version: 0.3.4
@@ -1343,8 +1343,8 @@ packages:
       maplibre-gl:
         optional: true
 
-  a5-js@0.10.1:
-    resolution: {integrity: sha512-UeTPtqZzXpDBLX0sm9GaUXArwHntBGQ9M1Bh7rB/wjibQEOmvaq5amgJKc4xf0A9GO9JgFhHRvlvdCeiav2+/g==}
+  a5-js@1.0.0:
+    resolution: {integrity: sha512-32CLrp3WpIkETZVVLuBB0zHK1eICxQkKtgUN433F/0MfgEnr3BqIoFXshmthoL+ECwNrUHfL3JG/0tpM7h6awQ==}
 
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -4176,7 +4176,7 @@ snapshots:
     optionalDependencies:
       maplibre-gl: 6.20.0(@types/react@19.3.3)(react@19.3.1)
 
-  a5-js@0.10.1: {}
+  a5-js@1.0.0: {}
 
   acorn-jsx@5.3.2(acorn@8.19.0):
     dependencies:
