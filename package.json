@@ -19,7 +19,7 @@
     "@types/mdx": "^2.0.14",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "a5-js": "^0.10.0",
+    "a5-js": "^1.0.0",
     "glyphcss": "^0.3.0",
     "jose": "^6.2.3",
     "maplibre-gl": "^6.4.1",
