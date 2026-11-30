@@ -30,7 +30,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
-          version: 10.34.5
+          version: 10.34.9
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -90,7 +90,7 @@ jobs:
       # GITHUB_TOKEN cannot raise the pull_request event that runs required
       # checks. Use the registry bot so the generated pull request can pass.
       - name: Create bot token
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: token
         with:
           client-id: ${{ secrets.REGISTRY_BOT_APP_CLIENT_ID }}
