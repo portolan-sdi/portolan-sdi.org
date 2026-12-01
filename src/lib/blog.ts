@@ -51,11 +51,12 @@ export const POSTS: BlogPost[] = [
   {
     slug: "ecosystem-round-up-november-2026",
     title: "Portolan Ecosystem Round-Up",
-    subtitle: "November 2025",
+    subtitle: "November 2026",
     date: "2026-12-01",
     author: "Chris Holmes",
     authorUrl: "https://9eo.org/",
     image: "/video/roundup-pergamino.webp",
+    imagePosition: "left top",
     summary:
       "Three months after launch, the Portolan registry holds 104 catalogs and 7,100 collections. A round-up of the new data, software, writing, and talks across the ecosystem.",
   },
