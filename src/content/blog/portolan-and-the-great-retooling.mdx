@@ -1,30 +1,22 @@
-import { PostFigure } from "@/components/blog/post-figure";
+import { PostLoopFigure } from "@/components/blog/post-loop-figure";
 
 In his [keynote](https://www.youtube.com/watch?v=hjusAsvFs0Y) at the recent Cloud-Native Geospatial Forum in Utah, Ian Schuler (CEO of Development Seed) talked about what he calls "the Great Retooling." In a nutshell, this consists of two things. First, that cloud-native geospatial is becoming the way of publishing and using geospatial data; and second, that publishers who can’t figure out how to take advantage of this shift are quickly going to get left behind.
 
 One of the main barriers to this shift, though, is that cloud-native geospatial tools aren’t always the most approachable. It’s easy to get lost in all of the specs and tools and quirks of implementation – what’s the best spatial sorting approach for my GeoParquet? Should my stack include STAC? What even is a Zarr? As a consequence, the benefits of cloud-native geo are still restricted to a few “early adopters”:
 
-<PostFigure
+<PostLoopFigure
   n={1}
-  src="/img/blog/retooling-adoption-curve-cng.webp"
-  alt="A technology adoption curve split into an early market and a mainstream market, with a gap between them. The early market holds the innovators at 2.5% and the early adopters at 13.5%. A marker labeled CNG today sits on the early adopters. The mainstream market holds the early majority at 34%, the late majority at 34%, and the laggards at 16%."
+  webm="/video/retooling-adoption-curve.webm"
+  mp4="/video/retooling-adoption-curve.mp4"
+  poster="/video/retooling-adoption-curve.webp"
   ratio="1600 / 578"
-  href="https://cholmes.github.io/cng-2026-portolan-lightning-talk/"
-  caption="Cloud-native geospatial today, from Chris Holmes's lightning talk at CNG Forum 2026."
+  caption="From Chris Holmes's lightning talk at CNG Forum 2026."
+  description="A technology adoption curve split into an early market and a mainstream market, with a gap between them. The early market holds the innovators at 2.5% and the early adopters at 13.5%, and a marker labeled CNG today points at the early adopters. The marker fades out. Blue then fills the early majority and the late majority, 34% each, and the Portolan logo appears over them. The laggards, at 16%, stay gray."
 />
 
 If we believe cloud-native geo should become the default way of publishing geospatial data (and we do!), we have to make the process of this “Great Retooling” easier. We have to take what Jason Gilman describes as this “pile of mostly inaccessible technologies with lots of sharp edges” and turn it into a set of sensible, approachable norms that most geospatial professionals can implement on their own.
 
 This (if you haven’t guessed by now) is the goal of Portolan. We want to give clear, pragmatic guidance on what we think are the “best” ways to do cloud-native geo so that people who aren’t experts in every little quirk of the tech can still get the benefits. Our recommendations are based on the collective wisdom of people who have spent a lot of time wrestling with data, backed with tooling that makes it possible for geospatial professionals to implement cloud-native best practices without having to have, say, PhD-level understanding of GeoParquet’s internals.
-
-<PostFigure
-  n={2}
-  src="/img/blog/retooling-adoption-curve-portolan.webp"
-  alt="The same adoption curve. The early majority and the late majority are filled in one blue block labeled Portolan, with the Portolan logo."
-  ratio="1600 / 578"
-  href="https://cholmes.github.io/cng-2026-portolan-lightning-talk/"
-  caption="Where Portolan aims to take cloud-native geospatial, from the same talk."
-/>
 
 This isn’t for everyone, obviously. There will still be users who have unusual applications that need to be fine-tuned in ways that are outside the bounds of the [Portolan spec](https://github.com/portolan-sdi/portolan-spec). That’s okay! Our aim isn’t to cover every possible use case. Instead, we want to cover the 90% of users who have applications that don’t require them to reinvent the wheel and who will benefit a lot from, say, swapping their cumbersome, hand-rolled GeoServer instance in favor of a static STAC catalog in an S3 bucket. (And for the few people who can't adopt everything in the Portolan spec, we still think they'll benefit from the parts in it).
 
