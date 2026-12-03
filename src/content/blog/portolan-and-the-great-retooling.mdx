@@ -1,11 +1,21 @@
+import { PostFigure } from "@/components/blog/post-figure";
 import { PostLoopFigure } from "@/components/blog/post-loop-figure";
 
 In his [keynote](https://www.youtube.com/watch?v=hjusAsvFs0Y) at the recent Cloud-Native Geospatial Forum in Utah, Ian Schuler (CEO of Development Seed) talked about what he calls "the Great Retooling." In a nutshell, this consists of two things. First, that cloud-native geospatial is becoming the way of publishing and using geospatial data; and second, that publishers who can’t figure out how to take advantage of this shift are quickly going to get left behind.
 
+<PostFigure
+  n={1}
+  src="/img/blog/retooling-keynote-shout-out.webp"
+  alt="A frame from the CNG Forum 2026 keynote by Ian Schuler. His slide shows three project pages: the Portolan homepage, eoAPI, and tacoTIFF. Ian speaks at a podium in an inset."
+  ratio="1600 / 900"
+  href="https://www.youtube.com/watch?v=hjusAsvFs0Y"
+  caption="Ian gives Portolan a shout-out as one of the tools that’s making the “Great Retooling” easier."
+/>
+
 One of the main barriers to this shift, though, is that cloud-native geospatial tools aren’t always the most approachable. It’s easy to get lost in all of the specs and tools and quirks of implementation – what’s the best spatial sorting approach for my GeoParquet? Should my stack include STAC? What even is a Zarr? As a consequence, the benefits of cloud-native geo are still restricted to a few “early adopters”:
 
 <PostLoopFigure
-  n={1}
+  n={2}
   webm="/video/retooling-adoption-curve.webm"
   mp4="/video/retooling-adoption-curve.mp4"
   poster="/video/retooling-adoption-curve.webp"
@@ -21,7 +31,10 @@ This (if you haven’t guessed by now) is the goal of Portolan. We want to give 
 
 {/* The list of four organizations is a noun series, not a verb tricolon. */}
 {/* vale off */}
-This isn’t for everyone, obviously. There will still be users who have unusual applications that need to be fine-tuned in ways that are outside the bounds of the [Portolan spec](https://github.com/portolan-sdi/portolan-spec). That’s okay! Our aim isn’t to cover every possible use case. Instead, we want to cover the 90% of users – like Planet, the Lincoln Institute, the European Commission, or the Humanitarian Data Exchange – who have applications that don’t require them to reinvent the wheel and who will benefit a lot from, say, swapping their cumbersome, hand-rolled GeoServer instance in favor of a static STAC catalog in an S3 bucket. (And for the few people who can't adopt everything in the Portolan spec, we still think they'll benefit from the parts in it).
+This isn’t for everyone, obviously. There will still be users who have unusual applications that need to be fine-tuned in ways that are outside the bounds of the [Portolan spec](https://github.com/portolan-sdi/portolan-spec). That’s okay! Our aim isn’t to cover every possible use case. Instead, we want to cover the 90% of users – like Planet, the Lincoln Institute, the European Commission, or the Humanitarian Data Exchange – who have applications that don’t require them to reinvent the wheel and who will benefit a lot from, say, swapping their cumbersome, self-hosted GeoServer instance for cloud-native files and a static STAC catalog in an S3 bucket. (And for the few people who can't adopt everything in the Portolan spec, we still think they'll benefit from the parts in it).
 {/* vale on */}
 
-Speaking about the “Great Retooling” on the [MapScaping podcast](https://mapscaping.com/podcast/the-great-retooling/), Ian said that “The set of people around the world who could benefit from this is much greater than the number of people who are using it right now, because it's hard to work with.” With Portolan, we’re trying to reach those people and make it way, way easier to get the benefits of cloud-native geo and make the world’s information more accessible.
+{/* The author chose the phrase "close that gap". */}
+{/* vale off */}
+As Ian put it at the forum, “There are billions of decisions being made every day that could benefit from better information about the earth, and most of them are made without that information because it's really hard to work with.” With Portolan, we’re trying to close that gap and make it way, way easier to get the benefits of cloud-native geo and make the world’s information more accessible.
+{/* vale on */}
