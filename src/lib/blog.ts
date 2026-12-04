@@ -49,6 +49,17 @@ export interface BlogPost {
 /** Newest first. The index renders this order as written. */
 export const POSTS: BlogPost[] = [
   {
+    slug: "portolan-and-the-great-retooling",
+    title: "Portolan and the Great Retooling",
+    date: "2026-12-03",
+    author: "Nissim Lebovits",
+    authorUrl: "https://nlebovits.github.io/",
+    image: "/img/blog/retooling-adoption-curve-portolan.webp",
+    imagePosition: "center",
+    summary:
+      "Cloud-native geospatial is becoming the way to publish and use geospatial data, but its tools are hard to approach. Portolan turns them into clear norms that most geospatial professionals can follow on their own.",
+  },
+  {
     slug: "ecosystem-round-up-november-2026",
     title: "Portolan Ecosystem Round-Up",
     subtitle: "November 2026",
