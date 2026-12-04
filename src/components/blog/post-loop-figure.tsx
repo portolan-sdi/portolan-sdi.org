@@ -36,11 +36,6 @@ interface PostLoopFigureProps {
   ratio: string;
   /** A text equivalent of the recording, for readers who cannot see it. */
   description: string;
-  /**
-   * Take the whole page column from 1024px, as PostFigure does. The caption
-   * then sits under the frame. A case study ignores it.
-   */
-  wide?: boolean;
 }
 
 export function PostLoopFigure({
@@ -51,7 +46,6 @@ export function PostLoopFigure({
   poster,
   ratio,
   description,
-  wide = false,
 }: PostLoopFigureProps) {
   const t = useTranslations("blog");
   const tDemo = useTranslations("demo");
@@ -95,11 +89,7 @@ export function PostLoopFigure({
   }, []);
 
   return (
-    <figure
-      ref={figureRef}
-      dir="ltr"
-      className={`post-figure my-10${wide ? " post-figure-wide" : ""}`}
-    >
+    <figure ref={figureRef} dir="ltr" className="post-figure my-10">
       <div className="post-media-frame relative overflow-hidden border border-p-line bg-p-paper">
         <video
           ref={videoRef}
