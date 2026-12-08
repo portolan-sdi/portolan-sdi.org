@@ -1,7 +1,7 @@
 import { PostFigure } from "@/components/blog/post-figure";
 import { PostLoopFigure } from "@/components/blog/post-loop-figure";
 
-In my [Personal Introduction to Portolan](https://9eo.org/blog/a-personal-introduction-to-portolan/) I wrote about how we might finally realize the vision of Spatial Data Infrastructure (SDI). In this post I want to go a good bit deeper on why I believe that, and on what a better spatial data infrastructure actually looks like. My short version: the policy side of SDI has largely done its job, and the technology side hasn't. So most of this post is about the technology - a set of dimensions I think we should hold it to, and a look at how AI could change the way people use an SDI altogether. In a future post I'll share how I think we can go beyond the original vision, to a complete ecosystem that supports better decisions for our planet, one that decision-makers can actually use.
+In my [Personal Introduction to Portolan](https://9eo.org/blog/a-personal-introduction-to-portolan/) I wrote about how we might finally realize the vision of Spatial Data Infrastructure (SDI). In this post I want to go a good bit deeper on why I believe that, and on what a better spatial data infrastructure actually looks like. My short version: the policy side of SDI has largely done its job, and the technology side hasn't. So most of this post is about the technology - a set of dimensions I think we should hold it to, and a look at how AI could change the way people use an SDI altogether. In a future post I'll share how I think we can go beyond the original vision. The goal is a complete ecosystem that supports better decisions for our planet, one that decision-makers can actually use.
 
 ## The state of spatial data infrastructure
 
@@ -9,7 +9,7 @@ First, a definition, so we're all on the same page. There's 25+ years of academi
 
 > An SDI is a coordinated series of agreements on technology standards, institutional arrangements, and policies that enable the discovery and use of geospatial information by users and for purposes other than those it was created for.
 
-The vision of an SDI has always been compelling to me: make it easy to find and use all kinds of geospatial information. Start with government data, but ideally include NGOs and companies as well. Not all of the data would need to be open, but all of it would be easy to find, and once found it would be interoperable and easy to use.
+The vision of an SDI has always been compelling to me: make it easy to find and use all kinds of geospatial information. Start with government data, but ideally include NGOs and companies as well. Not all of the data would need to be open, but all of it would be easy to find. Once found, it would be interoperable and easy to use.
 
 In retrospect the heyday of the SDI movement was around 2005 to 2010. After years of advocacy by the early SDI pioneers there were many national initiatives, and in 2007 the INSPIRE directive was signed into law to build a truly pan-European SDI. I still love the ambition of INSPIRE. Every level of government would share environmental data in a standard way, to 'facilitate public access to spatial information across Europe and assist in policy-making across boundaries' (from the [INSPIRE knowledge base](https://knowledge-base.inspire.ec.europa.eu/overview_en)).
 
@@ -24,11 +24,11 @@ In retrospect the heyday of the SDI movement was around 2005 to 2010. After year
 
 Europe invested deeply in INSPIRE, including years of work on harmonized schemas so that data from diverse sources could be queried consistently. But the results fell far short of the vision, and I believe that's mostly a failure of those of us on the technology side.
 
-There have always been two complementary thrusts in building an SDI. The 'softer' side is the policies, laws, incentives, and budgets to share spatial data. The 'harder' side is all the technology that makes it happen. On the softer side INSPIRE was incredibly successful. It became European-wide law, and it led to a cultural shift in how data is shared. Geographic data in Europe used to be mostly behind paywalls, under restrictive licenses, or not available at all, and INSPIRE pushed many member states toward open data.
+There have always been two complementary thrusts in building an SDI. The 'softer' side is the policies, laws, incentives, and budgets to share spatial data. The 'harder' side is all the technology that makes it happen. On the softer side INSPIRE was incredibly successful. It became European-wide law, and it led to a cultural shift in how data is shared. Geographic data in Europe used to be mostly behind paywalls or under restrictive licenses, when it was available at all. INSPIRE pushed many member states toward open data.
 
 The harder side is where it fell down. The goal was that every government organization, down to small municipalities, would share its data using the INSPIRE standards. (I don't mean to pick on INSPIRE - it was the most fully executed of any of these efforts.) In practice the only ones to implement it were the best-funded agencies, mostly national ones, that were already the most devoted to geospatial information. The up-front investment was large, and keeping the servers and databases running took specialized IT skills that most government organizations just didn't have. The [long tail](https://en.wikipedia.org/wiki/Long_tail) of small organizations sharing data was too expensive and too hard to reach, so the actual availability of interoperable data never got anywhere close to the vision.
 
-{/* Vale reads the italic _are_ as empty emphasis. The author stresses it to
+{/* Vale reads the italic verb as empty emphasis. The author stresses it to
     concede a point against the paragraph before, so it stays. */}
 {/* vale off */}
 There's a whole other (too long) post in all the reasons it didn't work out, so I'll skip it for now. And there _are_ some great national spatial data infrastructures. Since moving to the Netherlands I've been really impressed by [PDOK](https://www.pdok.nl/), and by all the tech and policy that make it work, and a few other countries have very nice infrastructures too. But even the best don't feel like many diverse providers working together to build something bigger than the sum of its parts, the way the web or Wikipedia does. I believe an SDI can feel like that: not just a government mandate, but a shared infrastructure where companies and NGOs publish interesting geospatial data too.
@@ -49,7 +49,11 @@ So the softer side of SDI has made good progress, even if the technology to supp
 Sticks only work if complying with them is realistic. A law can require every municipality to publish its data, but if that means standing up databases and web servers and keeping them running and scaling, most of them can't do it, whatever the law says. That's exactly what happened with INSPIRE - the sub-national agencies with a handful of GIS people just couldn't. If publishing were cheap and easy, they could actually meet the mandate.
 {/* vale on */}
 
+{/* Vale reads the list of tools as a rhetorical tricolon. They are three real
+    kinds of tool, and the author wrote this paragraph, so it stays. */}
+{/* vale off */}
 The carrots are the concrete advantages that come when data is published on an SDI. Today they usually amount to a new web portal that gets a few views and downloads. Instead they should include instant integration into tools people _want_ to use, like nice browser and mobile experiences, desktop GIS, and mainstream apps. When a transit agency publishes its data as [GTFS](https://gtfs.org/), its routes show up in Google Maps and in transit apps like [Transit](https://transitapp.com/) and [Moovit](https://moovitapp.com/), where riders already are. That gives agencies a reason to publish even where no law requires it. They get positive feedback from their constituents and stakeholders when the newly published data actually gets used.
+{/* vale on */}
 
 So I'd like to propose a few dimensions to evaluate SDI technology on. Each one is something the technology side can do to make mandates easier to meet, or to give publishers more back for their effort.
 
@@ -77,7 +81,7 @@ Closely related is the cost of operations. Today, if you publish data and it get
 
 ### Versioned and backed up
 
-Most data you get from an SDI is a snapshot of the current state of things, with often no way to retrieve an older version. Worse, whole datasets sometimes just disappear, often because politicians or officials realize that open data can be used against them. Some advanced SDIs can version data, but it's not built in. A better SDI would publish full version history as a matter of course, and would make it easy for others to back up or mirror official data.
+Most data you get from an SDI is a snapshot of the current state of things, with often no way to retrieve an older version. Worse, whole datasets sometimes just disappear, often because politicians or officials realize that open data can be used against them. Some advanced SDIs can version data, but it's not built in. A better SDI would publish full version history by default, and would make it easy for others to back up or mirror official data.
 
 ### AI-ready
 
@@ -85,7 +89,7 @@ This one is new, but it's clear that a modern SDI should be very easy for agents
 
 ### Sovereign
 
-The other dimension that has grown in importance is sovereignty. The European Union is leading the way here with its [tech sovereignty package](https://digital-strategy.ec.europa.eu/en/policies/eu-tech-sovereignty), but many others increasingly want full control of their digital infrastructure. For an SDI this has two parts: the data should be stored in data centers within the country's borders, and the software, from the operating system all the way to end-user applications, shouldn't be controlled by foreign vendors.
+The other dimension that has grown in importance is sovereignty. The European Union is leading the way here with its [tech sovereignty package](https://digital-strategy.ec.europa.eu/en/policies/eu-tech-sovereignty), but many others increasingly want full control of their digital infrastructure. For an SDI this has two parts. The data should be stored in data centers within the country's borders. And the software, from the operating system all the way to end-user applications, shouldn't be controlled by foreign vendors.
 
 ## Upgrading the SDI user experience
 
@@ -133,7 +137,7 @@ But I believe the even bigger shift is that people will simply talk to the spati
 
 I was just asking questions I was curious about, and it answered them, and made interactive graphics and charts to illustrate the answers too. More than that, it supplied context and interpretation. All of it worked because the agent could run spatial SQL queries directly against GeoParquet files. It was like having my own personal spatial analyst.
 
-Lots of people could benefit from spatial insights but don't have a GIS department to call on, or weeks to wait for an answer. Giving AI agents the data and tools they need for spatial analysis could make this data useful to far more people, letting them ask the questions they care about. And with a modern SDI in place, the answers will come from official government sources, not from whatever Wikipedia articles and web pages the agent happens to find. We just need to get the data into formats agents can easily access.
+Lots of people could benefit from spatial insights but don't have a GIS department to call on, or weeks to wait for an answer. Giving AI agents the data and tools they need for spatial analysis could make this data useful to far more people. Anyone could ask the questions they care about. And with a modern SDI in place, the answers will come from official government sources, not from whatever Wikipedia articles and web pages the agent happens to find. We just need to get the data into formats agents can easily access.
 
 We'll have more posts on agents and spatial data, so I won't go deeper here, but I'm really excited about their potential to make SDIs relevant to far more people. At first people will need to know to point their agent at the right skills and data. My hope is that as more valuable data is published in accessible spatial formats and awareness grows, the main AI tools will just know the right sources. And seeing their data show up in the tools people use every day could be one of the strongest carrots for convincing data producers to publish to an SDI.
 
