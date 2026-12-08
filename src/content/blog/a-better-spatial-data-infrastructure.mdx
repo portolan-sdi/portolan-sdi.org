@@ -1,0 +1,117 @@
+import { PostFigure } from "@/components/blog/post-figure";
+import { PostLoopFigure } from "@/components/blog/post-loop-figure";
+
+In my [Personal Introduction to Portolan](https://9eo.org/blog/a-personal-introduction-to-portolan/) I gave an overview of the potential to realize the vision of Spatial Data Infrastructure (SDI). In this blog post I’d like to go a good bit deeper on why I believe we can, along with more details on what a better spatial data infrastructure looks like. And in a next blog post I’ll share how I think we can go beyond that original vision, building a complete ecosystem that supports better decisions for our Planet, that decision-makers can actually use.
+
+## The State of Spatial Data Infrastructure
+
+First, a definition of SDI, so we’re all on the same page. There’s academic working going back 25+ years on this with a variety of good definitions ([UCGIS GIS&T Body of Knowledge](https://gistbok-topics.ucgis.org/DM-07-060), [What is a spatial data infrastructure](https://www.researchgate.net/publication/260224686_What_is_a_spatial_data_infrastructure)). The one I like the most is probably [Kuhn’s](https://www.geog.ucsb.edu/people/faculty/werner-kuhn):
+
+> An SDI is a coordinated series of agreements on technology standards, institutional arrangements, and policies that enable the discovery and use of geospatial information by users and for purposes other than those it was created for.
+
+The vision of an SDI was always quite compelling to me - let’s make it so it’s easy to find and use all kinds of geospatial information. Starting with government data, but ideally NGO’s and companies as well. Not all data would necessarily be open, but it’d be easy to find, and once found it’d be interoperable and easy to use.
+
+In retrospect the heydey of the SDI movement was around 2005 to 2010 - after years of advocacy by the early SDI pioneers there were many national initiatives, and in 2007 the INSPIRE initiative was signed into law to build a truly pan-European SDI. I still love the ambition of INSPIRE - every level of government would share environmental data in a standard way, to ‘facilitate public access to spatial information across Europe and assist in policy-making across boundaries’ (from [INSPIRE knowledge base](https://knowledge-base.inspire.ec.europa.eu/overview_en)).
+
+<PostFigure
+  n={1}
+  src="/img/blog/inspire-principles.webp"
+  alt="The INSPIRE Principles from the INSPIRE knowledge base: five bullet points about collecting data once, combining it across Europe, sharing it across levels and scales, making it available for good governance, and making it easy to find."
+  ratio="1600 / 734"
+  href="https://knowledge-base.inspire.ec.europa.eu/overview_en"
+  caption="The INSPIRE principles, from the INSPIRE knowledge base."
+/>
+
+They invested deeply in building harmonized schemas so that data shared from diverse data sources could be queried consistently. But the results of all that investment fell far short of that vision. I believe this is mostly a failure of those of us on the technology side. There have always been two complementary thursts to the development of SDI’s - the ‘softer’ side, which includes the policies, laws, incentives and budgets to share spatial data, and the ‘harder’ side, which is all the technology that enables the implementation. INSPIRE was incredibly successful from the softer side - it was signed into a European-wide law, and lead to a cultural shift in the sharing of data. Geographic data in Europe was mostly behind paywalls, with restrictive licenses, or not available at all. INSPIRE has pushed many member states toward open data policies.
+
+So it’s great that the policies are better, but the goal was that every government organization, even small municipalities, would share their data using the INSPIRE standards. (And I don’t mean to pick on INSPIRE, indeed it was the most fully executed of any of the efforts). But it ended up that only ones to implement it were the most well-funded agencies (mostly national ones) who were the most devoted to geospatial information. The investment required to implement was large, and then it also took a bunch of specialized IT skills to configure and keep the servers and databases running, that weren’t typically available in most government organizations. So that [long tail](https://en.wikipedia.org/wiki/Long_tail) vision of many small government organizations sharing data was just too expensive and hard - the actual availability and accessible of interoperable data never got anywhere close to the vision.
+
+I could write a too long post with all my reasons as to why I think it didn’t work out, but I’ll skip past that for now. The reality of SDI is that there _are_ some nice examples of national spatial data infrastructures. Since moving to the Netherlands I’ve been really impressed by their [PDOK platform](https://www.pdok.nl/), and all the underlying tech and policies that make it work. And there are a few other countries that have really nice infrastructures. But even the best don’t have the feel of many diverse providers all working together to make something bigger than the sum of the parts, like the web, or wikipedia. I believe it’s possible to have SDI’s feel like that, where it’s not just government mandates but it becomes a sharing infrastructure for companies and NGO’s to publish interesting geospatial data.
+
+## How Spatial Data Infrastructure could be better
+
+So I do believe that the ‘softer’ side of SDI has made pretty good progress, especially considering that the ‘harder’ side that I sit on has mostly let them down. There are a lot more governments with mandates to share spatial information, and good open data policies. The [UNGGIM](https://www.un.org/globalgeospatial/en) has great playbooks for nations. But I believe the tech side needs to be a lot better - it should be far easier to implement the policies when the ‘stick’ (ie laws / mandates) works, since if it’s too hard and too expensive the policies can’t force the sharing of data. Which is exactly what we saw with INSPIRE - the sub-national entities that only had a handful of GIS people didn’t have the ability to stand up databases & web servers, and keep them running and scalable. And there should be more of a ‘carrot’ - when an entity does take the leap to publish their data there should be lots of concrete benefits. Not just a new web portal that gets a few views and downloads, but instant integration into tools that people _want_ to use. Nice usable browser and mobile experiences, desktop gis integrations, and working in mainstream tools - for example when transit agencies publish their data in [GTFS](https://gtfs.org/) it will show up in mainstream mapping tools like Google Maps as well as transit specific tools like [Transit](https://transitapp.com/) or [Moovit](https://moovitapp.com/).
+
+So I’d like to propose a few dimensions to evaluate what a ‘better’ set of SDI technology should be evaluated on - what can we do on the technology side to enable the softer side, to give clearer and easier wins once the SDI vision is embraced.
+
+### Ease of Publishing
+
+The first dimension I think about is how easy it is for someone with geospatial data to share their data on the SDI. The official route for the last 20 years has been to stand up a server (WMS/WFS → Features API/Tiles API). There are thankfully quite a few software options to do this, but running a server is still not something most ‘normal’ people, or even most geospatial practitioners, are able to do. It’s more of a skillset for IT professionals, but they need to know at least a bit about geospatial data. Practically what most people looking to share data do is put their geopackage up on a webpage so people can download it. Ideally sharing data to an SDI is even easier than putting a file on a webpage, but is better documented and can be used by a wide variety of tools and users.
+
+### Ease of Use
+
+While the geopackage on a web page is pretty easy for the publisher I’d argue that it’s not very easy to use for most of the world. A QGIS or ESRI user is certainly happy, but anyone who just wants to see a map or inspect the data isn’t able to do much. If they download the .gpkg to their desktop and try to open it then nothing will happen. I think the baseline is that it’s easy for anyone to see a map and its data through a browser, on desktop or mobile. And ideally it integrates seamlessly to other tools they use, potentially with AI, but we’ll dedicate a section to that.
+
+### Ease of Operation & Scalability
+
+It should also be easy to operate any tech powering the SDI. Today the situation is that even if someone did manage to stand-up a server to share data they are then responsible for keeping that up and running 24/7. To do that well requires setting up monitoring and alerting, and ideally someone to respond to alerts in a timely manner. And then there is some chance that a dataset could get really popular, with many people downloading it at once. So the best SDI services have auto-scaling capabilities set up to fire up more servers when there is a big demand. So a better SDI implementation would take very low effort to operate, and would scale up to any demand seamlessly. Most users hopefully don’t even need to think about operations or scalability, to make it as painless as possible to publish.
+
+### Cost-efficient
+
+Related to the ease of operations is the cost of operations. The goal should be to really just ease the burdens on data publishers as much as possible. But today if you are a data publisher and your data gets popular then you will likely have to pay more money. This can be very challenging for public institutions that have their budget set ahead of time. So it should be as cheap as possible to run an SDI, for the storage, software and hardware. Making it easier to operate and scale should also save money if less people and less expertise is needed, but also the core costs to just share data should be as reasonable as possible.
+
+### Versioned & Backed-up
+
+Most data that you can get from SDI’s is a snapshot of the current state of things, and there’s often no way to retrieve an older version of the data. Worse, there are full datasets that just go away, often because politicians or government officials realize that full open data can be used against them. Though some advanced SDI’s have some ability to version data it’s not ‘built-in’, and so a better SDI would have mechanisms to publish full versioning history, and would also make it easy for others to make back-ups or mirrors of official data.
+
+### AI-Ready
+
+This is obviously a new requirement, but it’s clear that a modern SDI should be very easy for agents to access. The rise of AI tools has the potential to make SDI’s and geospatial data much easier to use, and if trends continue then using an agent will likely be the primary way most people work with an SDI. So there needs to be great machine-readable documentation throughout, to guide agents.
+
+### Sovereign
+
+The other criteria that has become more important in recent years is the sovereignty of the Spatial Data Infrastructure. The European Union is leading the way on this, with their [Tech Sovereignty package](https://digital-strategy.ec.europa.eu/en/policies/eu-tech-sovereignty), but it’s becoming more important to many to more fully control their digital infrastructure. There are two parts to this for SDI’s - the data should be stored in data centers within the borders, and the software code (from the operating system all the way to the end user applications) should not be controlled by foreign vendors.
+
+## Upgrading the SDI User Experience
+
+So most all the points above are more incremental improvements from what exists today. There is a lot to improve, so taken together it will likely feel like a big upgrade. But I believe we can go even further on the vision of SDI’s. I think there’s the potential for a meaningful shift in how users interact with SDI’s, and I hope it will bring at least a couple of orders of magnitude more users who are benefitting directly from SDI data.
+
+The main way users interact with SDI’s today is through web portals and API’s that enable data search, viewing and download. Some users interact directly through their desktop GIS, but most are likely still going to a website to search and download. And there will often be at least one or two ‘viewer’ type apps, and occasionally some more specialized apps.
+
+<PostLoopFigure
+  n={2}
+  webm="/video/pdok-viewer.webm"
+  mp4="/video/pdok-viewer.mp4"
+  poster="/video/pdok-viewer.webp"
+  ratio="1328 / 742"
+  caption="The PDOK viewer, with a layer search panel over a basemap of the Netherlands."
+  description="A screen recording of the PDOK viewer. A panel on the left lists WMS services, such as geological drilling investigations. The user opens services and adds layers to a map of the Netherlands."
+/>
+
+This PDOK viewer is one of the better ones, as it’s pretty intuitive to use. But it’s a challenge to make these well, as if you put too much functionality in then it overwhelms casual users, but if it’s just viewing a few layers then it’s not that useful.
+
+One part of the paradigm shift I see coming is that AI tools make it incredibly easy to make a custom application to explore the data. Indeed I found that if you’re interacting with geospatial data it often just jumps to make you a custom app.
+
+<PostLoopFigure
+  n={3}
+  webm="/video/tulip-map.webm"
+  mp4="/video/tulip-map.mp4"
+  poster="/video/tulip-map.webp"
+  ratio="1340 / 714"
+  caption="A tulip field map that Claude made on its own, from questions about tulips."
+  description="A screen recording of a dark map of the Netherlands, titled Tulip Fields of the Netherlands. Crop parcels show in pink, yellow, purple, and green. A side panel counts tulip parcels and lists other flower bulb crops, which the user clicks to highlight."
+/>
+
+This tulip map was an example, where I just wanted to ask some questions about tulips, but claude jumped to make a custom map for me. With the creation of mapping applications becoming so easy I see less need for the default viewer experience to matter that much - users can make viewers with just the layers they want, with as many or as few additional tools and complexity as they prefer. We’ll see countless applications, all generated for specific purposes, instead of just a handful that take months to make and don’t truly fit anyone’s real workflow.
+
+But I believe the even bigger shift will be that people just interact with the Spatial Data Infrastructure conversationally. This was one of my first experiments with Portolan, and it blew me away:
+
+<PostLoopFigure
+  n={4}
+  webm="/video/crop-chat.webm"
+  mp4="/video/crop-chat.mp4"
+  poster="/video/crop-chat.webp"
+  ratio="1138 / 764"
+  caption="A conversation with Claude about Dutch crop parcels, answered with spatial SQL over GeoParquet."
+  description="A screen recording of a chat with Claude. Claude answers questions about the 2025 Dutch crop parcel registration, with a table of tulip parcel counts by crop type. The user then asks for the top 5 crops by area and by count."
+/>
+
+I was just asking questions that I was curious about and it was able to not only answer them, but also generate cool interactive graphics and charts to help illustrate things. And even more than that it supplied context and interpretation. All the answers were possible because it could make use of spatial sql queries against GeoParquet files, so it was able to act like my own personal spatial analyst.
+
+I believe there are lots of people who can benefit from spatial insights, but who don’t have a GIS department to leverage and months of time to wait. Enabling AI agents with the data and tools they need to do spatial analysis can lead to a true democratization in the use of this data, letting people ask the questions they care about. But instead of just pulling results from wikipedia articles and web pages with a true modern SDI in place the answers will come from official government sources. We just need to get the data in the right formats so agents can easily access it.
+
+We’ll have more posts on the potential of agents with spatial data, so I won’t go into more depth here, but I’m really excited about the potential of agents to make SDI relevant to far more people. At first I think people will need to know to point their agent at the right skills and data, but my hope is that the main AI agent tools will start to just know the right sources and tools as more valuable data get accessible online and awareness grows. And my hope is that making sure spatial data is used in the tools will be one of the ‘carrots’ to help convince data producers to publish their data onto SDI’s.
+
+## Building a Better SDI with Portolan
+
+Since this post is published on the Portolan blog it’s probably clear that I believe Portolan is a way to bring about many of these improvements. My plan is to use this to kick off a series of posts that go into the ‘why’ of Portolan, exploring what it’s doing on each of the dimensions laid out above. But my hope is that this post works stand-alone to help give some goals on how we can do better. It feels like we’re potential on the cusp of a second heyday of the SDI concept, and I believe a majority of the pieces needed to achieve the vision of SDI’s are in place. And while Portolan is our answer my hope is that others take aim at these goals in technology they build, and that we end up with several answers in a diverse ecosystem of tools. That should make the technology much more resilient and adaptable - our hope with Portolan isn’t to be ‘the answer’, but rather to show a different way.

@@ -39,9 +39,12 @@ const components: MDXComponents = {
       {children}
     </h2>
   ),
+  // An h3 takes an id too, so a reader can link to one subsection. `PostToc`
+  // lists only the h2 headings.
   h3: ({ children, ...props }) => (
     <h3
-      className="mt-10 mb-3 text-card-title font-bold leading-[1.3] tracking-[-0.02em] text-pretty text-p-ink"
+      id={slugify(textOf(children))}
+      className="mt-10 mb-3 scroll-mt-8 text-card-title font-bold leading-[1.3] tracking-[-0.02em] text-pretty text-p-ink"
       {...props}
     >
       {children}

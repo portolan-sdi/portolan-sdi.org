@@ -49,6 +49,16 @@ export interface BlogPost {
 /** Newest first. The index renders this order as written. */
 export const POSTS: BlogPost[] = [
   {
+    slug: "a-better-spatial-data-infrastructure",
+    title: "A Better Spatial Data Infrastructure",
+    date: "2026-12-08",
+    author: "Chris Holmes",
+    authorUrl: "https://9eo.org/",
+    image: "/video/tulip-map.webp",
+    summary:
+      "Spatial data infrastructure got the policy right and the technology wrong. Seven dimensions for better SDI technology, and how AI agents could change how people use it.",
+  },
+  {
     slug: "portolan-and-the-great-retooling",
     title: "Portolan and the Great Retooling",
     date: "2026-12-03",
