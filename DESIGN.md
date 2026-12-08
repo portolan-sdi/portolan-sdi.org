@@ -126,7 +126,8 @@ Six constraints govern every screen. Each one is testable.
 
 1. The site renders in light mode only. There is no `[data-theme]` switch and
    no dark token block.
-2. Every radius token is `0px`. Corners are square.
+2. Every `--p-r-*` radius token is `0px`. Corners are square, except the
+   small `--p-code-radius` on code.
 3. Shadow tokens resolve to `none` or to a single 1px rule.
 4. The page carries one accent color, `#4163cc`. There is no second accent.
 5. Structural rules use `#16170f`, the same value as body text.
@@ -223,6 +224,7 @@ Arabic always renders in Cairo, because Hanken Grotesk carries no Arabic
 glyphs. On RTL pages `--p-sans` re-points to Cairo, so body, headings, and
 the `font-sans` utility all resolve to Cairo.
 
+
 ## Layout
 
 The site is mobile-first. Every layout starts at the single-column small-screen
@@ -233,114 +235,6 @@ Sections take `px-[var(--p-pad-section-x)]` and `py-[var(--p-pad-section-y)]`.
 Both are fluid `clamp()` values. Do not use the fixed `--p-pad-lg` for section
 padding.
 
-`SiteShell` in `site-rail.tsx` wraps every page. It renders a sticky top
-bar, which is the primary navigation and the one site header, and
-`SiteFooter` under the page content. The bar is solid `--p-bg` over one
-`#16170f` bottom rule. It has no blur or shadow. Its height is `--p-bar`
-(68px), and `html` sets `scroll-padding-top` to that token, so an anchor jump
-stops below the bar.
-
-The bar shows the logo linking home on the inline-start side. The navigation and the locale control are together on the inline-end side. The navigation is the four groups of the site map in `src/lib/nav.ts`: Docs, Stories, Registry, and Community. The footer reads the same file, so the two never differ. Docs has Getting started, Guides & demos, FAQ, CLI docs, Specification, and GitHub. Stories has Case studies, Blog, and Talks. Community has Slack and the Google Group. Registry is one link, so it is a plain link with no menu. Each other group is a button with a small chevron, and it opens a menu under the bar. The menu opens when the pointer comes over the group, on a click, and on a key press. It fades in over 150ms. It is square, with one ink border and no shadow, and it starts at the rule of the bar. One menu is open at a time. The Escape key, a press outside, or a click on a link shuts it. A link that leaves the site shows the `↗` arrow from `DirArrow`. The locale control shows the translate mark (a character beside the letter A, the Lucide "languages" icon) beside the locale code. The globe icon left in November 2026. The bar has no other icon than the translate mark, the chevrons, and the menu button. It has no homepage section anchors, no scroll-spy, no tagline, no CTA, and no install button. The link for the current page takes `aria-current="page"` and `#4163cc`, and so does the button of its group. Below `md` the bar shows the logo and one button with three lines, which become a cross while the panel is open. The lines have square ends. The button opens a panel under the bar. The panel shows each group as a small head above its links, with the locale control at the end. The panel has no menus inside it. The roadmap and the ecosystem page left the navigation in November 2026, because both are in the GitHub organization. Every item is a real link, never a dead span.
-
-`SiteHeader` was removed in July 2026 and the collapsible left side rail in
-November 2026. Do not reintroduce the rail or a second header component.
-
-In the footer, the logo is at the top on the inline-start side, at 30px.
-The three link columns (Docs, Stories, Community) are at the top on the
-inline-end side, with their text end-aligned from `sm`. They come from
-`src/lib/nav.ts`, as the top bar does. The Registry link is in the Docs column. Each column head is sans in bold, with no rule,
-so it reads as a head and not as a link. The license line is at the bottom
-edge of the band, start-aligned, at `text-eyebrow`. It is short: "Site
-content CC BY 4.0 · Website source Apache-2.0".
-
-The homepage hero section takes the `graph-wash` class. From `lg` up it has
-two columns. The headline and the description are on the inline-start side.
-The hero has no buttons. `HeroFigure` in `src/components/home/hero-figure.tsx`
-is on the inline-end side. The figure has no frame. Below `lg` the hero is
-one column, and the figure is under the description.
-
-`HeroFigure` is a Canvas 2D figure. It is one of two moving elements on the
-site. The other is `PipelineFigure` in the solution section.
-It has two states that never show together. The first state is a turning
-globe. Land shows as points on a sphere with a thin outline and a faint graticule. Everything on the globe is `--p-primary`, with no gray or ink lines. The second state is a Portolan catalog, drawn as a directory tree under `s3://your-bucket/`. The tree is illustrative. It shows each kind of file once and is not a complete valid catalog. A role note beside each light file says what it
-is, such as "STAC catalog", "for people", and "for agents". The GeoParquet
-file and the COG each have a drawing, and both drawings show the world map.
-The GeoParquet drawing is a map of land outlines beside a table of row groups. The COG drawing is a pyramid of the same map as rasters. The drawings have no header or footer parts. `geometry` is the one label inside them. The PMTiles file is a plain row with a role note and no
-drawing. One transition moves the points from the globe to their own places
-on the two maps, and the same transition runs backward, on a loop. The
-figure has no phase words, no request lines, and no read step.
-
-The figure picks its form from its own width. The wide form has the tree
-beside the drawings, and the stacked form has each drawing under its file
-name. CSS reserves the height of each form, so the page does not shift when
-the land mask loads. The figure has no WebGL path and no added dependency.
-Its colors and its mono font come from the palette tokens, which the figure
-reads at runtime. Under `prefers-reduced-motion` it shows the static
-catalog. The loop pauses while the figure is off screen or the tab is
-hidden. The figure is `dir="ltr"` and never mirrors. It has an `sr-only`
-caption and no visible caption. The homepage hero does not use `GlyphMap` or
-`--hero-scrim`.
-
-The homepage sections run in this order: hero `#top`, `#challenge`,
-`#solution`, `#why`, `#cases`, `#network`, `#about`. A 1px `#16170f` rule
-opens each section. `#why` is an ink band with a night photograph of Buenos
-Aires, whose lights show in `#4163cc`. Case studies is one row of ink cards, one for each case study, that scrolls
-on the inline axis and runs to the inline-end edge of the window. The
-section does not render while the site has no study. Two drawn arrows beside its heading step the row. They have no box,
-and their size comes from the heading. `#network` is an ink band for the
-registry. Its text is on the inline-start side, and the words "Portolan
-registry" in it are a link. The live registry map is on the inline-end
-side, in a plain frame, 400px tall from `lg`. The map opens on the whole
-world. Two square icon buttons sit on its inline-start side: the one at the
-top opens `/registry`, and the one at the bottom shows the map on the full
-screen. `#about` has the about text with the "Join us on Slack" link, and
-the logos of the organizations that the text names. It has no eyebrow. The
-"Getting started" page at `/quickstart` has the install commands, an
-example prompt, and the four steps beside the recorded catalog build. It
-has no tool list. Each tool is a link in the text. The homepage plays no terminal
-recording.
-
-The solution section has `PipelineFigure` in
-`src/components/home/pipeline-figure.tsx`. From `lg` it sits beside the
-text of the section. Below `lg` it is under the text. The figure is one
-canvas, drawn by `pipeline-renderer.ts`, with a camera that only moves
-down and a 17.6 second loop. It tells three steps. In the first step,
-four sources sit at the top with the types of their endpoints as labels:
-Shapefile, GeoPackage, ArcGIS REST, and WFS. Each layer travels down its
-lane, crosses one `#4163cc` line, and lands with two labels, GeoParquet
-and PMTiles. In the second step, the plates drop into a catalog tree
-under `s3://your-bucket/`, inside a frame with a `#16170f` head that says
-`S3 BUCKET`. In the third step, the tree becomes a sample data portal.
-The camera then carries on down to a fresh start, so the loop never runs
-backward. The figure shows no row counts, no file sizes, and no request
-lines.
-
-The viewer steps through the figure. Under the canvas, after one rule,
-are three numbered step names and two arrow buttons. A step name plays
-its step and stops on the finished frame. The figure has no play button.
-It loops until the viewer uses a control. The current step is `#2d4aa8`.
-
-The portal is the one place on the site with another look. It uses the
-colors and the faces of the City of Philadelphia digital standards, with
-no logo and no name of a publisher: `#0f4d90` for the head, `#f0f0f0`
-cards with a `#2176d2` rule, a `#f3c613` button for QGIS, `#25cef7` for
-the send button, and `#444444` text, in Montserrat and Open Sans. The
-colors are canvas constants in the renderer, and only the figure loads
-the two faces. The portal has a featured layer, three smaller layers, and
-a chat panel named PhiLLM. By the owner's choice the figure is a second
-moving element, next to `HeroFigure`. The control styles are the `pipe-`
-block in `globals.css`, with no hex of their own. The figure is
-`dir="ltr"`, has fixed heights, shows the finished portal under reduced
-motion, and pauses off screen and in a hidden tab.
-
-Every route except the homepage opens with `PageHero` in `page-hero.tsx`.
-It is a picture band, with the treatment of the "Why Portolan" band: the
-grayscale night photograph of Buenos Aires on ink, with the brand blue
-multiplied over it. All text in the band is white, and one `#16170f` rule
-closes the band. That header owns
-the page `h1`, so the section below it sets no second `h1` and opens with
-`pt-[clamp(28px,3.5vw,48px)]` instead of full section padding.
-
 Content keeps a 1240px column. No homepage section runs media edge to edge.
 The case study row is the one exception: it runs past the column to the
 inline-end edge of the window.
@@ -348,6 +242,92 @@ inline-end edge of the window.
 Shared UI uses logical properties (`ps`/`pe`, `ms`/`me`, `text-start`/`end`,
 `border-s`/`e`, `inset-s`/`e`), never physical ones. Prefer `gap-*` over
 `space-x-*`.
+
+### Top bar and footer
+
+`SiteShell` in `site-rail.tsx` wraps every page. It renders a sticky top
+bar, which is the primary navigation and the one site header, and
+`SiteFooter` (`site-footer.tsx`) under the page content. `SiteHeader` and the
+collapsible left side rail were removed. Do not reintroduce the rail or a
+second header component.
+
+The bar shows the logo linking home on the inline-start side. The navigation and the locale control are together on the inline-end side. The navigation is the four groups of the site map in `src/lib/nav.ts`: Docs, Stories, Registry, and Community. The footer reads the same file, so the two never differ. Docs has Getting started, Guides & demos, FAQ, CLI docs, Specification, and GitHub. Stories has Case studies, Blog, and Talks. Community has Slack and the Google Group. Registry is one link, so it is a plain link with no menu. Each other group is a button with a small chevron, and it opens a menu under the bar. The menu opens when the pointer comes over the group, on a click, and on a key press. It fades in over 150ms. It is square, with one ink border and no shadow, and it starts at the rule of the bar. One menu is open at a time. The Escape key, a press outside, or a click on a link shuts it. A link that leaves the site shows the `↗` arrow from `DirArrow`.
+
+The locale control shows the translate mark (a character beside the letter A, the Lucide "languages" icon) and its chevron, with no locale code, because the page text shows the current language. It has no globe icon. The bar has no other icon than the translate mark, the chevrons, and the menu button. It leaves out homepage section anchors, scroll-spy, a tagline, a CTA, and an install button. The link for the current page takes `aria-current="page"` and `--p-primary`, and so does the button of its group.
+
+Below `md` the bar shows the logo and one button with three lines, which become a cross while the panel is open. The lines have square ends. The button opens a panel under the bar. The panel shows each group as a small head above its links, with the locale control at the end. The panel has no menus inside it. The roadmap and the ecosystem page are not in the navigation, because both are in the GitHub organization.
+
+The bar is solid `--p-bg` over one black 1px bottom rule, with no frosted `backdrop-blur` and no shadow. Its height is the `--p-bar` token (68px), and `html` sets `scroll-padding-top` to that token. An anchor jump stops below the bar. Every item is a real link, never a dead span.
+
+`SiteFooter` shows the same groups in the same order, from the same file. It has three columns: Docs, Stories, and Community. The Registry link is in the Docs column, after the pages and before the outside links, because a column with one link looks empty. In the footer, the logo is at the top on the inline-start side, at 30px. The three link columns are at the top on the inline-end side, with their text end-aligned from `sm`. Each column head is the body face in bold, with no rule, so it reads as a head and not as a link. The license line is at the bottom edge of the band, start-aligned, at `text-eyebrow`. It is short: "Site content CC BY 4.0 · Website source Apache-2.0". Do not mirror the logo.
+
+### Page header
+
+Every route except the homepage opens with `PageHero` in `page-hero.tsx`. It is a picture band, with the treatment of the "Why Portolan" band. The grayscale night photograph of Buenos Aires sits on `--p-ink`, and a `--p-primary` layer multiplies over it. Everything in the band is `--p-on-primary`. The band sets the color of every descendant, so a page can pass a lead, a note, or a link as children with no color change. A link in the band is underlined on hover, because it cannot change color. One `border-b border-p-line` rule closes the band. A plain header on the page ground and a solid `--p-ink` band (too black) were both rejected. The band uses no glyph relief map (`GlyphMap`) and no `--hero-scrim`. The header of a case study page is the same band, with the mark of the publisher in white as its heading.
+
+The header owns the page's `<h1>`, so the section below it sets no second one and opens with a tightened `pt-[clamp(28px,3.5vw,48px)]` instead of the full section padding. A two-part headline passes `subtitle`, which sets inside the `<h1>` so it inherits the heading font and differs only in weight and size.
+
+### Homepage hero
+
+The hero section takes the `graph-wash` class. From `lg` up it has two columns. The headline and the description are on the inline-start side. The hero has no buttons. `HeroFigure` (`src/components/home/hero-figure.tsx`) is on the inline-end side. The figure has no frame. Below `lg` the hero is one column, and the figure is under the description.
+
+`HeroFigure` is a Canvas 2D figure with two states that never show together. The first state is a turning globe. Land shows as points on a sphere with a thin outline and a faint graticule. The points are on a lattice of about 1 degree, and a point is land when land covers a tenth of its cell, so small islands show. Every landmass of 5,000 km² or more shows on the globe, on the outline map, and on the full resolution raster. The globe turns on through every loop and does not reset, so two loops show every longitude. The globe holds for 1.6 seconds, and the move back takes 3.2 seconds. The move between the two states is the interesting part, so do not lengthen the globe hold. The browser derives nothing from the land mask. `pnpm bake:hero-world` (`scripts/bake-hero-world.mts`, with the logic in `hero-bake.ts`) writes the points, the outlines, and the raster to `public/data/hero-world.json`, and `tests/hero-world.test.ts` fails when that file is stale. Everything on the globe is `--p-primary`, with no gray or ink lines.
+
+The second state is a Portolan catalog, drawn as a directory tree under `s3://your-bucket/`. The tree is illustrative. It shows each kind of file once and is not a complete valid catalog. A role note beside each light file says what it is, such as "STAC catalog", "for people", and "for agents". The GeoParquet file and the COG each have a drawing, and both drawings show the world map. The GeoParquet drawing is a map of land outlines beside a table of row groups. The COG drawing is a pyramid of the same map as rasters. The drawings have no header or footer parts. `geometry` is the one label inside them. The PMTiles file is a plain row with a role note and no drawing. One transition moves the points from the globe to their own places on the two maps, and the same transition runs backward, on a loop. The figure has no phase words, no request lines, and no read step.
+
+The figure picks its form from its own width. The wide form has the tree beside the drawings, and the stacked form has each drawing under its file name. CSS reserves the height of each form, so the page does not shift when the baked world loads. The figure has no WebGL path and no added dependency. Its colors and its mono font come from the palette tokens, which the figure reads at runtime. Under `prefers-reduced-motion` it shows the static catalog. The loop pauses while the figure is off screen or the tab is hidden. The figure is `dir="ltr"` and never mirrors. It has an `sr-only` caption and no visible caption. It is one of two moving elements on the site. The other is `PipelineFigure`. The homepage hero does not use the glyph relief map (`GlyphMap`) or `--hero-scrim`.
+
+### Homepage solution figure
+
+`PipelineFigure` (`src/components/home/pipeline-figure.tsx`) is in the solution section. From `lg` it sits beside the text of the section, on the inline-end side. Below `lg` it is under the text. It is one canvas, drawn by `pipeline-renderer.ts`, on plain `--p-bg` with no grid. The canvas is 560px tall from `lg` and 540px below it. The scene is one tall world with a camera that only moves down, so all motion runs one way. The story runs one way too, from the existing systems to cloud storage. The figure plays once, in 12.4 seconds, and stops on the finished portal. It never starts over by itself, because a return to the start reads as a move away from cloud storage. Do not reintroduce a loop.
+
+The figure tells three steps. Extract and convert: at the top are four existing systems, each in its own lane and labelled with the type of its endpoint (Shapefile, GeoPackage, ArcGIS REST, WFS). The real thumbnail of each layer travels straight down its lane and crosses one `--p-primary` line. Above the line it is a faint copy with a dashed edge. Below the line it is solid, and it lands with two labels, GeoParquet and PMTiles. The source stays in its place, because the data is copied. Publish a catalog: the plates drop into a tree under `s3://your-bucket/` with `catalog.json`, `README.md`, and `AGENTS.md`. The tree is inside a frame with an ink head that says `S3 BUCKET`, so it reads as a bucket and not as a folder. Build on top: the tree becomes a sample data portal, served from `your-bucket.s3.amazonaws.com`. The figure leaves out row counts, file sizes, request lines, a local folder, and a code session. Do not add them back.
+
+The portal has a head with the catalog title and one `OPEN IN QGIS` button with the QGIS icon, a featured layer above three smaller layers, and a chat panel named PhiLLM with one question and one answer. Each layer can open: the featured layer has an "Open map" link, and each smaller layer has a square with an arrow. The bars under the answer are not data. Their district codes are real, and their lengths are illustrative. The portal is the one place on the site with another look. It uses the colors and the two faces of the City of Philadelphia digital standards. It shows neither a logo nor the name of a publisher. The colors are canvas constants in the renderer. The faces, Montserrat and Open Sans, load through `next/font/google` in `pipeline-fonts.ts` without preload. Do not use the portal colors or faces anywhere else on the site. The QGIS icon is `public/img/home/pipeline/qgis.svg`, and the robot in the chat head is the Lucide "bot" icon as a path in the renderer. Their credits are in `README.md`.
+
+The viewer steps through the figure. Under the canvas, after one rule, are the three numbered step names (`solution.figure.steps`) and two arrow buttons (`solution.figure.previous`, `solution.figure.next`). A step name plays its step from the start and stops on the finished frame. The arrows go one step back and one step on, and they do not wrap. The back arrow is how a viewer returns to the start. At the first step the back arrow, and at the last step the forward arrow, takes `aria-disabled` and the faint ink. The figure has no play button and no pause button. After the viewer uses a control, it stays on the chosen step. So each step must end on a frame that reads well as a still. The current step takes `--p-primary-ink`.
+
+The thumbnails are 1024x683 WebP files in `public/img/home/pipeline/`, named for their collection ids. They load when the figure comes within 800px of the viewport, and the canvas waits for every face and image before its first frame. The control styles are the `pipe-` block in `globals.css`, with no hex. The canvas reads the site tokens at runtime. The `sr-only` caption is under `solution.figure` in `messages/`. The file names and the portal UI stay Latin English in every locale. The figure is `dir="ltr"`, and only its controls follow the page direction. Under `prefers-reduced-motion` the clock never runs. The figure shows the finished portal, and a control shows the finished frame of its step. The clock starts only when 70% of the figure is in view. A reader who sees only its top edge does not miss the start. It pauses below 35%, and in a hidden tab. In development, `?pipe=<seconds>` holds it at one second for screenshots.
+
+### Homepage sections
+
+The homepage sections run in this order: hero `#top`, `#challenge`, `#solution`, `#why`, `#cases`, `#network`, `#about`. A 1px `--p-line` rule opens each section.
+
+The challenge section (`src/components/home/challenge-section.tsx`) is a solid `--p-ink` band. It has no large heading, because the hero heading already names the servers, the databases, and the APIs. Its eyebrow is its `h2`, its first paragraph is the statement in `text-feature` bold, and its second paragraph is `text-lead`.
+
+The solution section has one text link, "Get started" (`solution.cta`), to the `/quickstart` route. The link is imperative, and the page it opens keeps the title "Getting started".
+
+"Why Portolan" (`src/components/home/why-section.tsx`) has three short blocks on the night image band described under Elevation & Depth. The third block states the cost claim.
+
+Case studies (`src/components/home/case-studies-section.tsx`) is one row of cards that scrolls on the inline axis. The row has no card of its own. It shows one card for each case study in `src/lib/case-studies.ts`, newest first, so a study that merges adds its card with no edit here. While the site has no study, the section does not render, and the page goes from `#why` to `#network`. Do not add a fixed card to the row. Every card is `--p-ink` and opens its study. Each card has the same anatomy: the whole picture of the study with a hard `--p-primary` block behind it, the mark of the publisher in one light color, a title, the summary, and the "Read the case study" link. The title is `cardTitle`, or the subtitle of the study. The card text is English in every locale, because a study is English only. The row runs past the content column to the inline-end edge of the window, so a cut card shows that the row scrolls. Two drawn arrows beside the heading step the row. They show only when the row has more cards than fit. They have no box, and their size comes from the heading.
+
+The registry section (`NetworkSection` in `src/components/home/network-section.tsx`) is next. Its one job is to send the reader to `/registry`. It is an ink band with two columns from `lg`. The heading "Toward a federated network" and one paragraph are on the inline-start side, and the words "Portolan registry" in the paragraph are a link. The live registry map is on the inline-end side, in a plain frame with no block behind it, at 400px from `lg`. The map is `RegistryMapEmbed` (`src/components/registry/registry-map-embed.tsx`), the same `CatalogMap` as `/registry` without its search and its cards. It loads when the section comes near the viewport, it opens on the whole world at a zoom it takes from its own width, and it uses cooperative gestures. The page scrolls over it. A click on a point opens the registry at that catalog. Square icon buttons on the inline-start side of the map follow the style of its zoom buttons. The one at the top opens `/registry`. The one at the bottom shows the map on the full screen, and it shows only where the browser can do that. The section has no text button. While the map loads, `MapLoading` (`src/components/registry/map-loading.tsx`) covers the frame. It shows the turning Portolan logo above the label.
+
+"About" (`AboutSection` in `src/components/home/about-section.tsx`) is the last section. It is centered and has neither an eyebrow nor a button. Its heading is two sentences, and the words "Join us on Slack" in it are the link to the Slack channel, which is the one call to action of the site. One row of logos under it shows the organizations that contribute, under the `about.logosLabel` label. The logos are one-color masks in `--p-ink-3`.
+
+The homepage has no marquee logo strip, "Portolan in practice" section, ecosystem section, demo section, or registry card in the case studies, and it plays no terminal recording.
+
+### Getting started
+
+The `/quickstart` route is the "Getting started" page (`quickstart-page.tsx`). It is short on purpose, because the guides are the long form. Do not copy the text of a guide into it. It has no lead paragraph. Two steps are one under the other: "Install the skills" with the install commands, and "Tell your agent to start" with an example prompt that names the data and a bucket. From `lg` each step is one row. The large `--p-primary` numeral, the title, and the text take two fifths of the width, and the code block takes three fifths, so no line of code breaks. The code blocks have the standard code color. The steps have no frame and no rule. The commands are the ones in the README of portolan-skills. Verify a command there before you change it.
+
+`HowSteps` is next: the recording of the Philadelphia catalog build beside the four steps (Convert, Catalog, Publish, Use). The page has no tool list. The skills, the CLI, rashid, the registry, and the browser are links in the sentences that name them, and the storage link and the browser link open the Philadelphia catalog. The page has no list of guides, because the Docs menu has them. The last part of the page is "Next steps", with no rule above it. The block is centered, and its text is start-aligned. Its sentence links the published East Hampton catalog in the browser, and one text link opens the East Hampton guide (`/tutorials/mirroring-east-hampton`). The page has no "Portolan in practice" section and no "Get involved" section. It took the place of `/how-it-works` and `/ecosystem`, which redirect to it in `next.config.ts`.
+
+### Talks
+
+The `/talks` route has no color band. Its cards follow the blog index: a grid of 1, 2, then 3 columns, each card with a whole screenshot in a 16:10 frame, the title with the `↗` arrow, the description, and a line with the speaker and the event.
+
+### Case study pages
+
+A study page has no "In this article" list. Its heading is the mark of the publisher, in one light color on the header band, like the homepage card. The index page shows the mark in its own colors. A study sets `inkLogo` only when its mark exists in white alone, and the index page then shows it in `--p-ink`. `cardLogo` replaces the mark on the dark homepage card when the one-color filter gives a poor shape. The top bar and the footer show the "Case studies" link only when a study exists. A study page has the measure of a tutorial: every figure takes the width of the text, with its caption beside it, and the page ignores `wide`. The one exception is a `PostEmbed` with `span`, which takes 3/4 or 2/3 of the page column. On the index page, the "Read the case study" link follows the summary on the same line, in the text link style of the homepage.
+
+### Blog components
+
+`PostEmbed` (`src/components/blog/post-embed.tsx`) renders a live page at a desktop size, 1200 by 800 by default, and scales it down as one piece to fit the frame. Square controls in the top-left corner of the frame follow the style of the buttons on the homepage registry map. One shows the page on the full screen. It shows only where the browser has element full screen, and an iPhone gets the link alone. The other opens the page in a new tab. The frame has no bar under it. With `span`, the figure is as wide as the page column from 1024px. The frame takes 3/4 or 2/3 of it, and the caption the rest. A frame wider than the render size shows the page at its real size, with no scale.
+
+`PostQuote` (`src/components/blog/post-quote.tsx`) sets the quote in `text-feature` bold between two 1px ink rules, under one large `--p-primary` quotation mark, with the name and the role under it.
+
+`PostToc` pins the post's `##` headings as an "In this article" list in the margin from `xl` up, above the figure captions on a 90% page-color backing.
 
 ## Elevation & Depth
 
@@ -373,7 +353,8 @@ The permitted full-bleed color fields are these.
   multiplied over `#4163cc`, so it reads as one-color blue, with `#ffffff`
   text. Multiply can only darken, so text contrast never drops below white
   on `#4163cc`.
-- **Talks band** (`/talks` route): a `#4163cc` band behind the talk cards.
+- **Page header** (every route except the homepage): the `PageHero` band,
+  described under Layout.
 
 The case study cards are `#16170f` with `#fcfcfa` text, on the page ground.
 Neither photograph shows a credit on the page. The credits are in
@@ -389,8 +370,10 @@ homepage solution section.
 ## Shapes
 
 Every radius token is `0px`, so `rounded-[var(--p-r-*)]` resolves to zero.
-Buttons, inputs, tags, images, code blocks, and content blocks all carry
-90-degree corners. Nothing is rounded or pill-shaped.
+Buttons, inputs, tags, images, and content blocks all carry 90-degree
+corners. Code blocks and inline code are the exception: they use
+`--p-code-radius` from `src/app/code.css` for small rounded corners. Nothing
+is pill-shaped.
 
 The one permitted circle is a loading spinner, which has to spin.
 
@@ -400,9 +383,10 @@ to a pale hairline, and do not add a third color tier.
 
 Annotated figures are the sanctioned illustration motif: inline SVG in
 `#4163cc` strokes, tiny mono labels, dashed leader lines, and the
-`graph-wash` grid. See the two panels in
-`src/components/home/solution-section.tsx`. `HeroFigure` is not an annotated
-figure. It is the Canvas 2D figure described under Layout. A
+`graph-wash` grid. The reference implementation is the cost scale in
+`src/components/home/cost-scale.tsx`, which no page renders now. `HeroFigure`
+and `PipelineFigure` are not annotated figures. They are the Canvas 2D
+figures described under Layout. A
 homepage figure has no `Fig. N` caption row. That row is the pattern for blog post
 figures. Figures never mirror in RTL, so they carry `dir="ltr"`,
 and format and tool names inside them stay in Latin.
@@ -499,7 +483,7 @@ The mark never mirrors in RTL. It never takes a gradient.
 
 - **Don't** add a dark theme, a `[data-theme]` switch, or a theme toggle.
 - **Don't** use a gradient anywhere, in text, a fill, or a border.
-- **Don't** round a corner. Every radius is `0px`.
+- **Don't** round a corner. Every radius is `0px`, except the code radius.
 - **Don't** add a drop shadow, a glassy blur, or a soft alternating
   background band.
 - **Don't** use an arbitrary font size such as `text-[13px]`.
@@ -516,7 +500,6 @@ The mark never mirrors in RTL. It never takes a gradient.
 - **Don't** put a filled call-to-action block on the homepage. Use a text
   link over a rule.
 - **Don't** add an emoji. The permitted Unicode marks are ↗, →, and ·.
-- **Don't** give every card in a grid the same anatomy. Ragged is deliberate.
 - **Don't** number a card grid that is not a real sequence.
 - **Don't** letterspace Arabic.
 - **Don't** mirror the logo, the map canvas, or a code block in RTL.
