@@ -1,0 +1,54 @@
+# Hooks for this repo. Run them with prek (https://github.com/j178/prek):
+#
+#   uvx prek install --hook-type pre-commit --hook-type commit-msg
+#   uvx prek run --all-files
+#
+# The Prek workflow runs the pre-commit stage on every pull request, so a
+# clone without the hooks cannot merge past them. commit-msg runs locally
+# only, because a squash merge takes the pull request title as the commit
+# message.
+repos:
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v4.19.4
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+      # Screen recordings in public/video run to about 2.5 MB.
+      - id: check-added-large-files
+        args: [--maxkb=4096]
+
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: pnpm lint
+        language: system
+        pass_filenames: false
+        types_or: [ts, tsx, javascript, jsx]
+
+      # Vale with the org rules at the v1 tag, the same check the Vale
+      # workflow runs. It also checks the titles, subtitles, and summaries
+      # in src/lib/blog.ts, src/lib/tutorials.ts, and the case study
+      # *.meta.ts files, which the Vale workflow cannot read. A change may
+      # not add a Vale error.
+      - id: prose
+        name: prose (Vale, org rules)
+        entry: scripts/prose-check.sh
+        language: system
+        pass_filenames: false
+        files: |
+          (?x)^(
+            .*\.mdx?
+            |messages/en\.json
+            |src/lib/(blog|tutorials)\.ts
+            |src/content/case-studies/.*\.meta\.ts
+            |scripts/(prose-check\.sh|extract-post-copy\.mts)
+            |\.pre-commit-config\.yaml
+          )$
