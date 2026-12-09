@@ -241,7 +241,9 @@ JavaScript plugin function.
   element by adding it to that map.
 - **Media** in a blog post is a plain `<img>` at the width of the text, with
   a centered caption under it in `text-small text-p-ink-3`, as in
-  `what-agents-want-from-an-sdi.mdx`. A loop takes `PostLoopFigure` with
+  `what-agents-want-from-an-sdi.mdx`. A meme or another small picture with
+  its own text takes no caption. It is centered at `max-w-[28rem]` with a
+  `border-p-line` rule. A loop takes `PostLoopFigure` with
   `plain`. Do not use the framed `PostFigure`, its offset block, or its
   boxed `Fig. N` caption in a blog post.
 - **Calls to action** use `PostCta` in `src/components/blog/post-cta.tsx`:
