@@ -49,15 +49,15 @@ export interface BlogPost {
 /** Newest first. The index renders this order as written. */
 export const POSTS: BlogPost[] = [
   {
-    slug: "dont-let-agents-break-your-sdi",
-    title: "Don't Let Agents Break Your SDI",
+    slug: "what-agents-want-from-an-sdi",
+    title: "What Agents Want from an SDI",
     date: "2026-12-09",
     author: "Nissim Lebovits",
     authorUrl: "https://nlebovits.github.io/",
     image: "/img/blog/zenodo-requests.webp",
     imagePosition: "center",
     summary:
-      "Agents are overloading traditional spatial data infrastructures, and those infrastructures slow agents down. Cloud-native files in object storage fix both problems, and Portolan makes them easy to publish.",
+      "Legacy SDIs throttle, truncate, and slow down the agents that could get the most value from their data, while agent traffic overloads their servers. This first post in a series argues that agents work best with cloud-native files in object storage.",
   },
   {
     slug: "portolan-and-the-great-retooling",
