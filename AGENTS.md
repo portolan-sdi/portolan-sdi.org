@@ -240,8 +240,8 @@ JavaScript plugin function.
   is no `prose` class and no typography plugin. Do not add one. Style a new
   element by adding it to that map.
 - **Media** in a blog post is a plain `<img>` at the width of the text, with
-  a caption under it in `text-small text-p-ink-3`, as in
-  `portolan-and-the-great-retooling.mdx`. A loop takes `PostLoopFigure` with
+  a centered caption under it in `text-small text-p-ink-3`, as in
+  `what-agents-want-from-an-sdi.mdx`. A loop takes `PostLoopFigure` with
   `plain`. Do not use the framed `PostFigure`, its offset block, or its
   boxed `Fig. N` caption in a blog post.
 - **Calls to action** use `PostCta` in `src/components/blog/post-cta.tsx`:

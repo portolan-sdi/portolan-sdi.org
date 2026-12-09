@@ -136,7 +136,7 @@ export function PostLoopFigure({
       </div>
 
       {plain ? (
-        <figcaption className="mt-2 text-small text-p-ink-3">{caption}</figcaption>
+        <figcaption className="mt-2 text-center text-small text-p-ink-3">{caption}</figcaption>
       ) : (
         <figcaption className="flex items-baseline gap-3 border border-p-line px-4 py-3">
           <span className="shrink-0 text-small text-p-ink-3">
