@@ -52,6 +52,15 @@ If traditional SDIs are getting hit hard by agents, agents are seriously hampere
 For one thing, the data listed on ODP come from a range of different providers, each with their own norms. I've personally spent many, many hours with agents trying to navigate the quirks of ODP's different endpoints, file formats, and docs (or lack thereof). Some data are provided via Esri endpoints, or via Carto's SQL API. Many of these sources throttle or silently truncate results. Some sources are updated weekly, some never – and sometimes [data disappears with no notice](https://www.inquirer.com/opinion/commentary/mayor-parker-housing-plan-missing-data-20250625.html). Relatedly, because the data on ODP are offered in legacy formats like Shapefiles and GeoJSON, answering a simple question like "how many single-family housing units are within one kilometer of a train station" requires me to download both datasets in full before I even get to analyzing them – whereas, if they were stored as spatially sorted GeoParquet files, I could answer that question in seconds with a single DuckDB query.
 {/* vale on */}
 
+<img
+  src="/img/blog/agent-shapefiles-meme.webp"
+  alt="A four-panel meme of Gru presenting a plan on a flip chart. Panel 1: Pay for a frontier model. Panel 2: Point it at an open data portal. Panel 3: It spends six hours downloading Shapefiles. In panel 4, Gru looks back at the same chart in dismay."
+  width="700"
+  height="449"
+  loading="lazy"
+  className="mt-8 mb-8 block h-auto w-full"
+/>
+
 {/* The author's voice. "Powerful" describes models, not Portolan. */}
 {/* vale off */}
 So, while it's true that you could just throw absurd quantities of tokens at wrangling the data listed on ODP, doing so is both wildly inefficient _and_ error-prone. Because of the inconsistency of formatting and storage, and the challenges with efficiently accessing the necessary bytes, you'd end up with a bunch of high-powered agents that are spending most of their time on trivial tasks like reconciling conflicting projections and waiting for downloads to finish. Even in a scenario in which every dataset on ODP was impeccably maintained by its publisher, the limitations of legacy SDIs would continue to severely curtail the efficiency of even the most powerful agents when working with these data.
