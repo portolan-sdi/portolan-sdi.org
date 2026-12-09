@@ -57,7 +57,7 @@ export const POSTS: BlogPost[] = [
     image: "/img/blog/retooling-adoption-curve-portolan.webp",
     imagePosition: "center",
     summary:
-      "Cloud-native geospatial is becoming the way to publish and use geospatial data, but its tools are hard to approach. Portolan turns them into clear norms that most geospatial professionals can follow on their own.",
+      "At the CNG Forum in Utah, Ian Schuler described a \"Great Retooling\" toward cloud-native geospatial. Its tools are still hard to learn, and Portolan turns them into norms that most geospatial professionals can apply on their own.",
   },
   {
     slug: "ecosystem-round-up-november-2026",
@@ -69,7 +69,7 @@ export const POSTS: BlogPost[] = [
     image: "/video/roundup-pergamino.webp",
     imagePosition: "left top",
     summary:
-      "Three months after launch, the Portolan registry holds 104 catalogs and 7,100 collections. A round-up of the new data, software, writing, and talks across the ecosystem.",
+      "In the three months since launch, the Portolan registry grew from 18 catalogs to 104, many from contributors outside the core team. Highlights include 36 million field boundaries from WRI and a QGIS plugin that searches the whole registry.",
   },
   {
     slug: "portolan-v0-3",
@@ -80,7 +80,7 @@ export const POSTS: BlogPost[] = [
     image: "/img/blog/spec-v0-3-release.webp",
     imagePosition: "left top",
     summary:
-      "Portolan v0.3 accepts native geospatial Parquet, makes rasters easier to display and understand, and starts incubating a GeoParquet catalog index, a Zarr profile, and an Iceberg convention.",
+      "Portolan v0.3 accepts Parquet with native geometry types and lets assets link to data where it already sits, with s3:// URLs. It also opens incubating drafts for a STAC-GeoParquet catalog index, Zarr, and Apache Iceberg.",
   },
   {
     slug: "building-portolan-firms",
@@ -91,7 +91,7 @@ export const POSTS: BlogPost[] = [
     authorUrl: "https://9eo.org/",
     image: "/video/firms-explorer.webp",
     summary:
-      "NASA FIRMS publishes 25 years of active fire detections and updates them several times a day. The mirror carries the whole archive as year-partitioned GeoParquet and PMTiles, which an explorer reads to draw every detection since 2000.",
+      "This mirror publishes 25 years of NASA FIRMS fire detections as year-partitioned GeoParquet, which a GitHub Action updates several times a day. Most of the post covers the browser explorer, which reads yearly PMTiles with a column for each day.",
   },
   {
     slug: "building-portolan-trimet",
@@ -102,7 +102,7 @@ export const POSTS: BlogPost[] = [
     authorUrl: "https://9eo.org/",
     image: "/img/blog/trimet-developer-page.webp",
     summary:
-      "TriMet publishes eight geospatial datasets as plain files. Mirroring them into a Portolan catalog, with a custom-themed browser, took about three hours of work on a plane.",
+      "On a flight to Oregon, an agent mirrored the open data of TriMet, Portland's transit agency, into a git-backed Portolan catalog. The catalog and a browser themed in TriMet's colors took under three hours of work.",
   },
   {
     slug: "introducing-portolan",
@@ -111,7 +111,7 @@ export const POSTS: BlogPost[] = [
     date: "2026-09-02",
     image: "/video/portolan-demo-one.jpg",
     summary:
-      "Cloud-optimized formats and STAC metadata make it possible to run a spatial data infrastructure as files in a bucket. Portolan is an open-source spec and toolkit for building one.",
+      "Portolan is an open-source specification and toolkit for publishing geospatial data as cloud-native files with STAC metadata in object storage, with no servers or databases to run. The launch post walks through the specification and the first catalogs built with it.",
   },
 ];
 
