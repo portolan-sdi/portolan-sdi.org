@@ -333,6 +333,7 @@
       "clear": "Quitar filtros",
       "none": "Ninguna entrada coincide con estos filtros."
     },
+    "tagsLabel": "Etiquetas",
     "tags": {
       "release": "Lanzamiento",
       "explainer": "Explicación",

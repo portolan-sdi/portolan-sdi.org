@@ -13,9 +13,9 @@ import { SiteShell } from "./site-rail";
 
 // The index for the blog and for tutorials.
 //
-// Every section is a list of rows with rules between them. The left column
-// holds the date, the byline, and the reading time, and on the blog the tag
-// of the post. The right column holds the title and the summary. A blog post
+// Every section is a list of rows with rules between them. Each row shows the
+// title and the summary, then a line with the date, the byline, and the
+// reading time. On the blog a second line lists the tags of the post. A blog post
 // with no author is by "The Portolan team". Tutorials carry no author.
 //
 // The blog has a search box, an author filter, and a type filter above the
@@ -244,47 +244,10 @@ export function BlogIndexPage({
 
           <div className={entries.length ? "border-t border-p-line" : undefined}>
             {entries.map((post) => (
-              <article
-                key={post.slug}
-                className="border-b border-p-line py-8 md:grid md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] md:gap-10"
-              >
-                {/* The date, the byline, and the reading time share the
-                    left column. The byline carries no link here: the only
-                    hit target in a row is the title. */}
-                <div className="text-small text-p-ink-3">
-                  <time dateTime={post.date} className="block">
-                    {format.dateTime(new Date(post.date), "postDate")}
-                  </time>
-                  {post.author ? (
-                    <p className="mt-1">
-                      {tBlog("by")} <Ltr>{post.author}</Ltr>
-                    </p>
-                  ) : (
-                    section === "blog" && <p className="mt-1">{tBlog("team")}</p>
-                  )}
-                  {readingMinutes[post.slug] !== undefined && (
-                    <p className="mt-1">
-                      {tBlog("readingTime", { minutes: readingMinutes[post.slug] })}
-                    </p>
-                  )}
-                  {/* A tag filters the list to its type. */}
-                  {"tags" in post &&
-                    post.tags.map((name) => (
-                      <button
-                        key={name}
-                        type="button"
-                        onClick={() => setFilter("tag", name)}
-                        aria-pressed={tag === name}
-                        className="mt-1 block cursor-pointer text-p-ink underline underline-offset-4 transition-colors hover:text-p-primary"
-                      >
-                        {tBlog(`tags.${name}`)}
-                      </button>
-                    ))}
-                </div>
-
+              <article key={post.slug} className="border-b border-p-line py-8">
                 {/* Titles and summaries are English in every locale, so
                     they keep English direction on an Arabic page. */}
-                <div dir="ltr" lang="en" className="mt-3 md:mt-0">
+                <div dir="ltr" lang="en">
                   {/* The link spans both halves of the headline, so the whole
                       title is one hit target. Blog posts have no subtitle. */}
                   <h2 className="text-feature leading-[1.2] tracking-[-0.02em] text-pretty">
@@ -305,6 +268,58 @@ export function BlogIndexPage({
                     {post.summary}
                   </p>
                 </div>
+
+                {/* Under the summary, one line with the date, the byline, and
+                    the reading time. The byline carries no link here, because
+                    the only link in a row is the title. */}
+                <p className="mt-4 text-small text-p-ink-3">
+                  <time dateTime={post.date}>
+                    {format.dateTime(new Date(post.date), "postDate")}
+                  </time>
+                  {post.author ? (
+                    <>
+                      {" · "}
+                      {tBlog("by")} <Ltr>{post.author}</Ltr>
+                    </>
+                  ) : (
+                    section === "blog" && (
+                      <>
+                        {" · "}
+                        {tBlog("team")}
+                      </>
+                    )
+                  )}
+                  {readingMinutes[post.slug] !== undefined && (
+                    <>
+                      {" · "}
+                      {tBlog("readingTime", { minutes: readingMinutes[post.slug] })}
+                    </>
+                  )}
+                </p>
+
+                {/* A second line with the tags. A tag is a square label with
+                    a rule around it, so it reads as a tag and not as a link.
+                    Pressing one filters the list to its type. */}
+                {"tags" in post && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2 text-small">
+                    <span className="text-p-ink-3">{tBlog("tagsLabel")}</span>
+                    {post.tags.map((name) => (
+                      <button
+                        key={name}
+                        type="button"
+                        onClick={() => setFilter("tag", name)}
+                        aria-pressed={tag === name}
+                        className={`cursor-pointer border px-2 py-0.5 transition-colors hover:border-p-primary hover:text-p-primary ${
+                          tag === name
+                            ? "border-p-primary text-p-primary"
+                            : "border-p-line text-p-ink-2"
+                        }`}
+                      >
+                        {tBlog(`tags.${name}`)}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </article>
             ))}
           </div>

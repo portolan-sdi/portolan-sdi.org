@@ -221,10 +221,11 @@ JavaScript plugin function.
 - **Summaries** feed the blog index, the meta description, and the feed.
   Write each one for its post: say what the post covers, with its concrete
   facts. The prose hook checks every title and summary with Vale.
-- **The blog index is a list of rows**, the same layout as the guides
-  index. The left column shows the date, the byline, the reading time, and
-  the tags. The right column shows the title and the summary. The index
-  shows no pictures. A post with no author is by "The Portolan team"
+- **The blog index is a list of rows.** Each row shows the title and the
+  summary, then a line with the date, the byline, and the reading time, then
+  a line that reads "Tags" and lists the tags. A tag is a square label with a
+  rule around it, so it does not read as a link. Pressing a tag filters the
+  list to its type. The index shows no pictures. A post with no author is by "The Portolan team"
   (`blog.team`). The blog route counts the reading time from the MDX source
   with `readingMinutes` in `src/lib/reading-time.ts`. Above the list, a
   search box and two filters (author and type) narrow the rows. The search
