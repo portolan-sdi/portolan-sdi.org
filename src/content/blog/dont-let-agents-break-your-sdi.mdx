@@ -1,17 +1,18 @@
-import { PostFigure } from "@/components/blog/post-figure";
 import { PostLoopFigure } from "@/components/blog/post-loop-figure";
 
 _This article is Part 1 in a series of posts on how Portolan is built to be agent-ready._
 
 Traditional spatial data infrastructures weren't built for the agent era. There are lots of examples of this, but one of the most prominent ones I've come across in the geo world is the OpenStreetMap community's challenges with the Overpass API, which is [getting hammered by agent-driven traffic](https://community.openstreetmap.org/t/overpass-api-performance-issues/140598/212).
 
-<PostFigure
-  n={1}
+<img
   src="/img/blog/overpass-forum-post.webp"
-  ratio="835 / 530"
   alt="A post on the OpenStreetMap community forum. The author says the Overpass servers have been barely usable for over a year, that Nominatim, the tile servers, OSRM, and other OSM services face the same pressure, and that AI scrapers, autonomous AI agents, and AI-generated apps are behind it."
-  caption="A post on the OpenStreetMap community forum about the load on Overpass and other OSM services."
+  width="835"
+  height="530"
+  loading="lazy"
+  className="mt-8 block h-auto w-full"
 />
+<p className="mt-2 mb-8 text-small text-p-ink-3">A post on the OpenStreetMap community forum about the load on Overpass and other OSM services.</p>
 
 {/* The author italicizes "the" for emphasis and keeps the phrase "at the same time". */}
 {/* vale off */}
@@ -25,14 +26,15 @@ The OSM folks are dealing with a double-edged sword. As [one commenter puts it](
 This problem isn't unique to OSM. As [one excellent MotherDuck article](https://motherduck.com/blog/agents-dont-query-like-humans-do/) puts it, "agents don't query like humans do" – they query _way_ more, sending 29 times more queries than human users, by MotherDuck's count. Agents also query far faster, with lots of small experiments, which can pose challenges for systems that can't scale rapidly up or down based on demand. On top of direct agent queries for analysis, there are also issues with an explosion of agent-generated apps, crawlers, and other similar users driving increased demand. There are a ton of recent examples of this in the geo world and beyond, like [server overload at OSM's Overpass API due to bot traffic](https://community.openstreetmap.org/t/overpass-api-performance-issues/140598/156), Zenodo struggling with ["sustained and aggressive load"](https://blog.zenodo.org/2026/01/28/2026-01-28-improvements-and-support-expectations/) requiring substantial infrastructure upgrades to handle dramatic increases in traffic, and the Big Ten Academic Alliance geospatial portal reporting itself as being ["overwhelmed by AI bots."](https://gin.btaa.org/updates/2024-12/)
 {/* vale on */}
 
-<PostFigure
-  n={2}
+<img
   src="/img/blog/zenodo-requests.webp"
-  href="https://blog.zenodo.org/2026/09/15/2026-09-15-stability-and-performance-updates/"
-  ratio="1200 / 1048"
   alt="A line chart of monthly views and downloads on Zenodo from January 2024 to August 2026. The line starts near 30 million, spikes to 58 million in August 2024, falls to 15 million, then climbs with large swings to about 104 million in mid-2026."
-  caption="Increase in incoming requests to Zenodo over time."
+  width="1200"
+  height="1048"
+  loading="lazy"
+  className="mt-8 block h-auto w-full"
 />
+<p className="mt-2 mb-8 text-small text-p-ink-3">[_Increase in incoming requests to Zenodo over time_](https://blog.zenodo.org/2026/09/15/2026-09-15-stability-and-performance-updates/)</p>
 
 {/* The author's voice, around direct quotes from Overpass and Zenodo staff. */}
 {/* vale off */}
@@ -63,6 +65,7 @@ A related issue is inefficiency of access patterns. Because the data on ODP are 
   poster="/video/phl-imagery-browser.webp"
   ratio="1224 / 910"
   caption="The 2025 Philadelphia aerial imagery in the Portolan Browser, streamed as COGs from Source Cooperative."
+  plain
   description="A screen recording of the Philadelphia Aerial Imagery catalog in the Portolan Browser. It opens the 2025 collection of 946 items, selects one item, and the aerial image of a city block loads on the map within seconds."
 />
 

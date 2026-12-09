@@ -36,6 +36,12 @@ interface PostLoopFigureProps {
   ratio: string;
   /** A text equivalent of the recording, for readers who cannot see it. */
   description: string;
+  /**
+   * Set the recording at the width of the text with no frame, no offset
+   * block, and a plain caption under it. This matches the plain img and
+   * caption pattern that some posts use for pictures.
+   */
+  plain?: boolean;
 }
 
 export function PostLoopFigure({
@@ -46,6 +52,7 @@ export function PostLoopFigure({
   poster,
   ratio,
   description,
+  plain = false,
 }: PostLoopFigureProps) {
   const t = useTranslations("blog");
   const tDemo = useTranslations("demo");
@@ -89,8 +96,14 @@ export function PostLoopFigure({
   }, []);
 
   return (
-    <figure ref={figureRef} dir="ltr" className="post-figure my-10">
-      <div className="post-media-frame relative overflow-hidden border border-p-line bg-p-paper">
+    <figure ref={figureRef} dir="ltr" className={plain ? "mt-8 mb-8" : "post-figure my-10"}>
+      <div
+        className={
+          plain
+            ? "relative overflow-hidden"
+            : "post-media-frame relative overflow-hidden border border-p-line bg-p-paper"
+        }
+      >
         <video
           ref={videoRef}
           loop
@@ -122,14 +135,18 @@ export function PostLoopFigure({
         )}
       </div>
 
-      <figcaption className="flex items-baseline gap-3 border border-p-line px-4 py-3">
-        <span className="shrink-0 text-small text-p-ink-3">
-          {t("figureLabel", { n })}
-        </span>
-        <span className="text-small leading-[1.55] text-p-ink-2 text-pretty">
-          {caption}
-        </span>
-      </figcaption>
+      {plain ? (
+        <figcaption className="mt-2 text-small text-p-ink-3">{caption}</figcaption>
+      ) : (
+        <figcaption className="flex items-baseline gap-3 border border-p-line px-4 py-3">
+          <span className="shrink-0 text-small text-p-ink-3">
+            {t("figureLabel", { n })}
+          </span>
+          <span className="text-small leading-[1.55] text-p-ink-2 text-pretty">
+            {caption}
+          </span>
+        </figcaption>
+      )}
 
       <p id={descriptionId} className="sr-only">
         {description}
