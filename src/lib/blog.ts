@@ -49,6 +49,18 @@ export interface BlogPost {
 /** Newest first. The index renders this order as written. */
 export const POSTS: BlogPost[] = [
   {
+    slug: "agent-ready-sdis-part-1",
+    title: "Agent-Ready SDIs",
+    subtitle: "Why agents and traditional SDIs don't mix",
+    date: "2026-12-09",
+    author: "Nissim Lebovits",
+    authorUrl: "https://nlebovits.github.io/",
+    image: "/img/blog/zenodo-requests.webp",
+    imagePosition: "center",
+    summary:
+      "Agents are overloading traditional spatial data infrastructures, and those infrastructures slow agents down. Cloud-native files in object storage fix both problems, and Portolan makes them easy to publish.",
+  },
+  {
     slug: "portolan-and-the-great-retooling",
     title: "Portolan and the Great Retooling",
     date: "2026-12-03",
