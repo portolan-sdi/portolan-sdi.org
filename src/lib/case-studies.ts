@@ -1,4 +1,4 @@
-import type { BlogPost } from "./blog";
+import type { Article } from "./blog";
 
 /**
  * The metadata of one case study. Each study keeps it in its own file,
@@ -6,7 +6,7 @@ import type { BlogPost } from "./blog";
  * `<slug>.mdx`. The file name gives the slug. So a new study adds files
  * and edits no shared file.
  */
-export type CaseStudyMeta = Omit<BlogPost, "slug"> & {
+export type CaseStudyMeta = Omit<Article, "slug"> & {
   /** The picture on the case study index, as a path under `public/`. */
   image: string;
   imageAlt: string;

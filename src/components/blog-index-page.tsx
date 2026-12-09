@@ -1,9 +1,10 @@
 "use client";
 
+import { useMemo, useSyncExternalStore } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Ltr } from "./ui";
-import { POSTS } from "@/lib/blog";
+import { POSTS, POST_TAGS, type PostTag } from "@/lib/blog";
 import { FEED_PATH } from "@/lib/feed";
 import { TUTORIALS } from "@/lib/tutorials";
 import { CASE_STUDIES } from "@/lib/case-studies";
@@ -12,13 +13,15 @@ import { SiteShell } from "./site-rail";
 
 // The index for the blog and for tutorials.
 //
-// The blog is a grid of cards. Each card has a picture from the post, the
-// title, the subtitle, and one line with the author, the date, and the
-// reading time. The cards have the same anatomy, by the owner's choice, and
-// a card shows no summary. A post with no author is by "The Portolan team".
+// Every section is a list of rows with rules between them. The left column
+// holds the date, the byline, and the reading time, and on the blog the tag
+// of the post. The right column holds the title and the summary. A blog post
+// with no author is by "The Portolan team". Tutorials carry no author.
 //
-// Tutorials are rows with rules between them. A tutorial has no author and
-// can have no picture, so it does not fit the card.
+// The blog has a search box, an author filter, and a type filter above the
+// list. The search matches every word of the query against the title, the
+// summary, the byline, the tag, and the text of the post. The filters live in
+// the URL query (?q=, ?author=, ?tag=), so a filtered list can be linked.
 //
 // Titles and summaries come from src/lib/blog.ts and src/lib/tutorials.ts, not
 // from messages/, because both are written in English only. Everything else on
@@ -36,16 +39,98 @@ interface BlogIndexPageProps {
   section?: ArticleSection;
   /** Reading time of each blog post in minutes, by slug. The route counts it. */
   readingMinutes?: Record<string, number>;
+  /** The text of each blog post, by slug, for the search. The route reads it. */
+  searchText?: Record<string, string>;
 }
+
+/** The author filter value for a post by the whole project. */
+const TEAM = "team";
+
+/** Fired after the filters rewrite the URL, so the list reads it again. */
+const FILTER_EVENT = "blog-filters";
+
+function subscribe(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener(FILTER_EVENT, onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener(FILTER_EVENT, onChange);
+  };
+}
+
+/** Set or clear one filter in the URL query. */
+function setFilter(name: "q" | "author" | "tag", value: string) {
+  const params = new URLSearchParams(window.location.search);
+  if (value) params.set(name, value);
+  else params.delete(name);
+  const search = params.toString();
+  window.history.replaceState(
+    null,
+    "",
+    `${window.location.pathname}${search ? `?${search}` : ""}`,
+  );
+  window.dispatchEvent(new Event(FILTER_EVENT));
+}
+
+function clearFilters() {
+  window.history.replaceState(null, "", window.location.pathname);
+  window.dispatchEvent(new Event(FILTER_EVENT));
+}
+
+const FIELD =
+  "h-11 w-full border border-p-line bg-p-paper px-4 text-body text-p-ink transition-colors placeholder:text-p-ink-3 focus:border-p-primary focus:outline-none";
 
 export function BlogIndexPage({
   section = "blog",
   readingMinutes = {},
+  searchText = {},
 }: BlogIndexPageProps) {
   const t = useTranslations(section);
   // The byline word and the feed label are shared with the blog.
   const tBlog = useTranslations("blog");
   const format = useFormatter();
+
+  // The URL query holds the filters. The server has no query, so it renders
+  // the whole list, and the filters apply once the page hydrates.
+  const search = useSyncExternalStore(
+    subscribe,
+    () => window.location.search,
+    () => "",
+  );
+  const params = useMemo(() => new URLSearchParams(search), [search]);
+  const query = params.get("q") ?? "";
+  const author = params.get("author") ?? "";
+  const tagParam = params.get("tag");
+  const tag: PostTag | "" = POST_TAGS.includes(tagParam as PostTag)
+    ? (tagParam as PostTag)
+    : "";
+
+  const authors = useMemo(
+    () => [...new Set(POSTS.map((post) => post.author ?? TEAM))],
+    [],
+  );
+
+  const posts = useMemo(() => {
+    const words = query.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    return POSTS.filter((post) => {
+      if (author && (post.author ?? TEAM) !== author) return false;
+      if (tag && !post.tags.includes(tag)) return false;
+      if (!words.length) return true;
+      const haystack = [
+        post.title,
+        post.summary,
+        post.author ?? tBlog("team"),
+        ...post.tags.map((name) => tBlog(`tags.${name}`)),
+        searchText[post.slug] ?? "",
+      ]
+        .join(" ")
+        .toLocaleLowerCase();
+      return words.every((word) => haystack.includes(word));
+    });
+  }, [query, author, tag, searchText, tBlog]);
+
+  const entries = section === "blog" ? posts : ENTRIES[section];
+  const filtered = Boolean(query || author || tag);
 
   return (
     <SiteShell>
@@ -83,93 +168,125 @@ export function BlogIndexPage({
 
       <section className="px-[var(--p-pad-section-x)] pb-[var(--p-pad-section-y)] pt-[clamp(28px,3.5vw,48px)]">
         <div className="mx-auto max-w-[1240px]">
-          {section === "blog" ? (
-            <ul className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {POSTS.map((post) => (
-                <li key={post.slug} className="group relative flex min-w-0 flex-col">
-                  {/* The picture is decoration. The title under it names
-                      the post, so the picture has no text of its own. A
-                      post with no picture shows the grid wash. */}
-                  <div className="graph-wash aspect-[3/2] overflow-hidden border border-p-line">
-                    {post.image && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={post.image}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover object-top"
-                        style={
-                          post.imagePosition
-                            ? { objectPosition: post.imagePosition }
-                            : undefined
-                        }
-                      />
-                    )}
-                  </div>
+          {section === "blog" && (
+            <div role="search" aria-label={tBlog("filters.label")} className="mb-8">
+              <div className="flex flex-col gap-4 md:flex-row md:items-end">
+                <label className="block min-w-0 md:flex-1">
+                  <span className="block text-small text-p-ink-3">
+                    {tBlog("filters.search")}
+                  </span>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setFilter("q", event.target.value)}
+                    placeholder={tBlog("filters.searchPlaceholder")}
+                    className={`mt-2 ${FIELD}`}
+                  />
+                </label>
+                <label className="block md:w-56">
+                  <span className="block text-small text-p-ink-3">
+                    {tBlog("filters.author")}
+                  </span>
+                  <select
+                    value={author}
+                    onChange={(event) => setFilter("author", event.target.value)}
+                    className={`mt-2 ${FIELD}`}
+                  >
+                    <option value="">{tBlog("filters.anyAuthor")}</option>
+                    {authors.map((name) => (
+                      <option key={name} value={name}>
+                        {name === TEAM ? tBlog("team") : name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="block md:w-48">
+                  <span className="block text-small text-p-ink-3">
+                    {tBlog("filters.tag")}
+                  </span>
+                  <select
+                    value={tag}
+                    onChange={(event) => setFilter("tag", event.target.value)}
+                    className={`mt-2 ${FIELD}`}
+                  >
+                    <option value="">{tBlog("filters.anyTag")}</option>
+                    {POST_TAGS.map((name) => (
+                      <option key={name} value={name}>
+                        {tBlog(`tags.${name}`)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
 
-                  {/* The link covers the whole card, so the picture and
-                      the text are one hit target. */}
-                  <h2 className="mt-5 text-card-title leading-[1.2] tracking-[-0.02em] text-pretty rtl:tracking-normal">
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="text-p-ink transition-colors after:absolute after:inset-0 group-hover:text-p-primary"
-                    >
-                      <span className="block font-bold">{post.title}</span>
-                      {post.subtitle && (
-                        <span className="mt-1 block font-normal text-p-ink-2 transition-colors group-hover:text-p-primary">
-                          {post.subtitle}
-                        </span>
-                      )}
-                    </Link>
-                  </h2>
+              <p aria-live="polite" className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-small text-p-ink-3">
+                <span>
+                  {tBlog("filters.count", { shown: posts.length, total: POSTS.length })}
+                </span>
+                {filtered && (
+                  <button
+                    type="button"
+                    onClick={clearFilters}
+                    className="cursor-pointer text-p-ink underline underline-offset-4 transition-colors hover:text-p-primary"
+                  >
+                    {tBlog("filters.clear")}
+                  </button>
+                )}
+              </p>
+            </div>
+          )}
 
-                  {/* Author, date, reading time. The name is Latin, so it
-                      holds its order inside Arabic. */}
-                  <p className="mt-3 text-small text-p-ink-3">
-                    {post.author ? <Ltr>{post.author}</Ltr> : tBlog("team")}
-                    {" · "}
-                    <time dateTime={post.date}>
-                      {format.dateTime(new Date(post.date), "postDate")}
-                    </time>
-                    {readingMinutes[post.slug] !== undefined && (
-                      <>
-                        {" · "}
-                        {tBlog("readingTime", {
-                          minutes: readingMinutes[post.slug],
-                        })}
-                      </>
-                    )}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          ) : (
-          <div className="border-t border-p-line">
-            {ENTRIES[section].map((post) => (
+          {section === "blog" && posts.length === 0 && (
+            <p className="border-t border-p-line py-8 text-body text-p-ink-2">
+              {tBlog("filters.none")}
+            </p>
+          )}
+
+          <div className={entries.length ? "border-t border-p-line" : undefined}>
+            {entries.map((post) => (
               <article
                 key={post.slug}
                 className="border-b border-p-line py-8 md:grid md:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] md:gap-10"
               >
-                <time
-                  dateTime={post.date}
-                  className="block text-small text-p-ink-3"
-                >
-                  {format.dateTime(new Date(post.date), "postDate")}
-                </time>
+                {/* The date, the byline, and the reading time share the
+                    left column. The byline carries no link here: the only
+                    hit target in a row is the title. */}
+                <div className="text-small text-p-ink-3">
+                  <time dateTime={post.date} className="block">
+                    {format.dateTime(new Date(post.date), "postDate")}
+                  </time>
+                  {post.author ? (
+                    <p className="mt-1">
+                      {tBlog("by")} <Ltr>{post.author}</Ltr>
+                    </p>
+                  ) : (
+                    section === "blog" && <p className="mt-1">{tBlog("team")}</p>
+                  )}
+                  {readingMinutes[post.slug] !== undefined && (
+                    <p className="mt-1">
+                      {tBlog("readingTime", { minutes: readingMinutes[post.slug] })}
+                    </p>
+                  )}
+                  {/* A tag filters the list to its type. */}
+                  {"tags" in post &&
+                    post.tags.map((name) => (
+                      <button
+                        key={name}
+                        type="button"
+                        onClick={() => setFilter("tag", name)}
+                        aria-pressed={tag === name}
+                        className="mt-1 block cursor-pointer text-p-ink underline underline-offset-4 transition-colors hover:text-p-primary"
+                      >
+                        {tBlog(`tags.${name}`)}
+                      </button>
+                    ))}
+                </div>
 
-                {/* The byline sits under the date, in the same mono column.
-                    It carries no link here: the only hit target on a card is
-                    the title. */}
-                {post.author && (
-                  <p className="mt-1 text-small text-p-ink-3 md:col-start-1">
-                    {tBlog("by")} <Ltr>{post.author}</Ltr>
-                  </p>
-                )}
-
-                <div className="mt-3 md:mt-0">
+                {/* Titles and summaries are English in every locale, so
+                    they keep English direction on an Arabic page. */}
+                <div dir="ltr" lang="en" className="mt-3 md:mt-0">
                   {/* The link spans both halves of the headline, so the whole
-                      title is one hit target. */}
+                      title is one hit target. Blog posts have no subtitle. */}
                   <h2 className="text-feature leading-[1.2] tracking-[-0.02em] text-pretty">
                     <Link
                       href={`/${section}/${post.slug}`}
@@ -191,7 +308,6 @@ export function BlogIndexPage({
               </article>
             ))}
           </div>
-          )}
         </div>
       </section>
     </SiteShell>

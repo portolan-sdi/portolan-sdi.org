@@ -320,7 +320,25 @@
     "previous": "السابق",
     "next": "التالي",
     "pagerLabel": "السابق والتالي",
-    "inThisArticle": "في هذا المقال"
+    "inThisArticle": "في هذا المقال",
+    "filters": {
+      "label": "تصفية المقالات",
+      "search": "بحث",
+      "searchPlaceholder": "ابحث في المقالات",
+      "author": "الكاتب",
+      "anyAuthor": "كل الكتّاب",
+      "tag": "النوع",
+      "anyTag": "كل الأنواع",
+      "count": "{shown} من {total} مقالات",
+      "clear": "مسح عوامل التصفية",
+      "none": "لا توجد مقالات تطابق عوامل التصفية هذه."
+    },
+    "tags": {
+      "release": "إصدار",
+      "explainer": "شرح",
+      "case-study": "دراسة حالة",
+      "round-up": "ملخص"
+    }
   },
   "tutorials": {
     "meta": {

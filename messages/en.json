@@ -320,7 +320,25 @@
     "previous": "Previous",
     "next": "Next",
     "pagerLabel": "Previous and next",
-    "inThisArticle": "In this article"
+    "inThisArticle": "In this article",
+    "filters": {
+      "label": "Filter posts",
+      "search": "Search",
+      "searchPlaceholder": "Search posts",
+      "author": "Author",
+      "anyAuthor": "All authors",
+      "tag": "Type",
+      "anyTag": "All types",
+      "count": "{shown} of {total} posts",
+      "clear": "Clear filters",
+      "none": "No posts match these filters."
+    },
+    "tags": {
+      "release": "Release",
+      "explainer": "Explainer",
+      "case-study": "Case study",
+      "round-up": "Round-up"
+    }
   },
   "tutorials": {
     "meta": {
