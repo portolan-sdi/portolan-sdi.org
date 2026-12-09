@@ -1,4 +1,3 @@
-import { PostLoopFigure } from "@/components/blog/post-loop-figure";
 
 _This article is Part 1 in a series of posts on how Portolan is built to be agent-ready._
 
@@ -52,17 +51,6 @@ If traditional SDIs are getting hit hard by agents, agents are seriously hampere
 {/* vale off */}
 For one thing, the data listed on ODP come from a range of different providers, each with their own norms. I've personally spent many, many hours with agents trying to navigate the quirks of ODP's different endpoints, file formats, and docs (or lack thereof). Some data are provided via Esri endpoints, or via Carto's SQL API. Many of these sources throttle or silently truncate results. Some sources are updated weekly, some never – and sometimes [data disappears with no notice](https://www.inquirer.com/opinion/commentary/mayor-parker-housing-plan-missing-data-20250625.html). Relatedly, because the data on ODP are offered in legacy formats like Shapefiles and GeoJSON, answering a simple question like "how many single-family housing units are within one kilometer of a train station" requires me to download both datasets in full before I even get to analyzing them – whereas, if they were stored as spatially sorted GeoParquet files, I could answer that question in seconds with a single DuckDB query.
 {/* vale on */}
-
-<PostLoopFigure
-  n={3}
-  webm="/video/phl-imagery-browser.webm"
-  mp4="/video/phl-imagery-browser.mp4"
-  poster="/video/phl-imagery-browser.webp"
-  ratio="1224 / 910"
-  caption="The 2025 Philadelphia aerial imagery in the Portolan Browser, streamed as COGs from Source Cooperative."
-  plain
-  description="A screen recording of the Philadelphia Aerial Imagery catalog in the Portolan Browser. It opens the 2025 collection of 946 items, selects one item, and the aerial image of a city block loads on the map within seconds."
-/>
 
 {/* The author's voice. "Powerful" describes models, not Portolan. */}
 {/* vale off */}
