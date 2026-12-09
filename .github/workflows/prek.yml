@@ -32,10 +32,12 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      # The Vale rules and release, at the tag the Vale workflow uses. The
-      # clone sits outside the workspace, so Vale and eslint never read it.
+      # scripts/prose_check.sh comes from portolan-ops main, because the v1
+      # tag predates it. The script exports the rules at v1, the same rules
+      # the Vale workflow uses. The clone sits outside the workspace, so Vale
+      # and eslint never read it.
       - name: Clone portolan-ops
-        run: git clone --quiet --branch v1 https://github.com/portolan-sdi/portolan-ops "$RUNNER_TEMP/ops"
+        run: git clone --quiet https://github.com/portolan-sdi/portolan-ops "$RUNNER_TEMP/ops"
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:

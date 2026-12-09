@@ -2,11 +2,14 @@
 # Run the org prose check the way the Vale workflow runs it, plus a check of
 # the post, tutorial, and case study titles and summaries.
 #
-# The prek hook and the Prek workflow call this script. It takes the rules
-# and the Vale release from portolan-ops at the v1 tag, the same ref the Vale
-# workflow uses. It finds portolan-ops in this order:
+# The prek hook and the Prek workflow call this script. It runs
+# scripts/prose_check.sh from a portolan-ops checkout of main, and that script
+# takes the rules from the v1 tag, the same rules the Vale workflow uses. The
+# v1 tag itself predates prose_check.sh, so the checkout must be main. This
+# script finds portolan-ops in this order:
 #
-#   1. $PORTOLAN_OPS, a checkout with its tags (the Prek workflow sets it)
+#   1. $PORTOLAN_OPS, a checkout of main with its tags (the Prek workflow
+#      sets it)
 #   2. ../portolan-ops next to the main checkout of this repo
 #   3. a clone in ${XDG_CACHE_HOME:-~/.cache}/portolan-ops
 #
