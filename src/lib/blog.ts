@@ -49,9 +49,8 @@ export interface BlogPost {
 /** Newest first. The index renders this order as written. */
 export const POSTS: BlogPost[] = [
   {
-    slug: "agent-ready-sdis-part-1",
-    title: "Agent-Ready SDIs",
-    subtitle: "Why agents and traditional SDIs don't mix",
+    slug: "dont-let-agents-break-your-sdi",
+    title: "Don't Let Agents Break Your SDI",
     date: "2026-12-09",
     author: "Nissim Lebovits",
     authorUrl: "https://nlebovits.github.io/",
