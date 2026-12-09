@@ -68,7 +68,7 @@ export const POSTS: BlogPost[] = [
     author: "Nissim Lebovits",
     authorUrl: "https://nlebovits.github.io/",
     summary:
-      "Legacy SDIs throttle, truncate, and slow down the agents that could get the most value from their data, while agent traffic overloads their servers. This first post in a series argues that agents work best with cloud-native files in object storage.",
+      "Legacy SDIs throttle, truncate, and slow down the agents that could get the most value from their data, while agent traffic overloads their servers. This first post in a series explains why Portolan is built around the cloud-native access patterns that agents work best with.",
   },
   {
     slug: "portolan-and-the-great-retooling",
@@ -78,7 +78,7 @@ export const POSTS: BlogPost[] = [
     author: "Nissim Lebovits",
     authorUrl: "https://nlebovits.github.io/",
     summary:
-      "At the CNG Forum in Utah, Ian Schuler described a \"Great Retooling\" toward cloud-native geospatial. Its tools are still hard to learn, and Portolan turns them into norms that most geospatial professionals can apply on their own.",
+      "At the CNG Forum in Utah, Ian Schuler described a \"Great Retooling\" toward cloud-native geospatial. Portolan makes it easy for geospatial professionals to take advantage of that shift without becoming experts in every cloud-native format.",
   },
   {
     slug: "ecosystem-round-up-november-2026",
@@ -117,7 +117,7 @@ export const POSTS: BlogPost[] = [
     author: "Chris Holmes",
     authorUrl: "https://9eo.org/",
     summary:
-      "On a flight to Oregon, an agent mirrored the open data of TriMet, Portland's transit agency, into a git-backed Portolan catalog. The catalog and a browser themed in TriMet's colors took under three hours of work.",
+      "On a flight to Oregon, Chris Holmes had an agent mirror the open data of TriMet, Portland's transit agency, into a git-backed Portolan catalog. The catalog and a browser themed in TriMet's colors took under three hours of work.",
   },
   {
     slug: "introducing-portolan",
