@@ -313,6 +313,10 @@
       "copied": "Copiado",
       "failed": "No se pudo copiar. Seleccione y copie el texto."
     },
+    "image": {
+      "expand": "Ampliar imagen",
+      "close": "Cerrar"
+    },
     "by": "Por",
     "team": "El equipo de Portolan",
     "readingTime": "{minutes} min de lectura",

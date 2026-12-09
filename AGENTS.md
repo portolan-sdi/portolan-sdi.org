@@ -239,11 +239,14 @@ JavaScript plugin function.
 - **Body styling** comes from `src/mdx-components.tsx`, the element map. There
   is no `prose` class and no typography plugin. Do not add one. Style a new
   element by adding it to that map.
-- **Media** in a blog post is a plain `<img>` at the width of the text, with
-  a centered caption under it in `text-small text-p-ink-3`, as in
-  `what-agents-want-from-an-sdi.mdx`. A meme or another small picture with
-  its own text takes no caption. It is centered at `max-w-[28rem]` with a
-  `border-p-line` rule. A loop takes `PostLoopFigure` with
+- **Media** in a blog post is `PostImage` in
+  `src/components/blog/post-image.tsx`, as in
+  `what-agents-want-from-an-sdi.mdx`. It sets the picture as a centered
+  inset, at most `28rem` wide, with a `border-p-line` rule, and its children
+  are a centered caption in `text-small text-p-ink-3`. Write the caption on
+  the line of the closing tag, or MDX wraps it in a body paragraph. A meme or
+  another picture with its own text takes no caption. A click opens the
+  picture at full size in a dialog. A loop takes `PostLoopFigure` with
   `plain`. Do not use the framed `PostFigure`, its offset block, or its
   boxed `Fig. N` caption in a blog post.
 - **Calls to action** use `PostCta` in `src/components/blog/post-cta.tsx`:

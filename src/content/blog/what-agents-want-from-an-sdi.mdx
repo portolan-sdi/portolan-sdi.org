@@ -1,17 +1,15 @@
+import { PostImage } from "@/components/blog/post-image";
 
 _This article is Part 1 in a series of posts on how Portolan is built to be agent-ready._
 
 Traditional spatial data infrastructures weren't built for the agent era. There are lots of examples of this, but one of the most prominent ones I've come across in the geo world is the OpenStreetMap community's challenges with the Overpass API, which is [getting hammered by agent-driven traffic](https://community.openstreetmap.org/t/overpass-api-performance-issues/140598/212).
 
-<img
+<PostImage
   src="/img/blog/overpass-forum-post.webp"
   alt="A post on the OpenStreetMap community forum. The author says the Overpass servers have been barely usable for over a year, that Nominatim, the tile servers, OSRM, and other OSM services face the same pressure, and that AI scrapers, autonomous AI agents, and AI-generated apps are behind it."
-  width="835"
-  height="530"
-  loading="lazy"
-  className="mt-8 block h-auto w-full"
-/>
-<p className="mt-2 mb-8 text-center text-small text-p-ink-3">A post on the OpenStreetMap community forum about the load on Overpass and other OSM services.</p>
+  width={835}
+  height={530}
+>A post on the OpenStreetMap community forum about the load on Overpass and other OSM services.</PostImage>
 
 {/* The author italicizes "the" for emphasis and keeps the phrase "at the same time". */}
 {/* vale off */}
@@ -25,15 +23,12 @@ The OSM folks are dealing with a double-edged sword. As [one commenter puts it](
 This problem isn't unique to OSM. As [one excellent MotherDuck article](https://motherduck.com/blog/agents-dont-query-like-humans-do/) puts it, "agents don't query like humans do" – they query _way_ more, sending 29 times more queries than human users, by MotherDuck's count. Agents also query far faster, with lots of small experiments, which can pose challenges for systems that can't scale rapidly up or down based on demand. On top of direct agent queries for analysis, there are also issues with an explosion of agent-generated apps, crawlers, and other similar users driving increased demand. There are a ton of recent examples of this in the geo world and beyond, like [server overload at OSM's Overpass API due to bot traffic](https://community.openstreetmap.org/t/overpass-api-performance-issues/140598/156), Zenodo struggling with ["sustained and aggressive load"](https://blog.zenodo.org/2026/01/28/2026-01-28-improvements-and-support-expectations/) requiring substantial infrastructure upgrades to handle dramatic increases in traffic, and the Big Ten Academic Alliance geospatial portal reporting itself as being ["overwhelmed by AI bots."](https://gin.btaa.org/updates/2024-12/)
 {/* vale on */}
 
-<img
+<PostImage
   src="/img/blog/zenodo-requests.webp"
   alt="A line chart of monthly views and downloads on Zenodo from January 2024 to August 2026. The line starts near 30 million, spikes to 58 million in August 2024, falls to 15 million, then climbs with large swings to about 104 million in mid-2026."
-  width="1200"
-  height="1048"
-  loading="lazy"
-  className="mt-8 block h-auto w-full"
-/>
-<p className="mt-2 mb-8 text-center text-small text-p-ink-3">[_Increase in incoming requests to Zenodo over time_](https://blog.zenodo.org/2026/09/15/2026-09-15-stability-and-performance-updates/)</p>
+  width={1200}
+  height={1048}
+>[_Increase in incoming requests to Zenodo over time_](https://blog.zenodo.org/2026/09/15/2026-09-15-stability-and-performance-updates/)</PostImage>
 
 {/* The author's voice, around direct quotes from Overpass and Zenodo staff. */}
 {/* vale off */}
@@ -52,13 +47,11 @@ If traditional SDIs are getting hit hard by agents, agents are seriously hampere
 For one thing, the data listed on ODP come from a range of different providers, each with their own norms. I've personally spent many, many hours with agents trying to navigate the quirks of ODP's different endpoints, file formats, and docs (or lack thereof). Some data are provided via Esri endpoints, or via Carto's SQL API. Many of these sources throttle or silently truncate results. Some sources are updated weekly, some never – and sometimes [data disappears with no notice](https://www.inquirer.com/opinion/commentary/mayor-parker-housing-plan-missing-data-20250625.html). Relatedly, because the data on ODP are offered in legacy formats like Shapefiles and GeoJSON, answering a simple question like "how many single-family housing units are within one kilometer of a train station" requires me to download both datasets in full before I even get to analyzing them – whereas, if they were stored as spatially sorted GeoParquet files, I could answer that question in seconds with a single DuckDB query.
 {/* vale on */}
 
-<img
+<PostImage
   src="/img/blog/agent-shapefiles-meme.webp"
   alt="A four-panel meme of Gru presenting a plan on a flip chart. Panel 1: Pay for a frontier model. Panel 2: Point it at an open data portal. Panel 3: It spends six hours downloading Shapefiles. In panel 4, Gru looks back at the same chart in dismay."
-  width="700"
-  height="449"
-  loading="lazy"
-  className="mx-auto my-10 block h-auto w-full max-w-[28rem] border border-p-line"
+  width={700}
+  height={449}
 />
 
 {/* The author's voice. "Powerful" describes models, not Portolan. */}
