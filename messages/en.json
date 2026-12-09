@@ -333,7 +333,7 @@
       "clear": "Clear filters",
       "none": "No posts match these filters."
     },
-    "tagsLabel": "Tags",
+    "tagsLabel": "Tags:",
     "tags": {
       "release": "Release",
       "explainer": "Explainer",

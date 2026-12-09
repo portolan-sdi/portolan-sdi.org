@@ -297,28 +297,12 @@ export function BlogIndexPage({
                   )}
                 </p>
 
-                {/* A second line with the tags. A tag is a square label with
-                    a rule around it, so it reads as a tag and not as a link.
-                    Pressing one filters the list to its type. */}
+                {/* A second line lists the tags in plain text. */}
                 {"tags" in post && (
-                  <div className="mt-3 flex flex-wrap items-center gap-2 text-small">
-                    <span className="text-p-ink-3">{tBlog("tagsLabel")}</span>
-                    {post.tags.map((name) => (
-                      <button
-                        key={name}
-                        type="button"
-                        onClick={() => setFilter("tag", name)}
-                        aria-pressed={tag === name}
-                        className={`cursor-pointer border px-2 py-0.5 transition-colors hover:border-p-primary hover:text-p-primary ${
-                          tag === name
-                            ? "border-p-primary text-p-primary"
-                            : "border-p-line text-p-ink-2"
-                        }`}
-                      >
-                        {tBlog(`tags.${name}`)}
-                      </button>
-                    ))}
-                  </div>
+                  <p className="mt-1 text-small text-p-ink-3">
+                    {tBlog("tagsLabel")}{" "}
+                    {post.tags.map((name) => tBlog(`tags.${name}`)).join(", ")}
+                  </p>
                 )}
               </article>
             ))}
