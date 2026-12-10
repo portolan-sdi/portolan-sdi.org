@@ -241,7 +241,7 @@ JavaScript plugin function.
   element by adding it to that map.
 - **Media** in a blog post is `PostImage` in
   `src/components/blog/post-image.tsx`, as in
-  `what-agents-want-from-an-sdi.mdx`. It sets the picture as a centered
+  `sdis-for-the-agent-era.mdx`. It sets the picture as a centered
   inset, at most `28rem` wide, with a `border-p-line` rule, and its children
   are a centered caption in `text-small text-p-ink-3`. Write the caption on
   the line of the closing tag, or MDX wraps it in a body paragraph. A meme or
