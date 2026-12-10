@@ -54,7 +54,7 @@ export const POSTS: BlogPost[] = [
     date: "2026-12-08",
     author: "Chris Holmes",
     authorUrl: "https://9eo.org/",
-    image: "/video/tulip-map.webp",
+    image: "/img/blog/better-sdi-crop-chart.webp",
     summary:
       "Spatial data infrastructure got the policy right and the technology wrong. Seven dimensions for better SDI technology, and how AI agents could change how people use it.",
   },
