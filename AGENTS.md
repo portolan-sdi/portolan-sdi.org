@@ -180,7 +180,7 @@ portolan-ops. The rules below cover how this site spends them.
 - **Surfaces are flat, rules are black.** Shadow tokens render as `none` or a single rule, never a glassy drop shadow. Separate content with rules, not cards or soft background bands. Structural rules (`border-p-line`) are near-black ink and 1px. There is no `border-p-line-strong`: a color token cannot hold a weight. The rule between two homepage sections is `border-t border-p-line`, the top bar closes with the same rule, and the footer opens with it on every page. The soft tier (`border-p-line-soft`) is only for interior separators inside an already-bordered block. Do not lighten the black rules to pale hairlines.
 - **Color fields:** The only full-bleed color bands are the homepage challenge, "Why Portolan", and registry sections (`--p-ink`, with a picture under "Why Portolan"), the blue footer, and the `PageHero` picture band on every route except the homepage. Case study cards are `--p-ink` on the page ground. Text on these fields is `--p-on-primary` (`--p-bg` on the cards). No other section takes a color band. `--p-bg-soft` alternating bands and gradients are banned. Credits for pictures and icons go in `README.md`, never on the page. DESIGN.md describes each field.
 - **Graph-paper wash:** The class `graph-wash` in `src/app/globals.css` draws the faint blue 24px grid by mixing `--p-primary` into transparent, so it adds no token. Use it inside annotated figures and, at full width, behind the homepage hero and the homepage solution section.
-- **Annotated figures are the sanctioned illustration motif.** Technical diagrams drawn as inline SVG in `--p-primary` strokes with tiny mono labels, dashed leader lines, and the `graph-wash` grid. The reference implementation is the cost scale in `src/components/home/cost-scale.tsx`, which no page renders now. `HeroFigure` and `PipelineFigure` are Canvas 2D figures, not annotated figures. A homepage figure has no `Fig. N` caption row. That row is the pattern for blog post figures (`PostFigure`). Figures never mirror in RTL (`dir="ltr"`), and format and tool names inside figures stay Latin. Compass roses and rhumb lines remain banned.
+- **Annotated figures are the sanctioned illustration motif.** Technical diagrams drawn as inline SVG in `--p-primary` strokes with tiny mono labels, dashed leader lines, and the `graph-wash` grid. The reference implementation is the cost scale in `src/components/home/cost-scale.tsx`, which no page renders now. `HeroFigure` and `PipelineFigure` are Canvas 2D figures, not annotated figures. A homepage figure has no `Fig. N` caption row. That row is the pattern for tutorial and case study figures (`PostFigure`). Blog posts use plain pictures (see **Blog**). Figures never mirror in RTL (`dir="ltr"`), and format and tool names inside figures stay Latin. Compass roses and rhumb lines remain banned.
 - **Section kickers:** the body face, `text-small`, `text-p-ink-3`, the label string only. No mono, no `NN ·` index prefixes (numbers are reserved for real sequences like the how-it-works steps), no `// EYEBROW` punctuation, no uppercase, no wide tracking. The homepage has two eyebrows and one label: "The challenge" and "The solution" (`challenge.eyebrow`, `solution.eyebrow`), and `about.logosLabel` above the logos. The challenge eyebrow takes `--p-on-primary` on the ink band. Put no small label above any other homepage heading, card title, or figure.
 - **Mono is for code only.** JetBrains Mono (`font-mono`) sets code blocks, inline code, typeable identifiers in prose (the `<m>` tags), the text inside the two homepage figures, and arrows. Everything else is the body face, in sentence case: kickers, labels, dates, captions, tags, buttons, and controls. Mono labels in capitals with wide tracking read as agent output. Do not put a label or a button back in mono.
 - **Links and buttons:** A call to action is a text link over a rule, not a filled block. `Btn` (`src/components/ui/btn.tsx`) with `variant="link"` is the body face at `text-body`, weight 600, in sentence case, in `--p-ink` over a 2px `--p-line` rule. On hover the text and the rule turn `--p-primary` together. A link never changes only its rule or only its text. The homepage has no filled button. The filled variants of `Btn` are for a call to action inside a blog post (`PostCta`). On an ink card, the same link is `--p-bg` over a `--p-bg` rule.
@@ -213,17 +213,24 @@ JavaScript plugin function.
   `dynamicParams = false`, so an unknown slug is a 404.
 - **Post metadata** lives in `src/lib/blog.ts`. A new post needs an entry in
   `POSTS` and a matching MDX file. The index, the sitemap, and
-  `generateMetadata` all read that list.
-- **The blog index is a grid of cards**, 1 column, then 2 from `sm`, then 3
-  from `lg`. Each card has a picture from the post, the title, the subtitle,
-  and one line with the author, the date, and the reading time. A card shows
-  no summary. The cards have the same anatomy. The
-  picture is the `image` field of the post in `src/lib/blog.ts`, and it must
-  be a picture that the post body shows. A post with no author is by "The
-  Portolan team" (`blog.team`). The blog route counts the reading time from
-  the MDX source with `readingMinutes` in `src/lib/reading-time.ts`. The
-  guides index stays as rows, because a guide has no author and can have no
-  picture.
+  `generateMetadata` all read that list. A post has one title line and no
+  subtitle, and the `BlogPost` type forbids `subtitle`. Each post takes one
+  or more tags from `POST_TAGS`, which name what the post does: release,
+  explainer, case study, or round-up. Do not add a tag for a format or a
+  tool, because those appear in almost every post.
+- **Summaries** feed the blog index, the meta description, and the feed.
+  Write each one for its post: say what the post covers, with its concrete
+  facts. The prose hook checks every title and summary with Vale.
+- **The blog index is a list of rows.** Each row shows the title and the
+  summary, then a line with the date, the byline, and the reading time, then
+  a line that reads "Tags:" and lists the tags in plain text, in the same
+  style as the date line. Tags are not links and have no box. The type
+  filter narrows the list by tag. The index shows no pictures. A post with no author is by "The Portolan team"
+  (`blog.team`). The blog route counts the reading time from the MDX source
+  with `readingMinutes` in `src/lib/reading-time.ts`. Above the list, a
+  search box and two filters (author and type) narrow the rows. The search
+  matches the title, the summary, the byline, the tags, and the text of the
+  post. The filters live in the URL query, so a filtered list can be linked.
 - **Posts are English only.** Post titles and summaries live in
   `src/lib/blog.ts`, not in `messages/`. This is the one exception to the rule
   that every user-facing string lives in `messages/`. A reader on `/es/` or
@@ -232,9 +239,16 @@ JavaScript plugin function.
 - **Body styling** comes from `src/mdx-components.tsx`, the element map. There
   is no `prose` class and no typography plugin. Do not add one. Style a new
   element by adding it to that map.
-- **Media** uses `PostFigure` in `src/components/blog/post-figure.tsx`. Omit
-  its `src` while an asset is missing and it draws a framed placeholder that
-  names the pending file.
+- **Media** in a blog post is `PostImage` in
+  `src/components/blog/post-image.tsx`, as in
+  `sdis-for-the-agent-era.mdx`. It sets the picture as a centered
+  inset, at most `28rem` wide, with a `border-p-line` rule, and its children
+  are a centered caption in `text-small text-p-ink-3`. Write the caption on
+  the line of the closing tag, or MDX wraps it in a body paragraph. A meme or
+  another picture with its own text takes no caption. A click opens the
+  picture at full size in a dialog. A loop takes `PostLoopFigure` with
+  `plain`. Do not use the framed `PostFigure`, its offset block, or its
+  boxed `Fig. N` caption in a blog post.
 - **Calls to action** use `PostCta` in `src/components/blog/post-cta.tsx`:
   one primary button centered in the text column, with no text around it.
   Use a few per piece, not one per section.

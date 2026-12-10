@@ -313,6 +313,10 @@
       "copied": "Copied",
       "failed": "Copy failed. Select and copy the text."
     },
+    "image": {
+      "expand": "Expand image",
+      "close": "Close"
+    },
     "by": "By",
     "team": "The Portolan team",
     "readingTime": "{minutes} min read",
@@ -320,7 +324,26 @@
     "previous": "Previous",
     "next": "Next",
     "pagerLabel": "Previous and next",
-    "inThisArticle": "In this article"
+    "inThisArticle": "In this article",
+    "filters": {
+      "label": "Filter posts",
+      "search": "Search",
+      "searchPlaceholder": "Search posts",
+      "author": "Author",
+      "anyAuthor": "All authors",
+      "tag": "Type",
+      "anyTag": "All types",
+      "count": "{shown} of {total} posts",
+      "clear": "Clear filters",
+      "none": "No posts match these filters."
+    },
+    "tagsLabel": "Tags:",
+    "tags": {
+      "release": "Release",
+      "explainer": "Explainer",
+      "case-study": "Case study",
+      "round-up": "Round-up"
+    }
   },
   "tutorials": {
     "meta": {

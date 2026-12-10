@@ -1,0 +1,97 @@
+import { PostImage } from "@/components/blog/post-image";
+
+_This article is Part 1 in a series of posts on how Portolan is built to be agent-ready._
+
+Traditional spatial data infrastructures weren't built for the agent era. There are lots of examples of this, but one of the most prominent ones I've come across in the geo world is the OpenStreetMap community's challenges with the Overpass API, which is [getting hammered by agent-driven traffic](https://community.openstreetmap.org/t/overpass-api-performance-issues/140598/212).
+
+<PostImage
+  src="/img/blog/overpass-forum-post.webp"
+  alt="A post on the OpenStreetMap community forum. The author says the Overpass servers have been barely usable for over a year, that Nominatim, the tile servers, OSRM, and other OSM services face the same pressure, and that AI scrapers, autonomous AI agents, and AI-generated apps are behind it."
+  width={835}
+  height={530}
+>A post on the OpenStreetMap community forum about the load on Overpass and other OSM services.</PostImage>
+
+{/* The author italicizes "the" for emphasis and keeps the phrase "at the same time". */}
+{/* vale off */}
+The OSM folks are dealing with a double-edged sword. As [one commenter puts it](https://community.openstreetmap.org/t/current-and-future-osm-querying-tools-overpass-and-alternatives-for-public-applications/150989/8), they're becoming _the_ go-to for location data – something that would have been a dream years ago. But at the same time, this popularity – driven in no small part by agents making it easier and easier to access OSM data – is pushing their infrastructure past its limits and making it hard to deliver the very data that makes OSM valuable.
+{/* vale on */}
+
+## "Agents don't query like humans do"
+
+{/* The author's voice. The list names three real incidents, and "Big Ten" is a proper name. */}
+{/* vale off */}
+This problem isn't unique to OSM. As [one excellent MotherDuck article](https://motherduck.com/blog/agents-dont-query-like-humans-do/) puts it, "agents don't query like humans do" – they query _way_ more, sending 29 times more queries than human users, by MotherDuck's count. Agents also query far faster, with lots of small experiments, which can pose challenges for systems that can't scale rapidly up or down based on demand. On top of direct agent queries for analysis, there are also issues with an explosion of agent-generated apps, crawlers, and other similar users driving increased demand. There are a ton of recent examples of this in the geo world and beyond, like [NOAA's ERDDAP servers being crashed by bots requesting entire datasets as a single file](https://groups.google.com/g/erddap/c/XcvPkoGtchg), Zenodo struggling with ["sustained and aggressive load"](https://blog.zenodo.org/2026/01/28/2026-01-28-improvements-and-support-expectations/) requiring substantial infrastructure upgrades to handle dramatic increases in traffic, and the Big Ten Academic Alliance geospatial portal being ["overwhelmed by AI bots."](https://gin.btaa.org/updates/2024-12/)
+{/* vale on */}
+
+<PostImage
+  src="/img/blog/zenodo-requests.webp"
+  alt="A line chart of monthly views and downloads on Zenodo from January 2024 to August 2026. The line starts near 30 million, spikes to 58 million in August 2024, falls to 15 million, then climbs with large swings to about 104 million in mid-2026."
+  width={1200}
+  height={1048}
+>[_Increase in incoming requests to Zenodo over time_](https://blog.zenodo.org/2026/09/15/2026-09-15-stability-and-performance-updates/)</PostImage>
+
+{/* The author's voice, around direct quotes from Overpass and Zenodo staff. */}
+{/* vale off */}
+In all of these cases, maintainers were stuck dealing with the fallout. [Overpass maintainers report](https://community.openstreetmap.org/t/overpass-api-performance-issues/140598/74) building new systems to meter CPU time, including temporarily blocking clients that go past certain limits and directly reaching out to some of the heaviest users to work with them to change how they access OSM data. One maintainer [recently wrote](https://community.openstreetmap.org/t/overpass-api-performance-issues/140598/157) that "Adding another server unfortunately has become so expensive that it is not an option. We have to make do with the resources we have." At the end of 2025, [Zenodo staff reported](https://blog.zenodo.org/2025/11/25/2025-11-14-search-api-updates/) "blocking misbehaving clients on an almost daily basis to maintain stability," and in September of 2026 [wrote that](https://blog.zenodo.org/2026/09/15/2026-09-15-stability-and-performance-updates/) – despite prior improvements and "scaling up Zenodo's infrastructure" – "continued growth in demand, together with an increase in automated traffic, has created new performance challenges." While increased uptake of data is arguably _the_ goal of publishing data in the first place, we're seeing what happens when that uptake puts unsustainable pressure on the digital infrastructure that provides the data, and on the human maintainers responsible for that infrastructure.
+{/* vale on */}
+
+## Agents don't work well with traditional SDIs
+
+{/* The author's voice. */}
+{/* vale off */}
+If traditional SDIs are getting hit hard by agents, agents are seriously hampered by traditional SDIs, too. Take the example of [OpenDataPhilly](https://opendataphilly.org/). Personally, I think that ODP is about as good a traditional SDI as you can find. It organizes terabytes of data across nearly five hundred datasets, and is a crucial piece of infrastructure for civic technologists, journalists, urban planners, etc. in Philadelphia. ODP is awesome – but it's also full of challenges for agents.
+{/* vale on */}
+
+{/* The author's voice. The endpoints, formats, and docs are three real sources of friction. "A single" contrasts one query with two full downloads. */}
+{/* vale off */}
+For one thing, the data listed on ODP come from a range of different providers, each with their own norms. (ODP doesn't host any data itself; it's "just" a front-end.) I've personally spent many, many hours with agents trying to navigate the quirks of different endpoints, file formats, and docs (or lack thereof) listed on ODP. Some data are provided via Esri endpoints, or via Carto's SQL API. Many of these sources throttle or silently truncate results. Some sources are updated weekly, some never – and sometimes [data disappears with no notice](https://www.inquirer.com/opinion/commentary/mayor-parker-housing-plan-missing-data-20250625.html). Relatedly, because the data on ODP are offered in legacy formats like Shapefiles and GeoJSON, answering a simple question like "how many single-family housing units are within one kilometer of a train station" requires me to download both datasets in full before I even get to analyzing them – whereas, if they were stored as spatially sorted GeoParquet files, I could answer that question in seconds with a single DuckDB query.
+{/* vale on */}
+
+<PostImage
+  src="/img/blog/agent-shapefiles-meme.webp"
+  alt="A four-panel meme of Gru presenting a plan on a flip chart. Panel 1: Pay for a frontier model. Panel 2: Point it at an open data portal. Panel 3: It spends six hours downloading Shapefiles. In panel 4, Gru looks back at the same chart in dismay."
+  width={700}
+  height={449}
+/>
+
+{/* The author's voice. "Powerful" describes models, not Portolan. */}
+{/* vale off */}
+So, while it's true that you could just throw absurd quantities of tokens at wrangling the data listed on ODP, doing so is both wildly inefficient _and_ error-prone. Because of the inconsistency of formatting and storage, and the challenges with efficiently accessing the necessary bytes, you'd end up with a bunch of high-powered agents that are spending most of their time on trivial tasks like reconciling conflicting projections and waiting for downloads to finish. Even in a scenario in which every dataset on ODP was impeccably maintained by its publisher, the limitations of legacy SDIs would continue to severely curtail the efficiency of even the most powerful agents when working with these data.
+{/* vale on */}
+
+## Agents like cloud-native!
+
+As it turns out, [the cloud-native geo approach](https://guide.cloudnativegeo.org/) makes everyone happy – including human SDI maintainers and the agents working with the data.
+
+For one thing, publishing data in cloud-native formats in object storage solves most of the problems associated with maintaining a traditional SDI in the age of agents. Object storage eliminates the challenges of scaling up and down to meet demand, and requires no management of custom APIs, servers, or databases. Egress fees are far lower than the cost of maintaining a traditional server, and data publishers can turn on rate-limiting or requester-pays (like USGS does for Landsat) to prevent abusive use of datasets; get analytics on who's accessing data, how, and from where; and even charge for access to data.
+
+{/* The author's caption. */}
+{/* vale off */}
+<PostImage
+  src="/img/blog/swisstopo-fair-use.webp"
+  alt="The overview page of the geo.admin.ch API docs. Under Fair Use, it asks users who want entire datasets or many features not to send many small bounding-box queries, says it blocks clients that do, and points them to the STAC API instead. Under AI Agents, it says agents can read the same rules in llms.txt."
+  width={1719}
+  height={1292}
+>Switzerland's national mapping agency now [explicitly directs agents](https://docs.geo.admin.ch/get-started/overview.html) to use cloud-optimized versions of its data via their STAC catalog.</PostImage>
+{/* vale on */}
+
+Simultaneously, agents love working with cloud-optimized data. As [Ian Schuler has explained](https://mapscaping.podbean.com/e/the-great-retooling/),
+
+{/* A direct quote from Ian Schuler. Quoted text keeps its words. */}
+{/* vale off */}
+> Agents want to look over large masses of data efficiently, grab just the bits that are interesting, and transform that data without a lot of overhead. Those access patterns are fairly predictable, and right now the cloud-native data formats are the best available approach for accomplishing them.
+{/* vale on */}
+
+{/* The author's voice. The three outcomes are the three groups the post discusses. */}
+{/* vale off */}
+When they're no longer bottlenecked by inconsistent access patterns and glacial download speeds, agents can [unleash their full analytical potential](https://jatorre.github.io/carto-ogc-helsinki/webapp/). And the benefits also compound; an S3 bucket entails substantially less infrastructure to maintain than, say, a GeoServer instance, _and_ cloud-native formats enable much more efficient queries, which both reduces load on the system and allows agents to do their work more efficiently. So we end up with a win-win-win, in which data becomes more accessible, human maintainers have less work to do, and agents can focus their efforts on meaningful data analysis rather than navigating server timeouts.
+{/* vale on */}
+
+## The Portolan angle
+
+Our goal with Portolan is to make it easy for many more data publishers to get these benefits [without having to be experts](/blog/portolan-and-the-great-retooling) in every quirk of the underlying specifications and tooling. As I'll talk about more in the rest of this blog series, Portolan is deliberately built with these agent preferences in mind. We make it easy to publish properly cloud-optimized files; enforce clear, consistent catalog layouts; encourage agent-friendly practices like sample queries in an [AGENTS.md](https://agents.md/) and [good metadata](https://cayetanobv.github.io/ogc-metadata-summit-bolzano/); and have [written skills](https://github.com/portolan-sdi/portolan-skills/blob/main/skills/reading-portolan/SKILL.md) to help agents query Portolan catalogs as efficiently and reliably as possible, even with terabyte-scale catalogs. We're also continuing to learn about what agents like – based on our own experience building Portolan – and incorporate those takeaways back into the Portolan spec and tooling.
+
+{/* The author chose the phrase "close this gap". */}
+{/* vale off */}
+There's enormous value to be had in making the world's geospatial information more accessible, but currently, this is bottlenecked by a major mismatch between how legacy SDIs function and what agents want from data. This slows down analysis and also imposes an unfair burden on human data publishers. With Portolan, we hope to close this gap by making it easy to publish serverless, agent-ready SDIs that lower the burden on maintainers and make information itself more accessible.
+{/* vale on */}

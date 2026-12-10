@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Ltr } from "./ui";
-import type { BlogPost } from "@/lib/blog";
+import type { Article } from "@/lib/blog";
 import type { Heading } from "@/lib/headings";
 import { ENTRIES, type ArticleSection } from "./blog-index-page";
 import { PostToc } from "./blog/post-toc";
@@ -31,7 +31,7 @@ import { SiteShell } from "./site-rail";
 // entries in the same section.
 
 interface BlogPostPageProps {
-  post: BlogPost;
+  post: Article;
   heading?: ReactNode;
   section?: ArticleSection;
   /** The body's `##` headings, read from the MDX source by the route. */
