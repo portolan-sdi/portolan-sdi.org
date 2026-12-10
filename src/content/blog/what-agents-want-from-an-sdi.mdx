@@ -65,6 +65,16 @@ As it turns out, [the cloud-native geo approach](https://guide.cloudnativegeo.or
 
 For one thing, publishing data in cloud-native formats in object storage solves most of the problems associated with maintaining a traditional SDI in the age of agents. Object storage eliminates the challenges of scaling up and down to meet demand, and requires no management of custom APIs, servers, or databases. Egress fees are far lower than the cost of maintaining a traditional server, and data publishers can turn on rate-limiting or requester-pays (like USGS does for Landsat) to prevent abusive use of datasets; get analytics on who's accessing data, how, and from where; and even charge for access to data.
 
+{/* The author's caption. */}
+{/* vale off */}
+<PostImage
+  src="/img/blog/swisstopo-fair-use.webp"
+  alt="The Fair Use and AI Agents sections of the geo.admin.ch API docs. Under Fair Use, it asks users who want entire datasets or many features not to send many small bounding-box queries, says it blocks clients that do, and points them to the STAC API instead. Under AI Agents, it says agents can read the same rules in llms.txt."
+  width={880}
+  height={690}
+>Switzerland's national mapping agency now explicitly directs agents to use cloud-optimized versions of its data via their STAC catalog, rather than their live services.</PostImage>
+{/* vale on */}
+
 Simultaneously, agents love working with cloud-optimized data. As [Ian Schuler has explained](https://mapscaping.podbean.com/e/the-great-retooling/),
 
 {/* A direct quote from Ian Schuler. Quoted text keeps its words. */}
