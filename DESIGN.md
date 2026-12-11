@@ -315,7 +315,7 @@ The `/quickstart` route is the "Getting started" page (`quickstart-page.tsx`). I
 
 ### Talks
 
-The `/talks` route has no color band. Its cards follow the blog index: a grid of 1, 2, then 3 columns, each card with a whole screenshot in a 16:10 frame, the title with the `↗` arrow, the description, and a line with the speaker and the event.
+The `/talks` route has no color band. Its cards are in a grid of 1, 2, then 3 columns, each card with a whole screenshot in a 16:10 frame, the title with the `↗` arrow, the description, and a line with the speaker and the event.
 
 ### Case study pages
 

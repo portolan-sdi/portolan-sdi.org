@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BlogIndexPage } from "@/components";
 import { POSTS } from "@/lib/blog";
-import { readingMinutes } from "@/lib/reading-time";
+import { proseText, readingMinutes } from "@/lib/reading-time";
 import { FEED_URL } from "@/lib/feed";
 import { alternateLanguages, localeUrl } from "@/lib/site";
 
@@ -55,21 +55,24 @@ export default async function Blog({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  // Each card shows a reading time. The count comes from the MDX source,
-  // which this route reads when the page is built.
+  // Each row shows a reading time, and the search reads the text of each
+  // post. Both come from the MDX source, which this route reads when the
+  // page is built.
+  const sources = await Promise.all(
+    POSTS.map(async (post) => [
+      post.slug,
+      await readFile(
+        path.join(process.cwd(), "src/content/blog", `${post.slug}.mdx`),
+        "utf8",
+      ),
+    ]),
+  );
   const minutes = Object.fromEntries(
-    await Promise.all(
-      POSTS.map(async (post) => [
-        post.slug,
-        readingMinutes(
-          await readFile(
-            path.join(process.cwd(), "src/content/blog", `${post.slug}.mdx`),
-            "utf8",
-          ),
-        ),
-      ]),
-    ),
+    sources.map(([slug, source]) => [slug, readingMinutes(source)]),
+  );
+  const text = Object.fromEntries(
+    sources.map(([slug, source]) => [slug, proseText(source)]),
   );
 
-  return <BlogIndexPage readingMinutes={minutes} />;
+  return <BlogIndexPage readingMinutes={minutes} searchText={text} />;
 }
