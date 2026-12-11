@@ -56,6 +56,12 @@ export type BlogPost = Omit<Article, "subtitle"> & {
   subtitle?: never;
   /** One or more of POST_TAGS. */
   tags: PostTag[];
+  /**
+   * The picture that link previews show, as a path under `public/`. It sets
+   * `og:image` and the Twitter card image. Use a picture from the post, or a
+   * variant of one. The blog index shows no pictures.
+   */
+  image: string;
 };
 
 /** Newest first. The index renders this order as written. */
@@ -67,6 +73,7 @@ export const POSTS: BlogPost[] = [
     tags: ["explainer"],
     author: "Nissim Lebovits",
     authorUrl: "https://nlebovits.github.io/",
+    image: "/img/blog/zenodo-requests.webp",
     summary:
       "Legacy SDIs throttle, truncate, and slow down the agents that could get the most value from their data, while agent traffic overloads their servers. This first post in a series explains why Portolan is built around the cloud-native access patterns that agents work best with.",
   },
@@ -77,6 +84,7 @@ export const POSTS: BlogPost[] = [
     tags: ["explainer"],
     author: "Nissim Lebovits",
     authorUrl: "https://nlebovits.github.io/",
+    image: "/img/blog/retooling-adoption-curve-portolan.webp",
     summary:
       "At the CNG Forum in Utah, Ian Schuler described a \"Great Retooling\" toward cloud-native geospatial. Portolan makes it easy for geospatial professionals to take advantage of that shift without becoming experts in every cloud-native format.",
   },
@@ -87,6 +95,7 @@ export const POSTS: BlogPost[] = [
     tags: ["round-up"],
     author: "Chris Holmes",
     authorUrl: "https://9eo.org/",
+    image: "/video/roundup-pergamino.webp",
     summary:
       "In the three months since launch, the Portolan registry grew from 18 catalogs to 104, many from contributors outside the core team. Highlights include 36 million field boundaries from WRI and a QGIS plugin that searches the whole registry.",
   },
@@ -96,6 +105,7 @@ export const POSTS: BlogPost[] = [
     date: "2026-11-18",
     tags: ["release"],
     author: "Cayetano Benavent",
+    image: "/img/blog/spec-v0-3-release.webp",
     summary:
       "Portolan v0.3 accepts Parquet with native geometry types and lets assets link to data where it already sits, with s3:// URLs. It also opens incubating drafts for a STAC-GeoParquet catalog index, Zarr, and Apache Iceberg.",
   },
@@ -106,6 +116,7 @@ export const POSTS: BlogPost[] = [
     tags: ["case-study"],
     author: "Chris Holmes",
     authorUrl: "https://9eo.org/",
+    image: "/video/firms-explorer.webp",
     summary:
       "This mirror publishes 25 years of NASA FIRMS fire detections as year-partitioned GeoParquet, which a GitHub Action updates several times a day. Most of the post covers the browser explorer, which reads yearly PMTiles with a column for each day.",
   },
@@ -116,6 +127,7 @@ export const POSTS: BlogPost[] = [
     tags: ["case-study"],
     author: "Chris Holmes",
     authorUrl: "https://9eo.org/",
+    image: "/img/blog/trimet-developer-page.webp",
     summary:
       "On a flight to Oregon, Chris Holmes had an agent mirror the open data of TriMet, Portland's transit agency, into a git-backed Portolan catalog. The catalog and a browser themed in TriMet's colors took under three hours of work.",
   },
@@ -124,6 +136,7 @@ export const POSTS: BlogPost[] = [
     title: "Introducing Portolan",
     date: "2026-09-02",
     tags: ["release"],
+    image: "/video/portolan-demo-one.jpg",
     summary:
       "Portolan is an open-source specification and toolkit for publishing geospatial data as cloud-native files with STAC metadata in object storage, with no servers or databases to run. The launch post walks through the specification and the first catalogs built with it.",
   },

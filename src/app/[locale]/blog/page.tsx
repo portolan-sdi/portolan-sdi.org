@@ -7,6 +7,7 @@ import { POSTS } from "@/lib/blog";
 import { proseText, readingMinutes } from "@/lib/reading-time";
 import { FEED_URL } from "@/lib/feed";
 import { alternateLanguages, localeUrl } from "@/lib/site";
+import { cardImages } from "@/lib/og-meta";
 
 const ROUTE = "/blog";
 
@@ -26,6 +27,8 @@ export async function generateMetadata({
   const title = t("title");
   const description = t("description");
   const url = localeUrl(locale, ROUTE);
+  // The band card for this section, with its alt in this locale.
+  const images = cardImages(locale, ROUTE, title);
 
   return {
     title,
@@ -43,11 +46,9 @@ export async function generateMetadata({
       description,
       url,
       locale,
-      // The segment inherits the site OG card from [locale]/opengraph-image,
-      // which is the correct image for this page. File-based metadata outranks
-      // anything set here, so it is not repeated.
+      images,
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
