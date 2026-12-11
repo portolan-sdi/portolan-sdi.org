@@ -48,7 +48,7 @@ export interface Article {
  * What a post does. The blog index filters by these. Each label lives in
  * `messages/` under `blog.tags`, because the filter is page chrome.
  */
-export const POST_TAGS = ["release", "explainer", "case-study", "round-up"] as const;
+export const POST_TAGS = ["release", "explainer", "case-study", "round-up", "why-portolan"] as const;
 export type PostTag = (typeof POST_TAGS)[number];
 
 /** A blog post has one title line. Put the whole headline in `title`. */
@@ -67,7 +67,6 @@ export const POSTS: BlogPost[] = [
     author: "Chris Holmes",
     tags: ["why-portolan"],
     authorUrl: "https://9eo.org/",
-    image: "/img/blog/better-sdi-crop-chart.webp",
     summary:
       "Spatial data infrastructure got the policy right and the technology wrong. Seven dimensions for better SDI technology, and how AI agents could change how people use it.",
   },

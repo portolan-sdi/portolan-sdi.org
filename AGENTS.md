@@ -216,7 +216,7 @@ JavaScript plugin function.
   `generateMetadata` all read that list. A post has one title line and no
   subtitle, and the `BlogPost` type forbids `subtitle`. Each post takes one
   or more tags from `POST_TAGS`, which name what the post does: release,
-  explainer, case study, or round-up. Do not add a tag for a format or a
+  explainer, case study, round-up, or a post in the Why Portolan series. Do not add a tag for a format or a
   tool, because those appear in almost every post.
 - **Summaries** feed the blog index, the meta description, and the feed.
   Write each one for its post: say what the post covers, with its concrete
