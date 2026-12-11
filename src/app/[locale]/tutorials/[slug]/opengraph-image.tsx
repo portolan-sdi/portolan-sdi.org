@@ -1,9 +1,10 @@
-import { OG_CONTENT_TYPE, OG_SIZE, sectionCard } from "@/lib/og-card";
+import { sectionCard } from "@/lib/og-card";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og-meta";
 
 // A tutorial has no picture of its own, so it takes the tutorials band card.
-// Next reads `alt` as a static export, so it cannot follow the locale.
-// It is the English section title, from `tutorials.meta.title` in messages/en.json.
-export const alt = "Guides & demos";
+// The alt text is not here. Next reads an `alt` export one time for the whole
+// segment, so it cannot follow the locale. The page sets the translated alt
+// through `cardImages` in `src/lib/og-meta.ts`, which outranks this file.
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

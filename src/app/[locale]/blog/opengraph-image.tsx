@@ -1,9 +1,10 @@
 import { routing } from "@/i18n/routing";
-import { OG_CONTENT_TYPE, OG_SIZE, sectionCard } from "@/lib/og-card";
+import { sectionCard } from "@/lib/og-card";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og-meta";
 
-// Next reads `alt` as a static export, so it cannot follow the locale.
-// It is the English section title, from `blog.meta.title` in messages/en.json.
-export const alt = "Blog";
+// The alt text is not here. Next reads an `alt` export one time for the whole
+// segment, so it cannot follow the locale. The page sets the translated alt
+// through `cardImages` in `src/lib/og-meta.ts`, which outranks this file.
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

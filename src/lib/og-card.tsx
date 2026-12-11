@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { getDirection } from "@/i18n/direction";
+import { OG_SIZE } from "@/lib/og-meta";
 
 // The link preview card for the homepage and for each section page. It is
 // the PageHero band at 1200 by 630: the Buenos Aires night photograph in
@@ -21,9 +22,6 @@ import { getDirection } from "@/i18n/direction";
 // Satori does not implement the Unicode bidi algorithm, so it sets Arabic
 // word runs in reverse. An RTL card shows the wordmark and the domain only.
 // Blog posts set their own picture and do not use this card.
-
-export const OG_SIZE = { width: 1200, height: 630 };
-export const OG_CONTENT_TYPE = "image/png";
 
 const ON_PRIMARY = "#ffffff";
 

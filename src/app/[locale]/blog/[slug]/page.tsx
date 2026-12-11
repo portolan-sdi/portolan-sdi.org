@@ -62,7 +62,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description: post.summary,
-      images: [post.image],
+      images: [{ url: post.image, alt: title }],
     },
   };
 }

@@ -1,5 +1,6 @@
 import { routing } from "@/i18n/routing";
-import { OG_CONTENT_TYPE, OG_SIZE, bandCard, ogMessage } from "@/lib/og-card";
+import { bandCard, ogMessage } from "@/lib/og-card";
+import { OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og-meta";
 
 export const alt = "Portolan";
 export const size = OG_SIZE;
