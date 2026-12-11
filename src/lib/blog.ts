@@ -48,7 +48,7 @@ export interface Article {
  * What a post does. The blog index filters by these. Each label lives in
  * `messages/` under `blog.tags`, because the filter is page chrome.
  */
-export const POST_TAGS = ["release", "explainer", "case-study", "round-up"] as const;
+export const POST_TAGS = ["release", "explainer", "case-study", "round-up", "why-portolan"] as const;
 export type PostTag = (typeof POST_TAGS)[number];
 
 /** A blog post has one title line. Put the whole headline in `title`. */
@@ -66,6 +66,17 @@ export type BlogPost = Omit<Article, "subtitle"> & {
 
 /** Newest first. The index renders this order as written. */
 export const POSTS: BlogPost[] = [
+  {
+    slug: "a-better-spatial-data-infrastructure",
+    title: "A Better Spatial Data Infrastructure",
+    date: "2026-12-11",
+    author: "Chris Holmes",
+    tags: ["why-portolan"],
+    authorUrl: "https://9eo.org/",
+    image: "/img/blog/better-sdi-crop-chart.webp",
+    summary:
+      "Spatial data infrastructure got the policy right and the technology wrong. This post sets out what better SDI technology needs, and how AI agents could change how people use it.",
+  },
   {
     slug: "sdis-for-the-agent-era",
     title: "SDIs for the Agent Era",
