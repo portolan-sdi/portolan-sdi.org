@@ -9,6 +9,7 @@ const post: BlogPost = {
   title: "Tags & <markup>",
   date: "2026-09-16",
   tags: ["explainer"],
+  image: "/img/blog/example.webp",
   author: "A. Writer",
   summary: 'Quotes "here" and an apostrophe\'s mark.',
 };

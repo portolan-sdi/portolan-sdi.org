@@ -54,11 +54,15 @@ export async function generateMetadata({
       url,
       locale,
       publishedTime: post.date,
+      // A post's own picture replaces the site-wide card from the
+      // opengraph-image route in the locale segment.
+      images: [{ url: post.image, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: post.summary,
+      images: [post.image],
     },
   };
 }
