@@ -20,6 +20,14 @@ export type Tutorial = Article & { author?: never; authorUrl?: never };
 
 /** Newest first. The index renders this order as written. */
 export const TUTORIALS: Tutorial[] = [
+  {
+    slug: "agent-catalog-evaluation",
+    title: "Evaluate a published catalog",
+    subtitle: "Run the catalog grader and check its findings",
+    date: "2026-12-09",
+    summary:
+      "Use the catalog grader skill on four public datasets. Inspect the collector output and verify findings against published files.",
+  },
   // The body mirrors a portolan-cli example. See src/lib/cli-tutorials.ts.
   {
     slug: "philadelphia-housing",
