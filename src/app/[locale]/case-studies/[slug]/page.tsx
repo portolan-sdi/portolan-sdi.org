@@ -57,11 +57,13 @@ export async function generateMetadata({
       url,
       locale,
       publishedTime: study.date,
+      images: [{ url: study.image, alt: study.imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: study.summary,
+      images: [study.image],
     },
   };
 }
