@@ -73,6 +73,7 @@ export const POSTS: BlogPost[] = [
     author: "Chris Holmes",
     tags: ["why-portolan"],
     authorUrl: "https://9eo.org/",
+    image: "/img/blog/better-sdi-crop-chart.webp",
     summary:
       "Spatial data infrastructure got the policy right and the technology wrong. Seven dimensions for better SDI technology, and how AI agents could change how people use it.",
   },
