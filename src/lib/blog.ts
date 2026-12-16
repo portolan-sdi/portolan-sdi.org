@@ -75,7 +75,7 @@ export const POSTS: BlogPost[] = [
     authorUrl: "https://9eo.org/",
     image: "/img/blog/nwb-fietspadbreedte-columns.webp",
     summary:
-      "Part 2 of the Why Portolan series is about publishing. A Portolan catalog is plain files online, and an agent with the Portolan skills can research, convert, document, style, and publish one from a single prompt.",
+      "Part 2 of the Why Portolan series is about publishing. A Portolan catalog is plain files online, and an agent with the Portolan skills can research, convert, document, style, and publish one from one prompt.",
   },
   {
     slug: "a-better-spatial-data-infrastructure",
