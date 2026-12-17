@@ -406,10 +406,11 @@
       "description": "Cómo unirte a la comunidad de Portolan. El Grupo de Google te agrega al calendario de la reunión semanal y, en una semana, al canal de Portolan en Slack."
     },
     "title": "Comunidad",
-    "lead": "Portolan es un proyecto de código abierto y toda persona que publica o usa un catálogo forma parte de él.",
-    "intro": "El <group>Grupo de Google de Portolan</group> es la puerta de entrada. Únete y pasan dos cosas de forma automática.",
-    "calendarItem": "Recibes una invitación de calendario para la reunión semanal, cada viernes a las 10:00 en Ámsterdam.",
-    "slackItem": "En aproximadamente una semana también te agregamos al canal de Portolan en el espacio de trabajo de <cng>Cloud-Native Geo Slack</cng>, donde ocurre la conversación diaria.",
+    "lead": "Portolan se construye en abierto y lo dirige su comunidad. Todos son bienvenidos.",
+    "intro1": "Para nosotros el código abierto es más que una licencia en un repositorio. Es la forma en que trabajamos juntos. Todavía estamos arrancando el proyecto, así que aún no existe un <psc>Comité Directivo del Proyecto</psc> formal, pero en cuanto tengamos contribuyentes importantes de cinco o más organizaciones formaremos uno. Toda persona que se presenta tiene voz en la dirección del proyecto. Puedes publicar un catálogo o escribir código, pero no es obligatorio. Si solo sigues el proyecto, también formas parte de la comunidad.",
+    "intro2": "El grupo principal se reúne por video cada semana y procuramos trabajar en abierto todo lo posible. El espacio principal de colaboración es el <github>grupo de Portolan en GitHub</github>. Para unirte a las reuniones semanales o al canal de Portolan en <cng>Cloud-Native Geo Slack</cng>, empieza por el <group>Grupo de Google de Portolan</group>. Al unirte obtienes lo siguiente.",
+    "calendarItem": "Una invitación de calendario para la reunión semanal, cada viernes a las 10:00 en Ámsterdam.",
+    "slackItem": "Acceso al canal de Portolan en el espacio de trabajo de <cng>Cloud-Native Geo Slack</cng>, donde ocurre la conversación diaria, a menudo en uno o dos días y casi siempre antes de una semana.",
     "alreadyMember": "¿Ya estás en ese espacio de trabajo? Ve directo al <slack>canal de Portolan</slack>."
   },
   "challenge": {

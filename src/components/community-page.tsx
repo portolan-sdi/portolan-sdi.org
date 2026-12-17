@@ -9,16 +9,29 @@ import { Ltr, ProseLink } from "./ui";
 
 // Community. It owns the `/community` route.
 //
-// The top bar and the footer point their "Slack" link here instead of at the
-// channel URL directly, because that URL only resolves for someone already
-// signed into the Cloud-Native Geo workspace. This page explains the one
-// door in: the Google Group. Joining it puts the weekly meeting on the
-// reader's calendar right away, and adds them to the Portolan channel on
-// Slack within about a week. A reader already in that workspace gets a
-// direct link at the end.
+// The page states how the project is governed today and how to join its
+// spaces. The top bar and the footer point their "Slack" link here instead
+// of at the channel URL directly. That URL only resolves for someone
+// already signed into the Cloud-Native Geo workspace.
+//
+// The Google Group is the one door into the weekly meeting and the Slack
+// channel. Joining it puts the meeting on the reader's calendar right away
+// and adds the reader to Slack within about a week. A reader already in
+// that workspace gets a direct link at the end.
+
+const GOVERNANCE_URL =
+  "https://github.com/portolan-sdi/portolan-ops/blob/main/policies/CONTRIBUTING.md#governance-and-decision-making";
 
 function groupLink(chunks: ReactNode) {
   return <ProseLink href={COMMUNITY_LINKS.googleGroup}>{chunks}</ProseLink>;
+}
+
+function githubLink(chunks: ReactNode) {
+  return <ProseLink href={COMMUNITY_LINKS.github}>{chunks}</ProseLink>;
+}
+
+function pscLink(chunks: ReactNode) {
+  return <ProseLink href={GOVERNANCE_URL}>{chunks}</ProseLink>;
 }
 
 function slackLink(chunks: ReactNode) {
@@ -43,7 +56,15 @@ export function CommunityPage() {
       <section className="px-[var(--p-pad-section-x)] pb-[var(--p-pad-section-y)] pt-[clamp(28px,3.5vw,48px)]">
         <div className="mx-auto max-w-[68ch]">
           <p className="text-body leading-[1.7] text-p-ink-2 text-pretty">
-            {t.rich("intro", { group: groupLink })}
+            {t.rich("intro1", { psc: pscLink })}
+          </p>
+
+          <p className="mt-4 text-body leading-[1.7] text-p-ink-2 text-pretty">
+            {t.rich("intro2", {
+              github: githubLink,
+              cng: cngChunk,
+              group: groupLink,
+            })}
           </p>
 
           <ul className="mt-4 list-disc ps-6 text-body leading-[1.7] text-p-ink-2 marker:text-p-ink-3">
