@@ -1,0 +1,101 @@
+import { PostImage } from "@/components/blog/post-image";
+import { PostLoopFigure } from "@/components/blog/post-loop-figure";
+
+_This post is part of the ['Why Portolan'](/blog?tag=why-portolan) series. It starts from [A Better Spatial Data Infrastructure](/blog/a-better-spatial-data-infrastructure), which names seven dimensions where SDI technology can improve, and each later post takes one of them in depth._
+
+Most people who produce data are never going to become experts in publishing it. But an SDI without data is pointless, so we need to make it as easy as possible for anyone with data to get it in. And not just as a random file that no one understands - the data should have great metadata that explains everything about it, with every column documented. It should also have nice styles, so it renders well.
+
+## Publishing to an SDI today
+
+Today that is still pretty challenging - we put a large burden on the creators of data to also make great metadata and figure out the best way to publish it. In the best case someone else has set up the right ArcGIS system (Online? Portal for ArcGIS?) or GeoNode for them to upload their data to. But the typical result is a bunch of data layers with no documentation and default styles. Why? Because it's a pain to fill out a bunch of metadata forms, and it takes quite a bit of work to actually make nice styles.
+
+In the more typical case no one has set up ArcGIS or GeoNode, so someone who wants to publish data to an SDI needs to run OGC services. There are thankfully quite a few software options for this, but running a server is still not something most 'normal' people, or even most geospatial practitioners, are able to do. It's a skillset for IT professionals, and many of them don't know geospatial, so they have no experience with the W\*S / OGC API software that's needed. There are also companies that provide fully managed software, but figuring out which one to use and how to configure it is still not simple, or cheap.
+
+Generally it feels like the end-to-end experience of publishing data to an SDI has been an afterthought. Lots of time went into the protocols and metadata standards, and into the software that implements them, but much less into the workflows of the people who would publish data. With Portolan we wanted to take those workflows a lot more seriously. We also started from the premise that AI tools will be broadly available and ever more capable, and early experiments showed that AI could make publishing data much easier.
+
+## A catalog is just files
+
+Before we get into all the ways Portolan plus AI makes publishing data easy, the fundamentals come first: why is Portolan in general easier to publish?
+
+The main architectural design principle behind Portolan is 'cloud-native everything', which means a complete Portolan catalog is just files shared online. That makes it almost as simple as sharing a GeoPackage on a webpage. Instead of GeoPackage we use GeoParquet, whose cloud-native nature means that once it's online it can power interactive maps and is completely queryable directly from a browser.
+
+<PostLoopFigure
+  n={1}
+  plain
+  webm="/video/geoparquet-browser.webm"
+  mp4="/video/geoparquet-browser.mp4"
+  poster="/video/geoparquet-browser.webp"
+  ratio="1495 / 766"
+  caption="Portolan Browser querying a GeoParquet file. The only things online are the file and a static web page, with no server or API in between. The browser reads just the parts of the file it needs, filters 180,069 road sections to those with a 30 km/h limit, and draws the result on the map."
+  description="A screen recording of Portolan Browser on a collection of future speed limits for road sections in the Amsterdam transport region. The user builds a query on the maxsnh column, runs it, and the matching road sections draw on the map, colored by speed limit."
+/>
+
+It becomes a full alternative to a Web Feature Service or OGC API - Features, and one that scales and performs better. And next to the GeoParquet there are a few more files that describe the data and guide people and agents: a STAC JSON file, a README.md, and an AGENTS.md.
+
+These files are all quite simple, and you can open any of them in a text editor to see and change them. We don't expect anyone to write them by hand, but it is completely possible, as they are all just text. Updating a data collection means editing the files and uploading them to a cloud bucket or web server. There's no database to maintain and no custom forms to fill out, and the metadata doesn't turn into a huge inscrutable XML file. And there are many tools that can edit text, and many that can upload files.
+
+Making it easy to publish doesn't mean just pointing people at a long list of tools - we knew we wanted to build some tools that work really well. The first was the [command-line interface (CLI)](https://github.com/portolan-sdi/portolan-cli), which [Nissim](https://nlebovits.github.io/) built in Python, mostly to help us work out the core protocols and interactions. And as AI agent abilities continued to explode, we realized the CLI was a bigger deal than we thought: LLM agents really love CLIs, since they can inspect the `--help` output and fully interact with the tool. Typing 'Make a Portolan catalog from all the data in this folder' is _far_ easier than lots of clicks and form filling.
+
+## Publishing with an agent
+
+So the easiest way to make a Portolan catalog is to install the [Portolan Skills](https://github.com/portolan-sdi/portolan-skills) into Claude or Codex. The experience is incredible. Once the skills are installed, it really can be as simple as saying "Could you please make me a Portolan catalog for [https://maps-vervoerregio.nl/open_geodata/](https://maps-vervoerregio.nl/open_geodata/)?" Or if you are the data provider and have information on local networks, you can give the agent some pointers to it and tell it to do deep research.
+
+<PostLoopFigure
+  n={2}
+  plain
+  webm="/video/vervoerregio-publish-chat.webm"
+  mp4="/video/vervoerregio-publish-chat.mp4"
+  poster="/video/vervoerregio-publish-chat.webp"
+  ratio="1328 / 748"
+  caption="Claude researches, converts, documents, and publishes the Vervoerregio Amsterdam open geodata as a Portolan catalog, from one prompt."
+  description="A screen recording of a chat with Claude. The user asks for a Portolan catalog of the Vervoerregio Amsterdam open geodata. Claude researches the source, converts 46 datasets into 39 collections, documents them in Dutch and English, corrects its own wrong claims, and publishes 301 files to Source Cooperative."
+/>
+
+Usually the catalog that results from the first query is pretty good. You can explore what Claude made with the above query [in Portolan Browser](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/amsterdam-transit/en/catalog.json). It's not perfect, and I used a couple of prompts beyond what the video shows. But it did very well, and our clear goal is that typing a line or two is sufficient to create an 'A' grade catalog every time. We're not quite there yet, as I find I usually want to make a few tweaks before it feels really good. But I'm quite happy with what one prompt produces on most data, and I believe within a few months the skill will one-shot great catalogs almost every time.
+
+Under the hood the agent takes on a number of different tasks:
+
+* **Research.** It follows links and reads everything it finds about the data: documentation, PDFs, metadata, sibling portals, and existing cartographic styles.
+* **Convert.** It converts all the data it finds, from common file formats and from online services such as ArcGIS and GeoServer.
+* **Document.** It writes the metadata, including documentation for every column of every dataset and an overview of each one. The agent has far more patience than a human. It uses only what it can find and is instructed never to make up information.
+* **Style.** It inspects the data to find the attributes that distinguish features from each other. It styles each layer by those attributes.
+* **Thumbnail.** It generates a thumbnail for each dataset, so every dataset has a quick way to be visualized.
+* **Check quality.** It verifies that the metadata is good, the data performs well, and the layers look decent.
+* **Grade.** It grades the catalog from A to F across a number of qualitative dimensions, to assess how well the agent did.
+* **Upload.** It does the upload and guides you through any account creation and configuration you need.
+
+<PostLoopFigure
+  n={3}
+  plain
+  webm="/video/vervoerregio-browser.webm"
+  mp4="/video/vervoerregio-browser.mp4"
+  poster="/video/vervoerregio-browser.webp"
+  ratio="1328 / 794"
+  caption="The finished Vervoerregio Amsterdam catalog in Portolan Browser, with documentation, styles, and data previews for every collection."
+  description="A screen recording of Portolan Browser on the Vervoerregio Amsterdam Open Geodata catalog. The user opens collection groups such as Cycling, then a collection of cycle path widths with a styled map, a legend, column documentation, and a GeoParquet data preview table."
+/>
+
+The best part is how many of the tedious details it gets done, ones that would likely take a person days for each data layer. The [collection of cycle path widths](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/amsterdam-transit/en/fiets/nwb-fietspadbreedte/collection.json) has five styles that are each quite useful. The first translates the existing style for the data into the right language for Portolan, and the other four are long JSON files that usually have to be hand-authored. And documenting exactly what each column means is hugely valuable for users, but it is very often skipped because it is such tedious work.
+
+<PostImage
+  src="/img/blog/nwb-fietspadbreedte-columns.webp"
+  alt="A two-column table documenting every column of the NWB Fietspadbreedte collection, with the name, data type, and a detailed description of each, including value counts and caveats."
+  width={1720}
+  height={1020}
+>The documented columns of the collection of cycle path widths.</PostImage>
+
+Claude researches all the documentation it can find, even obscure PDFs, and then actually inspects the data to see its ranges and values. The skill instructs it to never make anything up, so it doesn't hallucinate false claims into the documentation. And it is so useful to be able to understand what's in the data. For this catalog I even had it document everything in both Dutch and English, which is even more tedious work that otherwise doesn't get done.
+
+## An ecosystem of publishing tools
+
+A QGIS plug-in to publish data is still on the roadmap. In one of the earliest conversations about Portolan, Nissim pointed out how important it would be. QGIS is where many people already work with their data, as he saw in its wide use across Argentina. We could make it easy to upload from there, with tools built in to help guide filling out metadata. So far the QGIS focus has been reading any Portolan data with the [Portolan Registry Plugin](https://plugins.qgis.org/plugins/portolan_registry_qgis/). But publishing is still a priority, and we're seeing plugins like [QUAC for QGIS](https://vectoriahq.github.io/quac/qgis/) enable export and upload of Portolan-compliant collections. And I hope we can eventually have an ArcGIS add-in, or even native support in Esri tools for publishing Portolan catalogs. I'm interested in building a big ecosystem of tools, and in making editing more integrated into the existing tools, so that if you saw something off in Portolan Browser you could easily submit a change.
+
+The other publishing feature that Portolan makes easy is versioning and back-up of metadata, with git-backed catalogs. I'll write a full post on this soon, but you can read about it in the [git-backed catalog best practice](https://spec.portolan-sdi.org/v0.3.0/specs/best-practices/git-backed-catalogs/). Though git is traditionally a developer's tool, it is now accessible to non-developers through the nice UI of GitHub and similar tools. A git-backed catalog provides a complete history of all changes, and it lets others propose a change with a pull request. Editing the metadata can easily become a collaborative process within an organization, or even between organizations and individuals.
+
+## Just getting started
+
+There are many more things we hope to do to make it incredibly easy for anyone to publish data. But using an AI agent to publish data already feels light years ahead of where things were just a couple of years ago. I have single-handedly created maybe 20 different catalogs, most with at least 10 layers each. These would have taken weeks if not months to do before. Most took between ten and thirty minutes of my attention, and one to five hours of Claude churning away on stuff.
+
+Publishing should be the easy part of an SDI. Someone who knows their data should be able to point an agent at it and get back a catalog with real documentation and good styles, which anyone can open in a browser or query with their own agent. As you can see in the demo above, this process works quite well today. It will get easier in the coming months as we iterate based on real feedback.
+
+To try it yourself, install the [Portolan Skills](https://github.com/portolan-sdi/portolan-skills) and ask for a catalog of data you know well, or follow the [getting started guide](/quickstart). If you hit a rough edge, or build a catalog you're proud of, we'd love to hear about it in the [Portolan channel](https://cloudnativegeo.slack.com/archives/C0A1JBH9529) on Cloud-Native Geo Slack. Those reports are how we find what to fix, and each fix makes publishing easier for the next person.

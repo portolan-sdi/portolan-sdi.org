@@ -67,6 +67,17 @@ export type BlogPost = Omit<Article, "subtitle"> & {
 /** Newest first. The index renders this order as written. */
 export const POSTS: BlogPost[] = [
   {
+    slug: "why-portolan-easy-to-publish",
+    title: "Why Portolan: Easy to Publish",
+    date: "2026-12-16",
+    author: "Chris Holmes",
+    tags: ["why-portolan"],
+    authorUrl: "https://9eo.org/",
+    image: "/video/geoparquet-browser.webp",
+    summary:
+      "Part 2 of the Why Portolan series is about publishing. A Portolan catalog is plain files online, and an agent with the Portolan skills can research, convert, document, style, and publish one from one prompt.",
+  },
+  {
     slug: "a-better-spatial-data-infrastructure",
     title: "A Better Spatial Data Infrastructure",
     date: "2026-12-11",
