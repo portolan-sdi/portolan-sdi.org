@@ -73,7 +73,7 @@ export const POSTS: BlogPost[] = [
     author: "Chris Holmes",
     tags: ["why-portolan"],
     authorUrl: "https://9eo.org/",
-    image: "/img/blog/nwb-fietspadbreedte-columns.webp",
+    image: "/video/geoparquet-browser.webp",
     summary:
       "Part 2 of the Why Portolan series is about publishing. A Portolan catalog is plain files online, and an agent with the Portolan skills can research, convert, document, style, and publish one from one prompt.",
   },
