@@ -25,6 +25,7 @@ const CASE_STUDY_ROUTES: Route[] = readdirSync("src/content/case-studies")
 const routes: Route[] = [
   { id: "home", path: "" },
   { id: "faq", path: "/faq" },
+  { id: "community", path: "/community" },
   { id: "case-studies", path: "/case-studies" },
   ...CASE_STUDY_ROUTES,
   { id: "talks", path: "/talks" },

@@ -56,7 +56,10 @@ const ALL_GROUPS: NavGroup[] = [
     key: "community",
     label: "community",
     items: [
-      { label: "slack", href: COMMUNITY_LINKS.slack, external: true, latin: true },
+      // The channel URL only resolves for someone already signed into the
+      // Cloud-Native Geo workspace, so this points at the community page
+      // instead, which explains how to get there.
+      { label: "slack", href: "/community", latin: true },
       { label: "googleGroup", href: COMMUNITY_LINKS.googleGroup, external: true },
     ],
   },
