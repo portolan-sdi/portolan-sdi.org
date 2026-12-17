@@ -407,8 +407,8 @@
     },
     "title": "Comunidad",
     "lead": "Portolan es un proyecto de código abierto y toda persona que publica o usa un catálogo forma parte de él.",
-    "intro": "El <group>Grupo de Google de Portolan</group> es la única puerta de entrada. Unirte hace dos cosas de forma automática.",
-    "calendarItem": "Recibes una invitación de calendario para la reunión semanal, que se celebra cada viernes a las 10:00 en Ámsterdam.",
+    "intro": "El <group>Grupo de Google de Portolan</group> es la puerta de entrada. Únete y pasan dos cosas de forma automática.",
+    "calendarItem": "Recibes una invitación de calendario para la reunión semanal, cada viernes a las 10:00 en Ámsterdam.",
     "slackItem": "En aproximadamente una semana también te agregamos al canal de Portolan en el espacio de trabajo de <cng>Cloud-Native Geo Slack</cng>, donde ocurre la conversación diaria.",
     "alreadyMember": "¿Ya estás en ese espacio de trabajo? Ve directo al <slack>canal de Portolan</slack>."
   },

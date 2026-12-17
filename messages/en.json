@@ -407,8 +407,8 @@
     },
     "title": "Community",
     "lead": "Portolan is an open-source project, and anyone who publishes or uses a catalog is part of it.",
-    "intro": "The <group>Portolan Google Group</group> is the one place to join. Signing up does two things automatically.",
-    "calendarItem": "You get a calendar invite to the weekly meeting, which happens every Friday at 10:00 in Amsterdam.",
+    "intro": "The <group>Portolan Google Group</group> is the way in. Join it, and two things happen automatically.",
+    "calendarItem": "You get a calendar invite to the weekly meeting, every Friday at 10:00 in Amsterdam.",
     "slackItem": "Within about a week, we also add you to the Portolan channel on the <cng>Cloud-Native Geo Slack</cng> workspace, where day-to-day discussion happens.",
     "alreadyMember": "Already in that workspace? Go straight to the <slack>Portolan channel</slack>."
   },
