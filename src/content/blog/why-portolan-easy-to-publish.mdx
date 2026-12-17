@@ -58,7 +58,7 @@ Under the hood the agent takes on a number of different tasks:
 * **Research.** It follows links and reads everything it finds about the data: documentation, PDFs, metadata, sibling portals, and existing cartographic styles.
 * **Convert.** It converts all the data it finds, from common file formats and from online services such as ArcGIS and GeoServer.
 * **Document.** It writes the metadata, including documentation for every column of every dataset and an overview of each one. The agent has far more patience than a human. It uses only what it can find and is instructed never to make up information.
-* **Style.** It inspects the data to find the attributes worth styling by, so each layer gets a style that shows something about the data.
+* **Style.** It inspects the data to find the attributes that distinguish features from each other. It styles each layer by those attributes.
 * **Thumbnail.** It generates a thumbnail for each dataset, so every dataset has a quick way to be visualized.
 * **Check quality.** It verifies that the metadata is good, the data performs well, and the layers look decent.
 * **Grade.** It grades the catalog from A to F across a number of qualitative dimensions, to assess how well the agent did.
@@ -82,7 +82,7 @@ The best part is how many of the tedious details it gets done, ones that would l
   alt="A two-column table documenting every column of the NWB Fietspadbreedte collection, with the name, data type, and a detailed description of each, including value counts and caveats."
   width={1720}
   height={1020}
->The documented columns of the cycle path width collection.</PostImage>
+>The documented columns of the cycle path widths collection.</PostImage>
 
 Claude researches all the documentation it can find, even obscure PDFs, and then actually inspects the data to see its ranges and values. The skill instructs it to never make anything up, so it doesn't hallucinate false claims into the documentation. And it is so useful to be able to understand what's in the data. For this catalog I even had it document everything in both Dutch and English, which is even more tedious work that otherwise doesn't get done.
 
