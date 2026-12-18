@@ -37,6 +37,12 @@ interface PostFigureProps {
    * rounded corners on a transparent ground.
    */
   bare?: boolean;
+  /**
+   * Set the picture at the width of the text with no frame, no offset
+   * block, and a plain caption under it, as `plain` does for PostLoopFigure
+   * and PostEmbed. The figure ignores `wide`.
+   */
+  plain?: boolean;
 }
 
 export function PostFigure({
@@ -50,14 +56,18 @@ export function PostFigure({
   href,
   pending,
   bare = false,
+  plain = false,
 }: PostFigureProps) {
   const t = useTranslations("blog");
 
   return (
-    <figure dir="ltr" className={`post-figure my-10${wide ? " post-figure-wide" : ""}`}>
+    <figure
+      dir="ltr"
+      className={plain ? "mt-8 mb-8" : `post-figure my-10${wide ? " post-figure-wide" : ""}`}
+    >
       <div
         className={
-          bare
+          bare || plain
             ? "relative min-w-0 overflow-hidden"
             : "post-media-frame relative overflow-hidden border border-p-line bg-p-paper"
         }
@@ -99,14 +109,18 @@ export function PostFigure({
         ))}
       </div>
 
-      <figcaption className="flex items-baseline gap-3 border border-p-line px-4 py-3">
-        <span className="shrink-0 text-small text-p-ink-3">
-          {t("figureLabel", { n })}
-        </span>
-        <span className="text-small leading-[1.55] text-p-ink-2 text-pretty">
-          {caption}
-        </span>
-      </figcaption>
+      {plain ? (
+        <figcaption className="mt-2 text-center text-small text-p-ink-3">{caption}</figcaption>
+      ) : (
+        <figcaption className="flex items-baseline gap-3 border border-p-line px-4 py-3">
+          <span className="shrink-0 text-small text-p-ink-3">
+            {t("figureLabel", { n })}
+          </span>
+          <span className="text-small leading-[1.55] text-p-ink-2 text-pretty">
+            {caption}
+          </span>
+        </figcaption>
+      )}
     </figure>
   );
 }
