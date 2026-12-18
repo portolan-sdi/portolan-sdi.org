@@ -1,0 +1,234 @@
+Use the [catalog grader skill](https://github.com/portolan-sdi/portolan-skills/blob/main/skills/catalog-grader/SKILL.md) to review a published dataset. You will run a collector, inspect its evidence, and check one finding against the published files. Start with Barragens to see what the collector reports when a catalog root is missing.
+
+## Before you begin
+
+- Install the Portolan skills for [your agent](https://github.com/portolan-sdi/portolan-skills#installation). The agent uses the skill to interpret the evidence and write a report.
+- Install Git and [uv](https://docs.astral.sh/uv/getting-started/installation/). Install [DuckDB](https://duckdb.org/install/) for the SQL checks.
+- Use a disposable environment with network access. By default, the collector can execute SQL and Python from published documentation. Add `--no-code` to a collector command to skip those examples.
+
+Run these commands from an empty working directory. This clone gives you a known path to the collector script.
+
+```bash
+git clone https://github.com/portolan-sdi/portolan-skills.git
+SKILL="$PWD/portolan-skills/skills/catalog-grader"
+```
+
+Keep the same terminal open for the chapter commands. If you open a new terminal, return to that directory and set `SKILL` again.
+
+Each chapter uses the direct URL of a root `catalog.json`. This file lists the links the collector follows. A Source Cooperative landing page or a Portolan browser link is for people to explore the dataset.
+
+The collector writes `facts.json` in the directory you pass to `--out`. It also saves documents and thumbnails it can retrieve. A source checkout lets the grader inspect how the publisher maintains the catalog. If you skip a chapter's source clone, also omit its `--repo` line. The [rubric](https://github.com/portolan-sdi/portolan-skills/blob/main/skills/catalog-grader/reference/rubric.md) caps a review without a source checkout at B.
+
+### Ask the agent to write a report
+
+After a collector run, give your agent the output directory from that chapter. Here is a prompt for the first run.
+
+```text
+Use the catalog-grader skill to review the evidence in ./review/barragens.
+Use the existing facts.json and saved documents.
+Write report.md and report.json in that directory.
+Cite an exact quote or a JSON pointer for each finding.
+List checks you could not complete.
+Leave the published files unchanged.
+```
+
+Replace `./review/barragens` with the directory for the chapter you chose. A JSON pointer such as `/crawl_errors/0/error` identifies a field in a JSON file. It means the `error` field in the first entry of `crawl_errors`.
+
+The results below come from the December 9, 2026 review. Live catalogs and validator versions can change.
+
+## Barragens PMTiles
+
+The [Barragens e captações em cascata page](https://source.coop/eduardo/barragens-captacoes-cascata) provides a README and two PMTiles files. Check whether a client can start at the expected catalog root.
+
+### Run the collector for Barragens
+
+```bash
+uv run "$SKILL/scripts/collect_facts.py" \
+  https://data.source.coop/eduardo/barragens-captacoes-cascata/catalog.json \
+  --out ./review/barragens
+```
+
+### Check the root URL
+
+Open `review/barragens/facts.json`. The first entry in `crawl_errors` was:
+
+```json
+{
+  "href": "https://data.source.coop/eduardo/barragens-captacoes-cascata/catalog.json",
+  "error": "HTTP 404"
+}
+```
+
+The validator also reported `PTL-GEN-000` and checked zero files. The rubric gives the tested root an **F**. The review stops before any check of the PMTiles layers.
+
+The report recommends publishing a root `catalog.json` with links to the collections for the two layers.
+
+## Global Energy Monitor wind GeoParquet
+
+Run the collector on the full Global Energy Monitor mirror. Use its [wind collection](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/collection.json) to check a documented query.
+
+### Run the collector for Global Energy Monitor
+
+```bash
+git clone https://github.com/portolan-mirrors/global-energy-monitor-catalog.git
+uv run "$SKILL/scripts/collect_facts.py" \
+  https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/catalog.json \
+  --repo ./global-energy-monitor-catalog \
+  --out ./review/gem
+```
+
+Open `review/gem/facts.json` and find `summary`. These fields come from the first run:
+
+```json
+{
+  "catalogs": 7,
+  "collections": 23,
+  "code_blocks_run": 80,
+  "code_blocks_failed": 0,
+  "code_blocks_environment_errors": 80,
+  "links_broken": 0,
+  "links_unverified": 118
+}
+```
+
+DuckDB received HTTP 403 while it tried to download extensions. All 80 attempted blocks hit an environment error. The collector counts those errors separately. It also left 118 links unverified after access refusals. Record those limits in the report.
+
+### Check what a row represents
+
+The Global Energy Monitor wind [README](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/README.md) says “A row is one phase of a project” and explains how phases share a location ID. Download [`wind.parquet`](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/wind.parquet) and run this query in DuckDB from the directory where you saved it.
+
+```sql
+SELECT count(*) AS rows,
+       count(DISTINCT gem_phase_id) AS phase_ids,
+       count(DISTINCT gem_location_id) AS location_ids
+FROM read_parquet('wind.parquet');
+```
+
+The query returned 33,248 rows, 33,248 distinct phase IDs, and 27,010 distinct location IDs. The row count also matches `assets.data["table:row_count"]` in the [collection metadata](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/collection.json).
+
+The counts agree for this release. The grading rubric still treats hand-written counts as likely to drift. When you document a collection, explain what a row represents and point readers to metadata or a query for counts that can change.
+
+### Check the offshore total
+
+The wind [agent guide](https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/renewables-and-other-power/wind/AGENTS.md) introduces query 2 with “Compare installed onshore capacity with every offshore installation type combined.” Its `CASE` groups `Onshore` separately and labels every other value `offshore`. Running the query against the downloaded GeoParquet showed that this includes 28 operating phases with an `Unknown` installation type.
+
+Run this version of query 2 in the same DuckDB session. It gives unknown installation types their own group.
+
+```sql
+SELECT CASE
+         WHEN installation_type = 'Onshore' THEN 'onshore'
+         WHEN installation_type LIKE 'Offshore%' THEN 'offshore'
+         ELSE 'unknown'
+       END AS kind,
+       count(*) AS phases,
+       round(sum(capacity_mw)) AS operating_mw
+FROM read_parquet('wind.parquet')
+WHERE status = 'operating'
+GROUP BY 1
+ORDER BY operating_mw DESC;
+```
+
+| Group | Operating phases | Operating capacity (MW) |
+| --- | ---: | ---: |
+| Onshore | 17,732 | 1,036,357 |
+| Offshore | 367 | 91,378 |
+| Unknown | 28 | 690 |
+
+The original query reported 92,068 MW as offshore. The revised query reports 91,378 MW as offshore, which matches the wind README, and shows the remaining 690 MW under unknown.
+
+**Recommendation.** Update query 2 in the wind agent guide to report unknown installation types separately. Keep the README's explanation of phases and locations, and use the metadata or a query for counts that can change between releases.
+
+### Read the grade
+
+The report gives this catalog a **D**. The wind query counted unknown installations as offshore. The root README also says each row has status and capacity. A schema check found neither field in the energy-ownership table. The rubric caps the grade at D for two contradicted claims.
+
+
+## NASA FIRMS active fire detections
+
+The [NASA FIRMS mirror](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/firms-catalog/catalog.json) publishes yearly detections and smaller aggregate grids. Check how the published 2025 schema matches the provenance description.
+
+### Run the collector for NASA FIRMS
+
+```bash
+git clone https://github.com/portolan-mirrors/firms-catalog.git
+uv run "$SKILL/scripts/collect_facts.py" \
+  https://data.source.coop/portolan-mirrors/firms-catalog/catalog.json \
+  --repo ./firms-catalog \
+  --out ./review/firms
+```
+
+Open `review/firms/facts.json` and find `rashid`. The validator checked 29 linked documents. It reported zero errors and 54 warnings. Most warnings concern missing file metadata.
+
+### Compare the schema with the README
+
+Open DuckDB and run this query against the published 2025 file.
+
+```sql
+DESCRIBE SELECT * FROM read_parquet(
+  'https://data.source.coop/portolan-mirrors/firms-catalog/detections/year=2025/detections.parquet'
+);
+```
+
+The [root README](https://data.source.coop/portolan-mirrors/firms-catalog/README.md) says the mirror carries through the source columns and adds two sort-key columns. The schema shows `acq_datetime`. It has no `acq_time` or sort-key columns. The [collection agent guide](https://data.source.coop/portolan-mirrors/firms-catalog/detections/AGENTS.md) explains how the mirror preserves the time and orders the rows.
+
+The report gives the catalog a **D** for the two contradicted claims. It recommends updating the README to match the schema. A separate SQL check found that the aggregate and the yearly archive agreed:
+
+```json
+{
+  "archival_rows": 58352900,
+  "aggregate_detections": 58352900
+}
+```
+
+The review left some whole-archive queries unverified.
+
+## East Hampton municipal layers
+
+The [East Hampton mirror](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/east-hampton-catalog/catalog.json) publishes 38 collections. The [East Hampton tutorial](/tutorials/mirroring-east-hampton) shows how the publisher built this catalog.
+
+### Run the collector for East Hampton
+
+```bash
+git clone https://github.com/nlebovits/east-hampton-catalog.git
+uv run "$SKILL/scripts/collect_facts.py" \
+  https://data.source.coop/portolan-mirrors/east-hampton-catalog/catalog.json \
+  --repo ./east-hampton-catalog \
+  --out ./review/east-hampton
+```
+
+### Check a validator finding
+
+Open `review/east-hampton/facts.json` and find `rashid.version`. The review compared two validator versions. Version 0.1.8 passed on the source checkout. Version 0.5.2 applied its bundled Portolan v0.3.0 profile and found 25 errors on the same checkout.
+
+The live check with version 0.5.2 found the same 25 errors. Look for rule `PTL-AST-009` under `rashid.findings`. Here is one finding from the live check:
+
+```json
+{
+  "rule_id": "PTL-AST-009",
+  "severity": "error",
+  "message": "PMTiles asset 'fire-districts-tiles' has no visual role",
+  "path": "base-layers/fire-districts/collection.json",
+  "object_id": "base-layers/fire-districts",
+  "json_pointer": "/assets/fire-districts-tiles/roles",
+  "fix_hint": "add visual to the PMTiles asset's roles"
+}
+```
+
+The report gives the catalog a **D** under this rubric. The validator flagged 19 PMTiles assets without a `visual` role and six subcatalogs without an `updated` timestamp.
+
+You can also check data access separately. Run this query in DuckDB:
+
+```sql
+SELECT count(*) AS n
+FROM read_parquet(
+  'https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/fire-districts/fire-districts.parquet'
+);
+```
+
+The row count was **11**. It matched the count in the [Fire Districts collection metadata](https://data.source.coop/portolan-mirrors/east-hampton-catalog/base-layers/fire-districts/collection.json). The separate Zoning Districts check returned **458** rows and also matched its metadata.
+
+## Next steps
+
+Try the grader on a catalog you use. Give your agent the root `catalog.json` URL and the source checkout if you have one. Ask for one finding you can verify. Open the cited file or run the cited query before you act on the finding.
+
+If you want to build a catalog to review, follow the [Philadelphia housing tutorial](/tutorials/philadelphia-housing). It shows how to publish two ArcGIS layers and query them in DuckDB. For an agent-led example, follow the [East Hampton tutorial](/tutorials/mirroring-east-hampton) to see how an agent builds and validates the municipal catalog you reviewed here.
