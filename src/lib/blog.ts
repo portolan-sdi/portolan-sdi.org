@@ -67,8 +67,8 @@ export type BlogPost = Omit<Article, "subtitle"> & {
 /** Newest first. The index renders this order as written. */
 export const POSTS: BlogPost[] = [
   {
-    slug: "simulating-the-nepal-floods",
-    title: "Simulating the Nepal Floods with an Agent",
+    slug: "spatial-analysis-for-anyone",
+    title: "Spatial analysis for anyone",
     date: "2026-12-18",
     tags: ["explainer"],
     author: "Nissim Lebovits",

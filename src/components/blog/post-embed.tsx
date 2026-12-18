@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { DirArrow } from "../ui";
+import { DirArrow, PROSE_LINK } from "../ui";
 
 // A live web page inside a post, a tutorial, or a case study, such as a map
 // explorer.
@@ -19,6 +19,11 @@ import { DirArrow } from "../ui";
 // of the buttons on the homepage registry map. One shows the page at its
 // real size on the whole screen. It shows only where the browser can do
 // that. The other opens the page itself in a new tab.
+//
+// A blog post passes `plain`, as it does for a loop. The frame then has no
+// offset block, and the caption sits centered under it. The two controls
+// leave the frame and follow the caption as text links, so they cover no
+// part of the live page.
 
 interface PostEmbedProps {
   /** Figure number, written by the post author. */
@@ -37,6 +42,12 @@ interface PostEmbedProps {
   /** The smallest size in CSS pixels at which the page renders. */
   width?: number;
   height?: number;
+  /**
+   * The blog layout: no offset block, the caption under the frame, and the
+   * controls as text links under the caption. With `span`, the figure is
+   * as wide as that share of the page column from 1024px.
+   */
+  plain?: boolean;
 }
 
 const CONTROL =
@@ -59,6 +70,7 @@ export function PostEmbed({
   span,
   width = 1200,
   height = 800,
+  plain = false,
 }: PostEmbedProps) {
   const t = useTranslations("blog");
   const frame = useRef<HTMLDivElement>(null);
@@ -99,38 +111,68 @@ export function PostEmbed({
   }, []);
 
   const fullLabel = full ? t("embed.exitFullScreen") : t("embed.fullScreen");
-  const spanClass = span ? ` post-embed-span-${span === "2/3" ? "2-3" : "3-4"}` : "";
+  const spanSuffix = span === "2/3" ? "2-3" : "3-4";
+  const figureClass = plain
+    ? `mt-8 mb-8${span ? ` post-embed-plain-span-${spanSuffix}` : ""}`
+    : `post-figure my-10${span ? ` post-embed-span-${spanSuffix}` : ""}`;
+
+  const iframe = (
+    <div
+      ref={view}
+      className={full ? "relative h-full" : "relative overflow-hidden"}
+      style={full ? undefined : { aspectRatio: `${width} / ${height}` }}
+    >
+      <iframe
+        src={src}
+        title={title}
+        loading="lazy"
+        allow="fullscreen"
+        allowFullScreen
+        className="absolute left-0 top-0 block border-0"
+        style={
+          full
+            ? { width: "100%", height: "100%" }
+            : {
+                width: pageWidth,
+                height: pageHeight,
+                transform: `scale(${scale})`,
+                transformOrigin: "0 0",
+              }
+        }
+      />
+    </div>
+  );
+
+  if (plain) {
+    return (
+      <figure dir="ltr" className={figureClass}>
+        <div ref={frame} className="relative overflow-hidden bg-p-bg">
+          {iframe}
+        </div>
+        <figcaption className="mt-2 text-center text-small text-p-ink-3 text-pretty">
+          {caption}
+          <span className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1">
+            {canFull && (
+              <button type="button" onClick={toggleFull} className={`${PROSE_LINK} cursor-pointer`}>
+                {fullLabel}
+              </button>
+            )}
+            <a href={href} target="_blank" rel="noreferrer" className={PROSE_LINK}>
+              {linkLabel} <DirArrow kind="external" />
+            </a>
+          </span>
+        </figcaption>
+      </figure>
+    );
+  }
 
   return (
-    <figure dir="ltr" className={`post-figure my-10${spanClass}`}>
+    <figure dir="ltr" className={figureClass}>
       <div
         ref={frame}
         className="post-media-frame relative overflow-hidden border border-p-line bg-p-bg"
       >
-        <div
-          ref={view}
-          className={full ? "relative h-full" : "relative overflow-hidden"}
-          style={full ? undefined : { aspectRatio: `${width} / ${height}` }}
-        >
-          <iframe
-            src={src}
-            title={title}
-            loading="lazy"
-            allow="fullscreen"
-            allowFullScreen
-            className="absolute left-0 top-0 block border-0"
-            style={
-              full
-                ? { width: "100%", height: "100%" }
-                : {
-                    width: pageWidth,
-                    height: pageHeight,
-                    transform: `scale(${scale})`,
-                    transformOrigin: "0 0",
-                  }
-            }
-          />
-        </div>
+        {iframe}
         <div className="absolute left-3 top-3 z-10 flex gap-2">
           {canFull && (
             <button

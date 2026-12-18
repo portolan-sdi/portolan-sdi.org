@@ -987,6 +987,16 @@ html {
     grid-template-columns: minmax(0, 3fr) minmax(14rem, 1fr);
   }
 
+  /* A plain live page (PostEmbed with `plain`, in a blog post) has its
+     caption under the frame, so `span` sets the width of the whole figure
+     to that share of the page column. */
+  .post-embed-plain-span-2-3 {
+    width: min(calc(1240px * 2 / 3), calc(100vw - 2 * var(--p-pad-section-x)));
+  }
+  .post-embed-plain-span-3-4 {
+    width: min(calc(1240px * 3 / 4), calc(100vw - 2 * var(--p-pad-section-x)));
+  }
+
   /* In a case study, a wide figure has the layout of every other figure.
      The picture takes the width of the text, and the caption sits beside
      it, as in a tutorial. */
