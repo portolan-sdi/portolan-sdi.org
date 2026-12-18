@@ -20,6 +20,14 @@ export type Tutorial = Article & { author?: never; authorUrl?: never };
 
 /** Newest first. The index renders this order as written. */
 export const TUTORIALS: Tutorial[] = [
+  {
+    slug: "portolan-in-10-minutes",
+    title: "Portolan in 10 minutes",
+    subtitle: "Look inside a real catalog, one file at a time",
+    date: "2026-12-18",
+    summary:
+      "Open a real Portolan catalog in your browser with no install. Follow its links from catalog.json to one dataset, read the notes for agents in AGENTS.md, and see the data on a map.",
+  },
   // The body mirrors a portolan-cli example. See src/lib/cli-tutorials.ts.
   {
     slug: "philadelphia-housing",
