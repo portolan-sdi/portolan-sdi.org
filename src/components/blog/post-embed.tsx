@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import { DirArrow, PROSE_LINK } from "../ui";
+import { DirArrow } from "../ui";
 
 // A live web page inside a post, a tutorial, or a case study, such as a map
 // explorer.
@@ -21,34 +22,49 @@ import { DirArrow, PROSE_LINK } from "../ui";
 // that. The other opens the page itself in a new tab.
 //
 // A blog post passes `plain`, as it does for a loop. The frame then has no
-// offset block, and the caption sits centered under it. The two controls
-// leave the frame and follow the caption as text links, so they cover no
-// part of the live page.
+// offset block and no controls, and the caption sits centered under it. The
+// post links the page from its caption and its text, and the page itself
+// fills the window, so the figure needs no full-screen button.
 
-interface PostEmbedProps {
+interface PostEmbedBase {
   /** Figure number, written by the post author. */
   n: number;
-  caption: string;
+  /** Plain text, or a fragment with a link to the page for `plain`. */
+  caption: ReactNode;
   /** The URL of the live page. */
   src: string;
   /** The title of the iframe, for a screen reader. */
   title: string;
-  /** The name of the link to the page itself, such as "Open the explorer". */
-  linkLabel: string;
-  /** The URL that the link opens. The default is `src`. */
-  href?: string;
   /** The share of the page column for the frame, from 1024px. */
   span?: "2/3" | "3/4";
   /** The smallest size in CSS pixels at which the page renders. */
   width?: number;
   height?: number;
   /**
-   * The blog layout: no offset block, the caption under the frame, and the
-   * controls as text links under the caption. With `span`, the figure is
-   * as wide as that share of the page column from 1024px.
+   * The blog layout: no offset block, no controls, and the caption under
+   * the frame. With `span`, the figure is as wide as that share of the page
+   * column from 1024px.
    */
   plain?: boolean;
 }
+
+/** The framed layout has a link control, so it needs a name for the link. */
+interface FramedEmbedProps extends PostEmbedBase {
+  plain?: false;
+  /** The name of the link to the page itself, such as "Open the explorer". */
+  linkLabel: string;
+  /** The URL that the link opens. The default is `src`. */
+  href?: string;
+}
+
+/** A plain figure has no controls. The caption carries the link. */
+interface PlainEmbedProps extends PostEmbedBase {
+  plain: true;
+  linkLabel?: never;
+  href?: never;
+}
+
+type PostEmbedProps = FramedEmbedProps | PlainEmbedProps;
 
 const CONTROL =
   "flex h-9 w-9 items-center justify-center border border-p-line bg-p-paper text-p-ink-2 transition-colors hover:bg-p-bg-soft hover:text-p-ink";
@@ -151,16 +167,6 @@ export function PostEmbed({
         </div>
         <figcaption className="mt-2 text-center text-small text-p-ink-3 text-pretty">
           {caption}
-          <span className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1">
-            {canFull && (
-              <button type="button" onClick={toggleFull} className={`${PROSE_LINK} cursor-pointer`}>
-                {fullLabel}
-              </button>
-            )}
-            <a href={href} target="_blank" rel="noreferrer" className={PROSE_LINK}>
-              {linkLabel} <DirArrow kind="external" />
-            </a>
-          </span>
         </figcaption>
       </figure>
     );
