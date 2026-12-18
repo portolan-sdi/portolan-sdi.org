@@ -20,9 +20,7 @@
     "quickstart": "Getting started",
     "cliDocs": "CLI docs",
     "spec": "Specification",
-    "github": "GitHub",
-    "slack": "Slack",
-    "googleGroup": "Google Group"
+    "github": "GitHub"
   },
   "hero": {
     "title": "Publish geospatial data with no servers, databases, or custom APIs.",
@@ -399,6 +397,19 @@
         "alt": "The calculator, comparing monthly storage and egress costs across three providers."
       }
     }
+  },
+  "community": {
+    "meta": {
+      "title": "Community",
+      "description": "How to join the Portolan community. The Google Group puts you on the calendar for the weekly meeting, and adds you to the Portolan channel on Slack within about a week."
+    },
+    "title": "Community",
+    "lead": "Built in the open, led by its community — everyone is welcome at Portolan.",
+    "intro1": "To us, open source means more than a license on a repository. It's how we work together. We're still bootstrapping the project, so there's no formal <psc>Project Steering Committee</psc> yet, but once we have major contributors from five or more organizations, we'll form one. Anyone who shows up has a voice in shaping where the project goes, whether that means publishing a catalog or writing code.",
+    "intro2": "The core group meets on video every week, and we try to work in the open as much as we can. The main collaboration space is the <github>Portolan GitHub org</github>. To join the weekly meetings or the Portolan channel on <cng>Cloud-Native Geo Slack</cng>, start with the <group>Portolan Google Group</group>. Joining it gets you:",
+    "calendarItem": "A calendar invite to the weekly meeting, every Friday at 10:00 in Amsterdam.",
+    "slackItem": "Access to the Portolan channel on the <cng>Cloud-Native Geo Slack</cng> workspace, where day-to-day discussion happens, often within a day or two and within a week in nearly every case.",
+    "alreadyMember": "Already in that workspace? Go straight to the <slack>Portolan channel</slack>."
   },
   "challenge": {
     "eyebrow": "The challenge",
