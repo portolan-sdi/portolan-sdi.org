@@ -17,7 +17,7 @@
     "docs": "Docs",
     "stories": "Historias",
     "community": "Comunidad",
-    "quickstart": "Primeros pasos",
+    "quickstart": "Publicar con un agente",
     "cliDocs": "Documentación de la CLI",
     "spec": "Especificación",
     "github": "GitHub",
@@ -46,7 +46,7 @@
   },
   "howItWorks": {
     "meta": {
-      "title": "Primeros pasos",
+      "title": "Publicar con un agente",
       "description": "Convierte datos geoespaciales existentes, catalógalos, publícalos en almacenamiento en la nube y úsalos, en cuatro pasos."
     },
     "steps": {
@@ -72,7 +72,7 @@
       }
     },
     "quickstart": {
-      "title": "Primeros pasos",
+      "title": "Publicar con un agente",
       "step": "Paso {n}",
       "install": {
         "title": "Instala las skills",
