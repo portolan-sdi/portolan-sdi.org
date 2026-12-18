@@ -10,7 +10,6 @@ const meta: CaseStudyMeta = {
   imageAlt:
     "The DRE Atlas platform showing Mozambique, with settlement boundaries, transmission lines and facilities on satellite imagery, a filters panel and an analytics panel.",
   logo: "/img/case-studies/vida-dre-atlas-logo.svg",
-  cardTitle: "VIDA: settlement data for energy access, in every tool",
 };
 
 export default meta;
