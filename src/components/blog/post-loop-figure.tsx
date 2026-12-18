@@ -16,8 +16,10 @@ import { useTranslations } from "next-intl";
 // here has no controls and no sound.
 //
 // The file loads when the figure nears the viewport, not when the page loads.
-// A reader who stops at the third paragraph downloads no video. The loop also
-// pauses when it leaves the viewport.
+// A reader who stops at the third paragraph downloads no video. The loop
+// starts only when the whole video is in view below the sticky top bar, so the
+// reader sees it from its first frame. A video taller than the window starts
+// when it fills the window. The loop pauses when it leaves the viewport.
 //
 // A reader who asks for reduced motion gets the poster frame and a play
 // button. The button also appears when a browser refuses to start the video.
@@ -71,17 +73,36 @@ export function PostLoopFigure({
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const observer = new IntersectionObserver(
+    // Load the file a little before the reader reaches the video.
+    const loader = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!still.matches) void video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
+        if (!entry.isIntersecting) return;
+        video.preload = "auto";
+        loader.disconnect();
       },
       { rootMargin: "200px" },
     );
-    observer.observe(figure);
+    loader.observe(video);
+
+    // Play when the whole video is in view. The top inset is the sticky top
+    // bar, which covers the top of the window.
+    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--p-bar")) || 0;
+    const steps = Array.from({ length: 101 }, (_, i) => i / 100);
+    const viewer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) {
+          video.pause();
+          return;
+        }
+        const room = entry.rootBounds?.height ?? window.innerHeight;
+        const full = Math.min(entry.boundingClientRect.height, room);
+        if (entry.intersectionRect.height >= full - 1 && !still.matches) {
+          void video.play().catch(() => {});
+        }
+      },
+      { rootMargin: `-${bar}px 0px 0px 0px`, threshold: steps },
+    );
+    viewer.observe(video);
 
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
@@ -89,7 +110,8 @@ export function PostLoopFigure({
     video.addEventListener("pause", onPause);
 
     return () => {
-      observer.disconnect();
+      loader.disconnect();
+      viewer.disconnect();
       video.removeEventListener("play", onPlay);
       video.removeEventListener("pause", onPause);
     };
