@@ -257,7 +257,8 @@ JavaScript plugin function.
   at a desktop size (1200 by 800 by default) and scales down to fit the
   frame, which has the width of the text. With `span`, the figure is as wide
   as the page column from 1024px, and the frame takes 3/4 or 2/3 of it.
-  DESIGN.md describes its controls.
+  In a blog post, pass `plain`, as for a loop. DESIGN.md describes its
+  controls.
 - **Pull quotes** use `PostQuote` in `src/components/blog/post-quote.tsx`.
   Use one per piece. A Markdown `>` quote stays the quiet form.
 - **Navigation:** the route reads the body's `##` headings with

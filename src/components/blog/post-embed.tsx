@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { DirArrow } from "../ui";
 
@@ -19,25 +20,51 @@ import { DirArrow } from "../ui";
 // of the buttons on the homepage registry map. One shows the page at its
 // real size on the whole screen. It shows only where the browser can do
 // that. The other opens the page itself in a new tab.
+//
+// A blog post passes `plain`, as it does for a loop. The frame then has no
+// offset block and no controls, and the caption sits centered under it. The
+// post links the page from its caption and its text, and the page itself
+// fills the window, so the figure needs no full-screen button.
 
-interface PostEmbedProps {
+interface PostEmbedBase {
   /** Figure number, written by the post author. */
   n: number;
-  caption: string;
+  /** Plain text, or a fragment with a link to the page for `plain`. */
+  caption: ReactNode;
   /** The URL of the live page. */
   src: string;
   /** The title of the iframe, for a screen reader. */
   title: string;
-  /** The name of the link to the page itself, such as "Open the explorer". */
-  linkLabel: string;
-  /** The URL that the link opens. The default is `src`. */
-  href?: string;
   /** The share of the page column for the frame, from 1024px. */
   span?: "2/3" | "3/4";
   /** The smallest size in CSS pixels at which the page renders. */
   width?: number;
   height?: number;
+  /**
+   * The blog layout: no offset block, no controls, and the caption under
+   * the frame. With `span`, the figure is as wide as that share of the page
+   * column from 1024px.
+   */
+  plain?: boolean;
 }
+
+/** The framed layout has a link control, so it needs a name for the link. */
+interface FramedEmbedProps extends PostEmbedBase {
+  plain?: false;
+  /** The name of the link to the page itself, such as "Open the explorer". */
+  linkLabel: string;
+  /** The URL that the link opens. The default is `src`. */
+  href?: string;
+}
+
+/** A plain figure has no controls. The caption carries the link. */
+interface PlainEmbedProps extends PostEmbedBase {
+  plain: true;
+  linkLabel?: never;
+  href?: never;
+}
+
+type PostEmbedProps = FramedEmbedProps | PlainEmbedProps;
 
 const CONTROL =
   "flex h-9 w-9 items-center justify-center border border-p-line bg-p-paper text-p-ink-2 transition-colors hover:bg-p-bg-soft hover:text-p-ink";
@@ -59,6 +86,7 @@ export function PostEmbed({
   span,
   width = 1200,
   height = 800,
+  plain = false,
 }: PostEmbedProps) {
   const t = useTranslations("blog");
   const frame = useRef<HTMLDivElement>(null);
@@ -99,38 +127,58 @@ export function PostEmbed({
   }, []);
 
   const fullLabel = full ? t("embed.exitFullScreen") : t("embed.fullScreen");
-  const spanClass = span ? ` post-embed-span-${span === "2/3" ? "2-3" : "3-4"}` : "";
+  const spanSuffix = span === "2/3" ? "2-3" : "3-4";
+  const figureClass = plain
+    ? `mt-8 mb-8${span ? ` post-embed-plain-span-${spanSuffix}` : ""}`
+    : `post-figure my-10${span ? ` post-embed-span-${spanSuffix}` : ""}`;
+
+  const iframe = (
+    <div
+      ref={view}
+      className={full ? "relative h-full" : "relative overflow-hidden"}
+      style={full ? undefined : { aspectRatio: `${width} / ${height}` }}
+    >
+      <iframe
+        src={src}
+        title={title}
+        loading="lazy"
+        allow="fullscreen"
+        allowFullScreen
+        className="absolute left-0 top-0 block border-0"
+        style={
+          full
+            ? { width: "100%", height: "100%" }
+            : {
+                width: pageWidth,
+                height: pageHeight,
+                transform: `scale(${scale})`,
+                transformOrigin: "0 0",
+              }
+        }
+      />
+    </div>
+  );
+
+  if (plain) {
+    return (
+      <figure dir="ltr" className={figureClass}>
+        <div ref={frame} className="relative overflow-hidden bg-p-bg">
+          {iframe}
+        </div>
+        <figcaption className="mt-2 text-center text-small text-p-ink-3 text-pretty">
+          {caption}
+        </figcaption>
+      </figure>
+    );
+  }
 
   return (
-    <figure dir="ltr" className={`post-figure my-10${spanClass}`}>
+    <figure dir="ltr" className={figureClass}>
       <div
         ref={frame}
         className="post-media-frame relative overflow-hidden border border-p-line bg-p-bg"
       >
-        <div
-          ref={view}
-          className={full ? "relative h-full" : "relative overflow-hidden"}
-          style={full ? undefined : { aspectRatio: `${width} / ${height}` }}
-        >
-          <iframe
-            src={src}
-            title={title}
-            loading="lazy"
-            allow="fullscreen"
-            allowFullScreen
-            className="absolute left-0 top-0 block border-0"
-            style={
-              full
-                ? { width: "100%", height: "100%" }
-                : {
-                    width: pageWidth,
-                    height: pageHeight,
-                    transform: `scale(${scale})`,
-                    transformOrigin: "0 0",
-                  }
-            }
-          />
-        </div>
+        {iframe}
         <div className="absolute left-3 top-3 z-10 flex gap-2">
           {canFull && (
             <button

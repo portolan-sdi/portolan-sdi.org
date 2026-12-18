@@ -67,6 +67,17 @@ export type BlogPost = Omit<Article, "subtitle"> & {
 /** Newest first. The index renders this order as written. */
 export const POSTS: BlogPost[] = [
   {
+    slug: "spatial-analysis-for-anyone",
+    title: "Spatial analysis for anyone",
+    date: "2026-12-18",
+    tags: ["explainer"],
+    author: "Nissim Lebovits",
+    authorUrl: "https://nlebovits.github.io/",
+    image: "/video/syabrubesi-flood.webp",
+    summary:
+      "From one prompt and two hours of light follow-ups, an agent pulled Nepal flood data from the Portolan registry and built a 3D flood simulation of Syabrubesi. It mapped affected roads and buildings, wrote and compared several flood models, and checked them against the UNOSAT flood extent.",
+  },
+  {
     slug: "why-portolan-easy-to-publish",
     title: "Why Portolan: Easy to Publish",
     date: "2026-12-16",
