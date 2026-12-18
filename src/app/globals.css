@@ -294,63 +294,6 @@ html {
   animation: wf-story-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* --- Talks & demos source wall -------------------------------------------
-   The band wipes in from its inline-start edge and the cards fade up into
-   place, once, when the section first scrolls into view. `data-in` is set by
-   the section's IntersectionObserver.
-
-   The reveal animates the `translate` property, not `transform`, so the hover
-   lift below stays free to use `transform` even after the animation settles on
-   its final frame. */
-@keyframes tk-band-in {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-@keyframes tk-card-in {
-  from {
-    opacity: 0;
-    translate: 0 28px;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-.tk-wall[data-in="false"] .tk-band,
-.tk-wall[data-in="false"] .tk-card {
-  opacity: 0;
-}
-.tk-wall[data-in="true"] .tk-band {
-  transform-origin: left;
-  animation: tk-band-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-[dir="rtl"] .tk-wall[data-in="true"] .tk-band {
-  transform-origin: right;
-}
-.tk-wall[data-in="true"] .tk-card {
-  opacity: 0;
-  animation: tk-card-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Hover and keyboard focus lift the card off the page, onto a hard blue
-   offset. Same ink-and-offset language as the ecosystem cards, in reverse. */
-.tk-card {
-  transition:
-    transform 0.16s ease,
-    box-shadow 0.16s ease,
-    border-color 0.16s ease;
-}
-.tk-card:hover,
-.tk-card:focus-visible {
-  transform: translateY(-6px);
-  box-shadow: 0 6px 0 var(--p-primary);
-  border-color: var(--p-line);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .wf-set .wf-rule,
   .wf-set .wf-body {
@@ -359,19 +302,6 @@ html {
   }
   .wf-story {
     transition: none;
-  }
-  .tk-wall .tk-band,
-  .tk-wall .tk-card {
-    opacity: 1;
-    animation: none;
-  }
-  .tk-card {
-    transition: border-color 0.16s ease;
-  }
-  .tk-card:hover,
-  .tk-card:focus-visible {
-    transform: none;
-    box-shadow: none;
   }
 }
 
@@ -1001,6 +931,13 @@ html {
 .pipe-nav button:focus-visible {
   color: var(--p-ink);
 }
+/* The arrows do not wrap. At the first step the back arrow does nothing,
+   and at the last step the forward arrow does nothing. Each stays
+   focusable and takes the faint ink. */
+.pipe-nav button[aria-disabled="true"] {
+  color: var(--p-line-soft);
+  cursor: default;
+}
 .pipe-steps button[aria-current="step"] {
   color: var(--p-primary-ink);
   font-weight: 600;
@@ -1008,11 +945,17 @@ html {
 .pipe-nav {
   display: flex;
   flex: none;
-  gap: 14px;
-  padding-inline-end: 3px;
+  gap: 6px;
 }
-/* The two arrows stay in the mono face, for its long arrow. */
+/* The two arrows stay in the mono face, for its long arrow. Each button is
+   28px square with no visible box, so the tap target is above the 24px
+   minimum of WCAG 2.2 and the arrows keep their look. */
 .pipe-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
   color: var(--p-ink);
   font-family: var(--p-mono);
   font-size: var(--text-body);
@@ -1028,5 +971,37 @@ html {
   .post-figure.post-figure-wide {
     display: block;
     width: min(1240px, calc(100vw - 2 * var(--p-pad-section-x)));
+  }
+
+  /* A live page (PostEmbed) with `span` takes the whole page column. The
+     frame takes two thirds or three quarters of the row, and the caption
+     takes the rest. This holds in a case study too. */
+  .post-figure.post-embed-span-2-3,
+  .post-figure.post-embed-span-3-4 {
+    width: min(1240px, calc(100vw - 2 * var(--p-pad-section-x)));
+  }
+  .post-figure.post-embed-span-2-3 {
+    grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr);
+  }
+  .post-figure.post-embed-span-3-4 {
+    grid-template-columns: minmax(0, 3fr) minmax(14rem, 1fr);
+  }
+
+  /* A plain live page (PostEmbed with `plain`, in a blog post) has its
+     caption under the frame, so `span` sets the width of the whole figure
+     to that share of the page column. */
+  .post-embed-plain-span-2-3 {
+    width: min(calc(1240px * 2 / 3), calc(100vw - 2 * var(--p-pad-section-x)));
+  }
+  .post-embed-plain-span-3-4 {
+    width: min(calc(1240px * 3 / 4), calc(100vw - 2 * var(--p-pad-section-x)));
+  }
+
+  /* In a case study, a wide figure has the layout of every other figure.
+     The picture takes the width of the text, and the caption sits beside
+     it, as in a tutorial. */
+  .case-study-body .post-figure.post-figure-wide {
+    display: grid;
+    width: min(calc(68ch + 18rem + 1.5rem), calc(100vw - 2 * var(--p-pad-section-x)));
   }
 }

@@ -1,4 +1,4 @@
-import type { BlogPost } from "./blog";
+import type { Article } from "./blog";
 
 /**
  * The tutorial registry.
@@ -16,7 +16,7 @@ import type { BlogPost } from "./blog";
  *
  * Tutorials are not in the blog feed.
  */
-export type Tutorial = BlogPost & { author?: never; authorUrl?: never };
+export type Tutorial = Article & { author?: never; authorUrl?: never };
 
 /** Newest first. The index renders this order as written. */
 export const TUTORIALS: Tutorial[] = [

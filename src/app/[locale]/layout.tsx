@@ -62,8 +62,11 @@ export async function generateMetadata({
       description,
       url: localeUrl(locale),
       locale,
-      // og:image is emitted by the opengraph-image route in this segment.
-      // File-based metadata outranks anything set here, so it is not repeated.
+      // og:image comes from the opengraph-image route in this segment. The
+      // homepage card is the only one whose alt does not change with the
+      // locale, so the file carries it and no page overrides it here. A
+      // section page sets its own `images` and its own translated alt, which
+      // outranks the file.
     },
     twitter: {
       card: "summary_large_image",

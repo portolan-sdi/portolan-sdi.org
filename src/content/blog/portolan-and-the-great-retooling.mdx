@@ -1,0 +1,40 @@
+{/* The author italicizes "the" for emphasis. */}
+{/* vale off */}
+In his [keynote](https://www.youtube.com/watch?v=hjusAsvFs0Y) at the recent Cloud-Native Geospatial Forum in Utah, [Ian Schuler](https://developmentseed.org/team/ian-schuler/) (CEO of Development Seed) talked about what he calls "the Great Retooling." In a nutshell, this consists of two things. First, that [cloud-native geospatial](https://guide.cloudnativegeo.org/) is becoming _the_ way of publishing and using geospatial data; and second, that data publishers who can’t figure out how to take advantage of this shift are quickly going to get left behind.
+{/* vale on */}
+
+<img
+  src="/img/blog/retooling-keynote-shout-out.webp"
+  alt="A frame from the CNG Forum 2026 keynote by Ian Schuler. His slide shows three project pages: the Portolan homepage, eoAPI, and tacoTIFF. Ian speaks at a podium in an inset."
+  width="1600"
+  height="900"
+  loading="lazy"
+  className="mt-8 block h-auto w-full"
+/>
+<p className="mt-2 mb-8 text-small text-p-ink-3">Ian gives Portolan a shout-out as one of the tools that’s making the “Great Retooling” easier.</p>
+
+One of the main barriers to this shift, though, is that cloud-native geospatial tools aren’t always the most approachable. It’s easy to get lost in all of the specs and tools and quirks of implementation – what’s the best spatial sorting approach for my [GeoParquet](https://geoparquet.org/)? Should my stack include [STAC](https://stacspec.org/en/)? What even is a [Zarr](https://zarr.dev/)? As a consequence, the benefits of cloud-native geo are still restricted to a few early adopters.
+
+If we believe cloud-native geo should become the default way of publishing geospatial data (and we do!), we have to make the process of this “Great Retooling” easier. We have to take what [Jason Gilman describes](https://www.youtube.com/watch?v=9gMhaHfAqqA) as this “pile of mostly inaccessible technologies with lots of sharp edges” and turn it into a set of sensible, approachable norms that most geospatial professionals can implement on their own.
+
+This (if you haven’t guessed by now) is the goal of Portolan. We want to give clear, pragmatic guidance on what we think are the “best” ways to do cloud-native geo so that people who aren’t experts in every little quirk of the tech can still get the benefits. Our recommendations are based on the collective wisdom of community members (like [Chris Holmes](https://9eo.org/) and [Matthias Mohr](https://github.com/m-mohr)) who have spent a _lot_ of time wrestling with data, backed with tooling that makes it possible for geospatial professionals to implement cloud-native best practices without having to have, say, PhD-level understanding of GeoParquet’s internals.
+
+<img
+  src="/img/blog/retooling-adoption-curve.webp"
+  alt="A technology adoption curve. A marker labeled CNG today points at the early adopters. Then blue fills the early majority and the late majority, and the Portolan logo appears over them."
+  width="1200"
+  height="704"
+  loading="lazy"
+  className="mt-8 block h-auto w-full"
+/>
+<p className="mt-2 mb-8 text-small text-p-ink-3">From Chris Holmes’s lightning talk at CNG Forum 2026.</p>
+
+{/* The list of four organizations is a noun series, not a verb tricolon. */}
+{/* vale off */}
+This isn’t for everyone, obviously. There will still be users who have unusual applications that need to be fine-tuned in ways that are outside the bounds of the [Portolan spec](https://github.com/portolan-sdi/portolan-spec). That’s okay! Our aim isn’t to cover every possible use case. Instead, we want to cover the 90% of users – like [Planet](https://browser.portolan-sdi.org/#/external/data.source.coop/planet/disasterdata/catalog.json), the [Lincoln Institute](https://browser.portolan-sdi.org/#/external/storage.googleapis.com/harvest-geoconnex-us/stac/catalog.json), the [European Commission](https://browser.portolan-sdi.org/#/external/data.source.coop/portolan-mirrors/global-surface-water/catalog.json), or the [Humanitarian Data Exchange](https://browser.portolan-sdi.org/#/external/storage.googleapis.com/carto-open-catalogs/hurricane-melissa-impact/main/catalog.json) – who have applications that don’t require them to reinvent the wheel and who will benefit a lot from, say, swapping their cumbersome, self-hosted GeoServer instance for cloud-native files and a static STAC catalog in an S3 bucket. (And for the users who can't adopt every part of the Portolan spec, we still think they'll benefit from many of its recommendations.)
+{/* vale on */}
+
+{/* The author chose the phrase "close that gap". */}
+{/* vale off */}
+As Ian put it at the forum, “There are billions of decisions being made every day that could benefit from better information about the earth, and most of them are made without that information because it's really hard to work with.” With Portolan, we’re trying to close that gap and make it way, way easier to get the benefits of cloud-native geo and make the world’s information more accessible.
+{/* vale on */}

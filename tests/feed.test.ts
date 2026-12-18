@@ -7,8 +7,9 @@ import { FEED_URL, buildFeed, escapeXml, rfc822 } from "../src/lib/feed";
 const post: BlogPost = {
   slug: "example",
   title: "Tags & <markup>",
-  subtitle: "A subtitle",
   date: "2026-09-16",
+  tags: ["explainer"],
+  image: "/img/blog/example.webp",
   author: "A. Writer",
   summary: 'Quotes "here" and an apostrophe\'s mark.',
 };
@@ -26,7 +27,7 @@ test("the feed has one item per registered post", () => {
 
 test("the feed escapes XML special characters", () => {
   const xml = buildFeed([post]);
-  assert.ok(xml.includes("<title>Tags &amp; &lt;markup&gt;: A subtitle</title>"));
+  assert.ok(xml.includes("<title>Tags &amp; &lt;markup&gt;</title>"));
   assert.ok(
     xml.includes(
       "<description>Quotes &quot;here&quot; and an apostrophe&apos;s mark.</description>",

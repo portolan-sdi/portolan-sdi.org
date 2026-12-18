@@ -1,7 +1,8 @@
 # Vendored fonts
 
-Static TTF cuts used only to render the Open Graph card in
-`src/app/[locale]/opengraph-image.tsx`. Satori, which backs `next/og`, reads
+Static TTF cuts used only to render the Open Graph cards. `src/lib/og-card.tsx`
+draws them, and the `opengraph-image.tsx` files of the homepage and of each
+section segment call it. Satori, which backs `next/og`, reads
 raw font buffers and does not accept WOFF2, so the WOFF2 files that
 `next/font/google` fetches for the site itself cannot be reused here.
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { BlogIndexPage } from "@/components";
 import { alternateLanguages, localeUrl } from "@/lib/site";
+import { cardImages } from "@/lib/og-meta";
 
 const ROUTE = "/tutorials";
 
@@ -21,6 +22,8 @@ export async function generateMetadata({
   const title = t("title");
   const description = t("description");
   const url = localeUrl(locale, ROUTE);
+  // The band card for this section, with its alt in this locale.
+  const images = cardImages(locale, ROUTE, title);
 
   return {
     title,
@@ -36,10 +39,9 @@ export async function generateMetadata({
       description,
       url,
       locale,
-      // The segment inherits the site OG card from [locale]/opengraph-image,
-      // which is the correct image for this page.
+      images,
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 
