@@ -20,9 +20,9 @@ repos:
       - id: check-merge-conflict
       - id: check-yaml
       - id: check-json
-      # Screen recordings in public/video run to about 2.5 MB.
+      # Screen recordings in public/video run to about 6 MB.
       - id: check-added-large-files
-        args: [--maxkb=4096]
+        args: [--maxkb=8192]
 
   - repo: local
     hooks:
