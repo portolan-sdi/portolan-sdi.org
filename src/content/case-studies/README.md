@@ -108,6 +108,9 @@ Rules for the body:
   study page ignores `wide`. A `PostEmbed` can take `span="3/4"` or
   `span="2/3"`. From 1024px it then takes that share of the page
   column, and the caption takes the rest.
+- Give `plain` to a figure for the style of the pictures in a blog
+  post. The picture then takes the width of the text without a frame,
+  and the caption is under it.
 - Give `bare` to a screenshot of a window with rounded corners on a
   transparent ground. The figure then has no frame. Set `ratio` to the
   ratio of the picture. Otherwise the crop cuts the corners.
