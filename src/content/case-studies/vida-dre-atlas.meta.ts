@@ -2,15 +2,15 @@ import type { CaseStudyMeta } from "@/lib/case-studies";
 
 const meta: CaseStudyMeta = {
   title: "VIDA",
-  subtitle: "Opening settlement data for renewable energy planning",
-  date: "2026-11-18",
+  subtitle: "Settlement data for renewable energy planning, as a Portolan catalog",
+  date: "2026-12-18",
   summary:
-    "VIDA shares the DRE Atlas as a Portolan-aligned collection on Source Cooperative, with settlement data for 58 countries available for mapping and analysis.",
+    "VIDA publishes the Distributed Renewable Energy (DRE) Atlas, almost 2 million settlements in 58 countries, as a Portolan catalog, so that everyone working on energy access can use it in their own tools.",
   image: "/img/case-studies/vida-dre-atlas-map.png",
   imageAlt:
-    "VIDA’s atlas preview shows red settlement markers across Africa, South and Southeast Asia, and parts of the Caribbean and Pacific.",
+    "A world map with teal points for the settlements of the DRE Atlas across Sub-Saharan Africa, South and Southeast Asia, Central America, the Caribbean and the Pacific.",
   logo: "/img/case-studies/vida-dre-atlas-logo.svg",
-  cardTitle: "VIDA: opening the DRE Atlas for direct use",
+  cardTitle: "VIDA: settlement data for energy access, in every tool",
 };
 
 export default meta;
