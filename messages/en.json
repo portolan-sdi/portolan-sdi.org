@@ -17,7 +17,7 @@
     "docs": "Docs",
     "stories": "Stories",
     "community": "Community",
-    "quickstart": "Getting started",
+    "quickstart": "Publish with an agent",
     "cliDocs": "CLI docs",
     "spec": "Specification",
     "github": "GitHub",
@@ -46,7 +46,7 @@
   },
   "howItWorks": {
     "meta": {
-      "title": "Getting started",
+      "title": "Publish with an agent",
       "description": "Convert existing geospatial data, catalog it, publish it to cloud storage, and use it, in four steps."
     },
     "steps": {
@@ -72,7 +72,7 @@
       }
     },
     "quickstart": {
-      "title": "Getting started",
+      "title": "Publish with an agent",
       "step": "Step {n}",
       "install": {
         "title": "Install the skills",

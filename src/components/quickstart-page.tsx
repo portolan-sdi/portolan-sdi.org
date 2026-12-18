@@ -9,7 +9,8 @@ import { HowSteps, TOOL_TAGS } from "./home/how-steps";
 import { PageHero } from "./page-hero";
 import { SiteShell } from "./site-rail";
 
-// Getting started. It owns the `/quickstart` route. The page header carries
+// Publish with an agent. It owns the `/quickstart` route. The page is a
+// how-to guide, so its title names the task, not "Getting started". The page header carries
 // the h1, so the section below it sets no title of its own.
 //
 // The page has three parts and no lead paragraph. First, the two steps that
