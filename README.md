@@ -57,3 +57,7 @@ license. The sample
 portal uses the colors and the faces of the
 [City of Philadelphia digital standards](https://standards.phila.gov/).
 The City of Philadelphia did not make or approve the portal.
+
+<!-- ops-sync:begin — synced from portolan-sdi/portolan-ops. Edit there. -->
+[![CI by RunsOn](https://img.shields.io/badge/CI%20by-RunsOn-blue)](https://runs-on.com/)
+<!-- ops-sync:end -->
