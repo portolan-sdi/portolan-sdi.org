@@ -17,7 +17,7 @@ export function proseText(source: string): string {
   return source
     // Import lines at the head of the file.
     .replace(/^import\s.*$/gm, " ")
-    // MDX comments, such as the notes around a Vale exception.
+    // MDX comments.
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, " ")
     // Component tags, which can run over many lines, with their props.
     .replace(/<[A-Za-z/][^>]*>/g, " ")

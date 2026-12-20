@@ -220,7 +220,7 @@ JavaScript plugin function.
   tool, because those appear in almost every post.
 - **Summaries** feed the blog index, the meta description, and the feed.
   Write each one for its post: say what the post covers, with its concrete
-  facts. The prose hook checks every title and summary with Vale.
+  facts.
 - **The blog index is a list of rows.** Each row shows the title and the
   summary, then a line with the date, the byline, and the reading time, then
   a line that reads "Tags:" and lists the tags in plain text, in the same

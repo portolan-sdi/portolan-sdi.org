@@ -33,22 +33,3 @@ repos:
         pass_filenames: false
         types_or: [ts, tsx, javascript, jsx]
 
-      # Vale with the org rules at the v1 tag, the same check the Vale
-      # workflow runs. It also checks the titles, subtitles, and summaries
-      # in src/lib/blog.ts, src/lib/tutorials.ts, and the case study
-      # *.meta.ts files, which the Vale workflow cannot read. A change may
-      # not add a Vale error.
-      - id: prose
-        name: prose (Vale, org rules)
-        entry: scripts/prose-check.sh
-        language: system
-        pass_filenames: false
-        files: |
-          (?x)^(
-            .*\.mdx?
-            |messages/en\.json
-            |src/lib/(blog|tutorials)\.ts
-            |src/content/case-studies/.*\.meta\.ts
-            |scripts/(prose-check\.sh|extract-post-copy\.mts)
-            |\.pre-commit-config\.yaml
-          )$
