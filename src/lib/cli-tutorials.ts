@@ -87,9 +87,9 @@ function resolveLink(
  * Prepare a run of Markdown text, outside code, for the MDX compiler.
  *
  * MDX reads `{` as an expression and `<` as JSX. Plain Markdown means
- * neither, so both are escaped. An HTML comment becomes an MDX comment,
- * which keeps a Vale toggle working. Any other raw HTML stops the sync,
- * because it needs a person to decide how the site renders it.
+ * neither, so both are escaped. An HTML comment becomes an MDX comment.
+ * Any other raw HTML stops the sync, because it needs a person to decide
+ * how the site renders it.
  */
 function escapeText(
   text: string,

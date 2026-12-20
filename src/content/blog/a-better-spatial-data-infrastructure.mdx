@@ -30,32 +30,19 @@ There have always been two complementary thrusts in building an SDI. The 'softer
 
 The harder side is where it fell down. The goal was that every government organization, down to small municipalities, would share its data using the INSPIRE standards. In practice only the best-funded agencies, mostly national ones, implemented it. The up-front investment was large, and running the servers and databases took specialized IT skills that most government organizations just didn't have. The [long tail](https://en.wikipedia.org/wiki/Long_tail) of small organizations was too expensive and too hard to reach, so the availability of interoperable data never got close to the vision.
 
-{/* Vale reads the italic verb as empty emphasis. The author stresses it to
-    concede a point against the paragraph before, so it stays. */}
-{/* vale off */}
 There's a whole other post in all the reasons it didn't work out. And there _are_ some great national spatial data infrastructures. Since moving to the Netherlands I've been really impressed by [PDOK](https://www.pdok.nl/). But even the best don't feel like many diverse providers working together to build something bigger than the sum of its parts, the way the web or Wikipedia does. I believe an SDI can feel like that: not just a government mandate, but a shared infrastructure where companies and NGOs publish interesting geospatial data too.
-{/* vale on */}
 
 ## How spatial data infrastructure tech could be better
 
-{/* Vale flags the sticks and carrots labels, 'stand up' and 'through the
-    lens', and the list of tools. The labels define the two terms this section
-    uses, 'stand up a server' is the common term in GIS work, and the rest is
-    the author's voice, so these paragraphs stay. */}
-{/* vale off */}
 So the softer side of SDI has made good progress, even if the technology never quite lived up to expectations. Many more governments now have mandates to share spatial information, and the [UN-GGIM](https://www.un.org/globalgeospatial/en) has great playbooks for nations. But to get more data discovered and used, we need to look at the incentives for publishing it. One set is the sticks: laws and mandates that require publishing. The other is the carrots: benefits that make an organization want to publish. The technology should support both.
 
 Sticks only work if complying with them is realistic. A law can require every municipality to publish its data, but if that means standing up databases and web servers and keeping them running, most of them can't do it. That's exactly what happened with INSPIRE. Carrots today usually amount to a new web portal that gets a few views and downloads. Instead they should include instant integration into tools people _want_ to use, like nice browser and mobile experiences, desktop GIS, and mainstream apps. When a transit agency publishes its data as [GTFS](https://gtfs.org/), its routes show up in Google Maps and in transit apps like [Transit](https://transitapp.com/) and [Moovit](https://moovitapp.com/), where riders already are. That gives agencies a reason to publish even where no law requires it.
-{/* vale on */}
 
 So I'd like to propose a few dimensions to evaluate SDI technology on. Each one makes mandates easier to meet, or gives publishers more back for their effort.
 
 ### Easy to publish
 
-{/* 'Stand up a server' is the common term in GIS work, so it stays. */}
-{/* vale off */}
 For the last 20 years the official route has been to stand up a server (WMS and WFS, now OGC API Features and Tiles). That takes IT skills that most geospatial practitioners don't have, so in practice most people put a GeoPackage on a web page for others to download. Publishing to an SDI should be even easier than that, while producing data that's better documented and works with a wide variety of tools.
-{/* vale on */}
 
 ### Easy to use
 
@@ -63,10 +50,7 @@ A GeoPackage on a web page makes a QGIS or Esri user happy, but anyone who just 
 
 ### Easy to operate and scale
 
-{/* 'Stand up a server' is the common term in GIS work, so it stays. */}
-{/* vale off */}
 Anyone who does stand up a server is then responsible for keeping it running 24/7, with monitoring, alerting, and auto-scaling for when a dataset gets popular. A better SDI would take very little effort to operate and would scale to any demand on its own, so most publishers never have to think about operations at all.
-{/* vale on */}
 
 ### Cost-efficient
 

@@ -40,10 +40,7 @@ Here's a recording of that conversation:
   description="A replay of the chat that built the Syabrubesi flood simulations. The user asks about the mapping framework, the terrain accuracy, and the flood model. The agent answers that it built the 3D view on Three.js and WebGL, used the Copernicus GLO-30 elevation model, and wrote its own shallow-water solver in C++. The user then asks it to find a higher-resolution elevation model and rerun the simulation with ANUGA. The replay ends on a card that lists the three demos: road access and a guided flight, the original flood simulation, and the ANUGA comparison."
 />
 
-{/* The author's wording. Vale flags it, and it stays. */}
-{/* vale off */}
 In a single session, Astra produced a [high-fidelity tool](https://syabrubesi.lebovitsnissim.chatgpt.site/) that could actually be used by first responders, analysts, planners, and others to understand the situation on the ground in a disaster area. I'm not saying people should be making policy based on Astra's flood simulations (yet), but you can now do _insanely complex spatial analysis_ without writing one line of code.
-{/* vale on */}
 
 <PostEmbed
   n={3}
@@ -56,7 +53,4 @@ In a single session, Astra produced a [high-fidelity tool](https://syabrubesi.le
 
 For me, this is the closest I've felt like we've gotten so far to the goal of "spatial analysis for anyone." What blows me away is that Chris and I weren't doing any especially advanced prompting, either. (You can see this in the video, but our prompts were things like, "Cool. Push it further.") When Chris pointed out to Astra that it was probably better to use an established scientific flood modeling framework rather than custom C++ (fair enough), the agent agreed, pulled in real frameworks, ran several iterations of the simulation, and then compared the results of its code, the research-backed code, and the actual flood event in Nepal before acknowledging that all the models it ran had underestimated the full extent of the flooding.
 
-{/* The author's wording. Vale flags it, and it stays. */}
-{/* vale off */}
 My point is, the future in which we just point agents at datasets and say "help me understand what happened in this flood event" is _here_. Obviously we're not 100% of the way there yet, but my sense is that the remaining barriers are about scaling and trust, not agent capabilities or data infrastructure. We definitely need to get a lot more critical datasets into the Portolan registry. And we need practitioners to develop tooling so that users can have greater trust in agent work. I completely understand anyone who looks at this demo and says, "Hmm, do we really trust an LLM running flood simulations? Is that a good basis for public policy?" (Although, for what it's worth, I know from personal experience that plenty of public flood risk policy is based on even flimsier data.) But imagine if organizations like the World Bank or HotOSM were to publish a skill that lets anyone point an agent at elevation data, land cover, building footprints, and roads data and get a reasonable simulation of flood risk in any town in the world. And imagine if that skill were backed by evals and accuracy metrics. Work that currently requires large teams of consultants (or just doesn't get done at all) could be scaled to teams in the field in places that would never otherwise have access to those data. Spatial analysis could be for anyone. That no longer feels like a pipe dream.
-{/* vale on */}
