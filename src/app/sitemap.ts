@@ -17,6 +17,7 @@ const ROUTES = [
   { path: "/talks", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/quickstart", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/faq", priority: 0.7, changeFrequency: "monthly" as const },
+  { path: "/community", priority: 0.5, changeFrequency: "monthly" as const },
   { path: "/case-studies", priority: 0.7, changeFrequency: "monthly" as const },
   ...CASE_STUDIES.map(({ slug }) => ({
     path: `/case-studies/${slug}`,

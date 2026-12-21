@@ -6,8 +6,8 @@ import { COMMUNITY_LINKS, SPEC_URL } from "./site";
 // show the same groups, in the same order, with the same links.
 //
 // There are four groups. Docs is how to use Portolan. Stories is what
-// people made and said. Registry is one link, with no list under it.
-// Community is where the people are.
+// people made and said. Registry and Community are each one link, with
+// no list under them.
 
 export interface NavItem {
   /** Key under `nav` in the message files. */
@@ -52,14 +52,11 @@ const ALL_GROUPS: NavGroup[] = [
     ],
   },
   { key: "registry", label: "registry", href: "/registry", items: [] },
-  {
-    key: "community",
-    label: "community",
-    items: [
-      { label: "slack", href: COMMUNITY_LINKS.slack, external: true, latin: true },
-      { label: "googleGroup", href: COMMUNITY_LINKS.googleGroup, external: true },
-    ],
-  },
+  // One link, not a dropdown. The page itself links the Google Group and
+  // the Portolan channel on Slack, so the nav does not repeat them, and the
+  // channel URL only resolves for someone already signed into that
+  // workspace anyway.
+  { key: "community", label: "community", href: "/community", items: [] },
 ];
 
 /**

@@ -10,6 +10,7 @@ export { BlogIndexPage } from "./blog-index-page";
 export { BlogPostPage } from "./blog-post-page";
 export { QuickstartPage } from "./quickstart-page";
 export { TalksPage } from "./talks-page";
+export { CommunityPage } from "./community-page";
 export { RegistryPage } from "./registry-page";
 export { SiteShell } from "./site-rail";
 export * from "./ui";
