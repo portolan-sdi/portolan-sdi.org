@@ -136,13 +136,7 @@
       "mac": "Use ⌘ + scroll to zoom the map",
       "mobile": "Use two fingers to move the map"
     },
-    "mapUnavailable": "The map did not load.",
-    "about": "This map shows where data in the Portolan registry is available. Each hexagon is shaded by the number of distinct catalogs with at least one collection covering that area.",
-    "cell": {
-      "catalogs": "{count, plural, one {# catalog} other {# catalogs}}"
-    },
-    "caption": "Global coverage of Portolan catalogs",
-    "legend": "catalogs per cell"
+    "mapUnavailable": "The map did not load."
   },
   "registry": {
     "meta": {
