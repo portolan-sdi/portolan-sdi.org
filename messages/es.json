@@ -136,13 +136,7 @@
       "mac": "Usa ⌘ + desplazamiento para acercar el mapa",
       "mobile": "Usa dos dedos para mover el mapa"
     },
-    "mapUnavailable": "El mapa no se cargó.",
-    "about": "Este mapa muestra dónde hay datos disponibles en el registro de Portolan. Cada hexágono se sombrea según el número de catálogos distintos que tienen al menos una colección sobre esa zona.",
-    "cell": {
-      "catalogs": "{count, plural, one {# catálogo} other {# catálogos}}"
-    },
-    "caption": "Cobertura mundial de los catálogos Portolan",
-    "legend": "catálogos por celda"
+    "mapUnavailable": "El mapa no se cargó."
   },
   "registry": {
     "meta": {
