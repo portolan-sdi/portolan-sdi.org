@@ -22,11 +22,11 @@ export type Tutorial = BlogPost & { author?: never; authorUrl?: never };
 export const TUTORIALS: Tutorial[] = [
   {
     slug: "agent-catalog-evaluation",
-    title: "Evaluate a published catalog",
-    subtitle: "Run the catalog grader and check its findings",
+    title: "Grading a catalog of Colombia’s ecosystems",
+    subtitle: "How a published catalog went from a D to a B",
     date: "2026-12-09",
     summary:
-      "Use the catalog grader skill on four public datasets. Inspect the collector output and verify findings against published files.",
+      "See what the catalog grader found in a published Portolan catalog and how the revised examples help you read the data with DuckDB and GeoPandas.",
   },
   // The body mirrors a portolan-cli example. See src/lib/cli-tutorials.ts.
   {
