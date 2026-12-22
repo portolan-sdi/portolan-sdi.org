@@ -176,6 +176,44 @@ test("Registry exposes a live submit failure", async ({ page }) => {
   await expect(page.locator('[role="alert"], [aria-live]')).not.toHaveCount(0);
 });
 
+test("Registry asks for an ID when the catalog's own ID is generic", async ({ page }) => {
+  const sent: { registryId?: string }[] = [];
+  await page.route("**/api/submit-catalog", (route) => {
+    const body = route.request().postDataJSON();
+    sent.push(body);
+    return body.registryId
+      ? route.fulfill({ status: 409, json: {} })
+      : route.fulfill({ status: 422, json: { code: "generic_id" } });
+  });
+  await page.goto("/registry", { waitUntil: "networkidle" });
+  const url = page.getByLabel("Catalog URL");
+  const id = page.getByLabel("Registry ID");
+  const submit = page.getByRole("button", { name: "Submit", exact: true });
+  await url.fill("https://example.com/catalog.json");
+  await page.getByLabel("Email address").fill("audit@example.com");
+  await expect(id).toHaveCount(0);
+  await submit.click();
+
+  await expect(id).toBeFocused();
+  await expect(id).toHaveAccessibleDescription(/cannot change this ID later/);
+  await expect(submit).toBeDisabled();
+  await id.fill("catalog");
+  await expect(id).toHaveAttribute("aria-invalid", "true");
+  await expect(id).toHaveAccessibleDescription(/lowercase letters/);
+  await expect(submit).toBeDisabled();
+  const { violations } = await new AxeBuilder({ page }).include("form").analyze();
+  expect(violations).toEqual([]);
+
+  await id.fill("madrid");
+  await id.press("Enter");
+  await expect(page.getByText("A catalog with this ID is already registered")).toBeVisible();
+  await expect(id).toBeFocused();
+  expect(sent.map((body) => body.registryId)).toEqual([undefined, "madrid"]);
+
+  await url.fill("https://example.com/other/catalog.json");
+  await expect(id).toHaveCount(0);
+});
+
 test("video-only demos expose localized text alternatives", async ({ page }) => {
   await page.goto("/quickstart", { waitUntil: "domcontentloaded" });
   const videos = page.locator("video");

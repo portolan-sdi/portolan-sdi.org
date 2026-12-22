@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { SignJWT } from "jose";
 import { createPrivateKey } from "crypto";
 import {
+  isGenericRegistryId,
+  isUsableRegistryId,
   registryEntryExists,
   registryIdFromCatalog,
 } from "@/lib/catalog-submission";
@@ -16,13 +18,19 @@ const REPO_NAME = "portolan-registry";
 interface SubmitRequest {
   url: string;
   submitterEmail: string;
+  /** Read only when the catalog's own id is generic. */
+  registryId?: unknown;
 }
 
 // The registry requires an address on every entry, because a catalog goes
 // stale when its catalog.json cannot be fetched, and any address inside it is
 // then out of reach. Rejecting whitespace matters beyond shape: this value is
 // interpolated into YAML, and a newline in it would inject a second key.
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// \s leaves out U+0085, which YAML reads as a line break.
+const EMAIL_PATTERN = /^[^\s\x85@]+@[^\s\x85@]+\.[^\s\x85@]+$/;
+
+// The URL is interpolated into the same YAML.
+const URL_PATTERN = /^[^\s\x85]+catalog\.json$/;
 
 async function getInstallationToken(): Promise<string> {
   if (!GITHUB_APP_ID || !GITHUB_INSTALLATION_ID || !GITHUB_PRIVATE_KEY) {
@@ -71,7 +79,7 @@ export async function POST(req: NextRequest) {
     const url = body.url?.trim();
     const submitterEmail = body.submitterEmail?.trim();
 
-    if (!url || !url.endsWith("catalog.json")) {
+    if (!url || !URL_PATTERN.test(url)) {
       return NextResponse.json(
         { error: "URL must end with catalog.json" },
         { status: 400 }
@@ -93,6 +101,15 @@ export async function POST(req: NextRequest) {
     } catch (err) {
       console.error("Catalog identity error:", err);
       return NextResponse.json({}, { status: 422 });
+    }
+
+    // The ID becomes a path, a branch name, and a file name, so a bad one is
+    // refused, never repaired. The code tells the form to ask for an ID.
+    if (isGenericRegistryId(slug)) {
+      if (!isUsableRegistryId(body.registryId)) {
+        return NextResponse.json({ code: "generic_id" }, { status: 422 });
+      }
+      slug = body.registryId;
     }
 
     let token: string;

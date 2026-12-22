@@ -1,16 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import { PageHero } from "./page-hero";
 import { SiteShell } from "./site-rail";
-import { DirArrow, PROSE_LINK } from "./ui";
+import { DirArrow, monoChunk, PROSE_LINK } from "./ui";
 import { CatalogCard } from "./registry/catalog-card";
 import { MapLoading } from "./registry/map-loading";
 import { RegistryCounts } from "./registry/registry-counts";
 import type { MapState } from "./registry/catalog-map";
 import type { Catalog } from "@/lib/catalogs";
+import { isUsableRegistryId } from "@/lib/catalog-submission";
 import { catalogsInView } from "@/lib/registry-view";
 import {
   EMPTY_EXPLORER_STATE,
@@ -150,6 +151,10 @@ export function RegistryPage({
 
   const [submitUrl, setSubmitUrl] = useState("");
   const [submitEmail, setSubmitEmail] = useState("");
+  // The API asks for an ID when the catalog's own id is generic.
+  const [needsRegistryId, setNeedsRegistryId] = useState(false);
+  const [submitRegistryId, setSubmitRegistryId] = useState("");
+  const registryIdRef = useRef<HTMLInputElement>(null);
   const [submitState, setSubmitState] = useState<SubmitState>("idle");
   const [submitPrUrl, setSubmitPrUrl] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -158,7 +163,10 @@ export function RegistryPage({
   // Same shape the API enforces. The registry writes to this address when a
   // catalog stops validating, so an entry without one is rejected at its gate.
   const isValidSubmitEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(submitEmail.trim());
-  const canSubmit = isValidSubmitUrl && isValidSubmitEmail;
+  const isValidSubmitRegistryId = isUsableRegistryId(submitRegistryId.trim());
+  const showRegistryIdError = submitRegistryId !== "" && !isValidSubmitRegistryId;
+  const canSubmit =
+    isValidSubmitUrl && isValidSubmitEmail && (!needsRegistryId || isValidSubmitRegistryId);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -260,6 +268,18 @@ export function RegistryPage({
     return () => window.clearTimeout(id);
   }, [mapState, searchQuery, page]);
 
+  // A failed submission that needs an ID puts the reader in that field.
+  useEffect(() => {
+    if (needsRegistryId && submitState === "error") registryIdRef.current?.focus();
+  }, [needsRegistryId, submitState]);
+
+  const handleSubmitUrlChange = (value: string) => {
+    setSubmitUrl(value);
+    // The ID belongs to the catalog at the old URL.
+    setNeedsRegistryId(false);
+    setSubmitRegistryId("");
+  };
+
   const handleSubmitCatalog = async () => {
     if (!canSubmit || submitState === "submitting") return;
 
@@ -273,12 +293,18 @@ export function RegistryPage({
         body: JSON.stringify({
           url: submitUrl.trim(),
           submitterEmail: submitEmail.trim(),
+          ...(needsRegistryId && { registryId: submitRegistryId.trim() }),
         }),
       });
 
       const data = await res.json();
 
       if (!res.ok) {
+        if (data.code === "generic_id") {
+          setNeedsRegistryId(true);
+          setSubmitState("error");
+          return;
+        }
         if (res.status === 409) {
           throw new Error(t("registry.submit.alreadyExistsError"));
         }
@@ -294,7 +320,7 @@ export function RegistryPage({
   };
 
   const handleResetSubmit = () => {
-    setSubmitUrl("");
+    handleSubmitUrlChange("");
     setSubmitEmail("");
     setSubmitState("idle");
     setSubmitPrUrl(null);
@@ -421,15 +447,15 @@ export function RegistryPage({
                     noValidate
                     aria-busy={submitState === "submitting"}
                     aria-describedby={submitError ? "registry-submit-error" : undefined}
-                    className="lg:w-auto w-full">
-                    <div className="flex flex-col lg:flex-row gap-2">
+                    className={`w-full ${needsRegistryId ? "lg:w-[560px]" : "lg:w-auto"}`}>
+                    <div className="flex flex-col lg:flex-row lg:flex-wrap gap-2">
                     <div className="flex-1 lg:min-w-[260px]">
                       <label htmlFor="registry-submit-url" className="sr-only">{t("registry.submit.urlLabel")}</label>
                       <input
                         id="registry-submit-url"
                         type="url"
                         value={submitUrl}
-                        onChange={(e) => setSubmitUrl(e.target.value)}
+                        onChange={(e) => handleSubmitUrlChange(e.target.value)}
                         placeholder={t("registry.submit.urlPlaceholder")}
                         required
                         aria-invalid={submitUrl !== "" && !isValidSubmitUrl}
@@ -463,6 +489,37 @@ export function RegistryPage({
                         <p id="registry-submit-email-error" className="text-small text-p-danger mt-1" role="alert">{t("registry.submit.emailError")}</p>
                       )}
                     </div>
+                    {needsRegistryId && (
+                      <>
+                        <div className="mt-2 lg:basis-full">
+                          <label htmlFor="registry-submit-id" className="text-body font-semibold text-p-ink">{t("registry.submit.idLabel")}</label>
+                          <p id="registry-submit-id-hint" className="text-small text-p-ink-2 mt-1">{t.rich("registry.submit.idHint", { m: monoChunk })}</p>
+                        </div>
+                        <div className="lg:flex-1 lg:min-w-[380px]">
+                          <input
+                            ref={registryIdRef}
+                            id="registry-submit-id"
+                            type="text"
+                            dir="ltr"
+                            value={submitRegistryId}
+                            onChange={(e) => setSubmitRegistryId(e.target.value)}
+                            autoCapitalize="none"
+                            autoComplete="off"
+                            spellCheck={false}
+                            required
+                            aria-describedby={`registry-submit-id-hint${showRegistryIdError ? " registry-submit-id-error" : ""}`}
+                            aria-invalid={showRegistryIdError}
+                            disabled={submitState === "submitting"}
+                            className={`w-full bg-p-bg border rounded-[var(--p-r-md)] px-4 py-2.5 text-body text-p-ink placeholder:text-p-ink-3 focus:outline-none transition-colors disabled:opacity-50 ${
+                              showRegistryIdError ? "border-p-danger" : "border-p-line focus:border-p-primary"
+                            }`}
+                          />
+                          {showRegistryIdError && (
+                            <p id="registry-submit-id-error" className="text-small text-p-danger mt-1" role="alert">{t.rich("registry.submit.idError", { m: monoChunk })}</p>
+                          )}
+                        </div>
+                      </>
+                    )}
                     <button
                       type="submit"
                       disabled={!canSubmit || submitState === "submitting"}

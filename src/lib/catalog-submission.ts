@@ -6,6 +6,32 @@ type FetchCatalog = (
 const CATALOG_FETCH_TIMEOUT_MS = 10_000;
 const MAX_REGISTRY_ID_LENGTH = 80;
 
+// STEM_RE and the generic IDs in scripts/validate_entries.py of
+// portolan-registry. That gate is the authority. This copy only tells the
+// submitter earlier.
+const REGISTRY_ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+const GENERIC_REGISTRY_IDS = new Set([
+  "api", "catalog", "catalogs", "collection", "collections", "data",
+  "dataset", "datasets", "default", "dev", "example", "geodata",
+  "geospatial", "home", "index", "latest", "main", "master", "my-catalog",
+  "prod", "production", "public", "root", "stac", "stac-catalog", "staging",
+  "test", "untitled", "v1", "v2", "v3",
+]);
+
+export function isGenericRegistryId(registryId: string): boolean {
+  return GENERIC_REGISTRY_IDS.has(registryId);
+}
+
+/** Whether an ID the submitter typed can name a registry entry as it is. */
+export function isUsableRegistryId(registryId: unknown): registryId is string {
+  return (
+    typeof registryId === "string" &&
+    registryId.length <= MAX_REGISTRY_ID_LENGTH &&
+    REGISTRY_ID_PATTERN.test(registryId) &&
+    !isGenericRegistryId(registryId)
+  );
+}
+
 export function registryIdFromCatalogId(catalogId: unknown): string {
   if (typeof catalogId !== "string") {
     throw new Error("The root catalog has no string id");
