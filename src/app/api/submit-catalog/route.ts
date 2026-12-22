@@ -28,6 +28,10 @@ interface SubmitRequest {
 // interpolated into YAML, and a newline in it would inject a second key.
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// The URL is interpolated into the same YAML. \s leaves out U+0085, which YAML
+// reads as a line break.
+const URL_PATTERN = /^[^\s\x85]+catalog\.json$/;
+
 async function getInstallationToken(): Promise<string> {
   if (!GITHUB_APP_ID || !GITHUB_INSTALLATION_ID || !GITHUB_PRIVATE_KEY) {
     throw new Error("GitHub App credentials not configured");
@@ -75,7 +79,7 @@ export async function POST(req: NextRequest) {
     const url = body.url?.trim();
     const submitterEmail = body.submitterEmail?.trim();
 
-    if (!url || !url.endsWith("catalog.json")) {
+    if (!url || !URL_PATTERN.test(url)) {
       return NextResponse.json(
         { error: "URL must end with catalog.json" },
         { status: 400 }

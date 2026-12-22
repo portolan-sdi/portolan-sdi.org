@@ -82,7 +82,7 @@ test("a typed registry id is refused, never repaired", () => {
   }
 });
 
-test("the submit route takes a typed id only for a generic catalog id", async (t) => {
+test("the submit route checks the url and takes a typed id only for a generic catalog id", async (t) => {
   const { privateKey } = generateKeyPairSync("rsa", {
     modulusLength: 2048,
     publicKeyEncoding: { type: "spki", format: "pem" },
@@ -109,14 +109,18 @@ test("the submit route takes a typed id only for a generic catalog id", async (t
   });
   t.mock.method(console, "error", () => {});
 
-  const submit = async (id: unknown, registryId?: unknown) => {
+  const submit = async (
+    id: unknown,
+    registryId?: unknown,
+    url = "https://example.org/catalog.json",
+  ) => {
     catalogId = id;
     requests = [];
     const response = await POST(
       new NextRequest("https://example.org/api/submit-catalog", {
         method: "POST",
         body: JSON.stringify({
-          url: "https://example.org/catalog.json",
+          url,
           submitterEmail: "a@example.org",
           registryId,
         }),
@@ -140,4 +144,10 @@ test("the submit route takes a typed id only for a generic catalog id", async (t
   assert.equal((await submit("catalog", "taken")).status, 409);
   assert.equal((await submit("catalog", "madrid")).file, "madrid.yaml");
   assert.equal((await submit("own-id", "madrid")).file, "own-id.yaml");
+
+  for (const gap of ["\n", "\r", "\t", " ", "\u0085", "\u2028"]) {
+    const url = `https://example.org/a${gap}deprecated:${gap}x/catalog.json`;
+    assert.equal((await submit("own-id", undefined, url)).status, 400, JSON.stringify(gap));
+    assert.deepEqual(requests, [], "no outgoing request");
+  }
 });
