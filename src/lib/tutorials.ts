@@ -20,6 +20,14 @@ export type Tutorial = Article & { author?: never; authorUrl?: never };
 
 /** Newest first. The index renders this order as written. */
 export const TUTORIALS: Tutorial[] = [
+  {
+    slug: "agent-catalog-evaluation",
+    title: "Grading a catalog of Colombia’s ecosystems",
+    subtitle: "How a published catalog went from a D to a B",
+    date: "2026-12-09",
+    summary:
+      "See what the catalog grader found in a published Portolan catalog and how the revised examples help you read the data with DuckDB and GeoPandas.",
+  },
   // The body mirrors a portolan-cli example. See src/lib/cli-tutorials.ts.
   {
     slug: "philadelphia-housing",

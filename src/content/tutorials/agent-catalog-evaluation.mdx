@@ -1,0 +1,115 @@
+import { PostFigure } from "@/components/blog/post-figure";
+
+I published a Portolan catalog of Colombia’s ecosystems on Source Cooperative. It passed validation, but when the catalog grader tried the seven examples in my documentation, only one returned a result.
+
+The one that worked confirmed that the dataset contains 460,350 polygons across 28 ecosystem classes. If you wanted to open those polygons in GeoPandas, though, the example assumed you already had a file that I hadn’t told you how to download.
+
+## What’s `catalog-grader`?
+
+`catalog-grader` is one of the [Portolan agent skills](https://github.com/portolan-sdi/portolan-skills). It helps you check whether someone who finds your catalog in the Portolan registry can use the data as you describe it.
+
+The grader looks for missing information and broken links, runs the queries in your guides, and compares claims in the documentation with the published data. For example, if your README says the map contains 28 ecosystem classes, the grader can check that count against the GeoParquet file. It flags claims it can’t verify and suggests a fix for each problem it finds.
+
+## What the grader found
+
+I built the catalog from the 2024 map of Colombia’s continental, coastal, and marine ecosystems. Colombia’s Institute of Hydrology, Meteorology and Environmental Studies (IDEAM) publishes the map at a scale of 1: 100,000.
+
+I gave Codex the URL of the [ecosystems collection](https://source.coop/rodreras/mec-colombia-100k-2024/ecosistemas) and asked it to run the [catalog grader skill](https://github.com/portolan-sdi/portolan-skills/blob/main/skills/catalog-grader/SKILL.md).
+
+<PostFigure
+  n={1}
+  src="/img/tutorials/colombia-grader-prompt.webp"
+  ratio="1780 / 141"
+  alt="The $catalog-grader prompt in Codex includes the public URL of the ecosistemas collection."
+  caption="Codex checks both the collection and its parent catalog."
+/>
+
+The catalog earned a D overall. All 52 columns had descriptions, and the map legends matched the values in the data. The lowest grade was for data access.
+
+<PostFigure
+  n={2}
+  src="/img/tutorials/colombia-grader-grade.webp"
+  ratio="1850 / 498"
+  alt="The first review gives data access a D, maintenance a C, organization an A, and the other five areas a B."
+  caption="The catalog passed Portolan validation, but the grader had trouble running the examples."
+/>
+
+The grader saved a report in `report.md`, and it explained why the GeoPandas example failed. The five SQL examples were harder to diagnose. The grader could read the public GeoParquet file, but it got no result from those queries. The report left the cause open.
+
+Two links also failed because the catalog README repeated the repository name in the collection URL, and the link to IDEAM’s original map returned a 404.
+
+<PostFigure
+  n={3}
+  src="/img/tutorials/colombia-grader-priorities.webp"
+  ratio="1810 / 360"
+  alt="Codex lists the query examples, missing PDF, broken README link, thumbnail, and repository information in order of priority."
+  caption="The grader recommended starting with the examples. It also confirmed the polygon count and checked all three map legends."
+/>
+
+## What changed in the DuckDB queries
+
+Here are two of the queries that gave the grader no result. The first counts polygons and adds up their area in hectares for each ecosystem type. The second counts polygons for each combination of `ecos_sintesis` and `gra_trans`.
+
+```sql
+SELECT tipo_ecos, count(*) AS poligonos, round(sum(area_ha), 2) AS hectareas
+FROM read_parquet('ecosistemas/mec.parquet')
+GROUP BY tipo_ecos
+ORDER BY poligonos DESC;
+
+SELECT ecos_sintesis, gra_trans, count(*) AS poligonos
+FROM read_parquet('ecosistemas/mec.parquet')
+GROUP BY ecos_sintesis, gra_trans
+ORDER BY poligonos DESC;
+```
+
+Both queries assume you have a copy of `ecosistemas/mec.parquet` in your working directory. I changed the path in `read_parquet` so DuckDB can read the file directly from Source Cooperative. The calculations stayed the same.
+
+```sql
+SELECT tipo_ecos, count(*) AS poligonos, round(sum(area_ha), 2) AS hectareas
+FROM read_parquet(
+  'https://data.source.coop/rodreras/mec-colombia-100k-2024/ecosistemas/mec.parquet'
+)
+GROUP BY tipo_ecos
+ORDER BY poligonos DESC;
+
+SELECT ecos_sintesis, gra_trans, count(*) AS poligonos
+FROM read_parquet(
+  'https://data.source.coop/rodreras/mec-colombia-100k-2024/ecosistemas/mec.parquet'
+)
+GROUP BY ecos_sintesis, gra_trans
+ORDER BY poligonos DESC;
+```
+
+## What changed for readers
+
+On the first run, only one of the seven examples worked. By the third run, **all seven passed**. The grader ran all six SQL queries against the public file and confirmed that the GeoPandas example could download and open it from an empty directory.
+
+<PostFigure
+  n={4}
+  src="/img/tutorials/colombia-grader-run-c.webp"
+  ratio="1910 / 375"
+  alt="Codex reports that all seven examples passed in run C. Documentation, data access, visuals, and organization each earned an A."
+  caption="The overall grade rose from D to B on the second run. On the third run, documentation improved from B to A and the overall grade stayed at B."
+/>
+
+The grade for data access rose from **D to A**. I also made three changes outside the SQL examples.
+
+- **Documentation (B to A).** I updated the GeoPandas example so you can start in an empty directory. The first time you run it, it downloads the 1.17 GB file and loads the data into memory. Subsequent runs reuse the local file.
+- **Maintenance (C to B).** I fixed the collection link in the README and restored the missing PDF. The grader could follow both links after the update.
+- **Map preview (B to A).** The national map was hard to read in a small portrait thumbnail. I replaced it with a landscape view of the Santa Marta region. At that size, you can distinguish the coastal wetlands from the mountain ecosystems.
+
+## What’s still missing
+
+I wanted to see how much I could improve the catalog with a few small changes, so I left the repository and continuous integration (CI) setup for later. By the third run, all seven examples worked, but the catalog still earned a B.
+
+To earn an A, I’d need to link to the public repository that contains the code I use to build the catalog and to its issue tracker. That would give readers a place to report problems. The grader would also need to verify that CI validates proposed changes and regularly tests the examples and claims against the published data.
+
+The catalog earned an A in four of the eight areas. With the other four at B, I’d need to bring at least one more area up to an A to meet the threshold in the [grading rubric](https://github.com/portolan-sdi/portolan-skills/blob/main/skills/catalog-grader/reference/rubric.md).
+
+## Before you submit your catalog to the registry
+
+Make the [catalog grader skill](https://github.com/portolan-sdi/portolan-skills/blob/main/skills/catalog-grader/SKILL.md) part of your publishing process. As soon as your catalog is online, give your agent the URL of the root `catalog.json` file and ask it to run the skill. Review the findings, make the recommended changes that apply to your catalog, and run the grader again before you submit it to the Portolan registry.
+
+That final check helps keep the quality of catalogs in the registry high. In my case, it confirmed that readers could run all seven examples using the files I’d published.
+
+To see the result, [browse the Colombia ecosystems catalog](https://source.coop/rodreras/mec-colombia-100k-2024) or [open its `catalog.json` file](https://data.source.coop/rodreras/mec-colombia-100k-2024/catalog.json). You can also [try the GeoPandas example in the Spanish collection guide](https://source.coop/rodreras/mec-colombia-100k-2024/ecosistemas#user-content-inicio-rpido-con-geopandas).
