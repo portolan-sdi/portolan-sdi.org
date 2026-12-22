@@ -26,10 +26,10 @@ interface SubmitRequest {
 // stale when its catalog.json cannot be fetched, and any address inside it is
 // then out of reach. Rejecting whitespace matters beyond shape: this value is
 // interpolated into YAML, and a newline in it would inject a second key.
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// \s leaves out U+0085, which YAML reads as a line break.
+const EMAIL_PATTERN = /^[^\s\x85@]+@[^\s\x85@]+\.[^\s\x85@]+$/;
 
-// The URL is interpolated into the same YAML. \s leaves out U+0085, which YAML
-// reads as a line break.
+// The URL is interpolated into the same YAML.
 const URL_PATTERN = /^[^\s\x85]+catalog\.json$/;
 
 async function getInstallationToken(): Promise<string> {

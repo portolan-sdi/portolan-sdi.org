@@ -113,6 +113,7 @@ test("the submit route checks the url and takes a typed id only for a generic ca
     id: unknown,
     registryId?: unknown,
     url = "https://example.org/catalog.json",
+    submitterEmail = "a@example.org",
   ) => {
     catalogId = id;
     requests = [];
@@ -121,7 +122,7 @@ test("the submit route checks the url and takes a typed id only for a generic ca
         method: "POST",
         body: JSON.stringify({
           url,
-          submitterEmail: "a@example.org",
+          submitterEmail,
           registryId,
         }),
       }),
@@ -148,6 +149,10 @@ test("the submit route checks the url and takes a typed id only for a generic ca
   for (const gap of ["\n", "\r", "\t", " ", "\u0085", "\u2028"]) {
     const url = `https://example.org/a${gap}deprecated:${gap}x/catalog.json`;
     assert.equal((await submit("own-id", undefined, url)).status, 400, JSON.stringify(gap));
+    assert.deepEqual(requests, [], "no outgoing request");
+
+    const email = `a@example.org${gap}url:`;
+    assert.equal((await submit("own-id", undefined, undefined, email)).status, 400, JSON.stringify(gap));
     assert.deepEqual(requests, [], "no outgoing request");
   }
 });
