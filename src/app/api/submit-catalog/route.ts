@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { SignJWT } from "jose";
 import { createPrivateKey } from "crypto";
 import {
+  isGenericRegistryId,
+  isUsableRegistryId,
   registryEntryExists,
   registryIdFromCatalog,
 } from "@/lib/catalog-submission";
@@ -16,6 +18,8 @@ const REPO_NAME = "portolan-registry";
 interface SubmitRequest {
   url: string;
   submitterEmail: string;
+  /** Read only when the catalog's own id is generic. */
+  registryId?: unknown;
 }
 
 // The registry requires an address on every entry, because a catalog goes
@@ -93,6 +97,15 @@ export async function POST(req: NextRequest) {
     } catch (err) {
       console.error("Catalog identity error:", err);
       return NextResponse.json({}, { status: 422 });
+    }
+
+    // The ID becomes a path, a branch name, and a file name, so a bad one is
+    // refused, never repaired. The code tells the form to ask for an ID.
+    if (isGenericRegistryId(slug)) {
+      if (!isUsableRegistryId(body.registryId)) {
+        return NextResponse.json({ code: "generic_id" }, { status: 422 });
+      }
+      slug = body.registryId;
     }
 
     let token: string;
