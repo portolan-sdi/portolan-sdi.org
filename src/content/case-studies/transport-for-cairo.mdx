@@ -1,0 +1,75 @@
+import { PostFigure } from "@/components/blog/post-figure";
+
+_By Abdelrahman Melegy and Hazem Fahmi, [Transport for Cairo](https://transportforcairo.com/)_
+
+Transport for Cairo (TfC) is a small advisory practice that maps and studies public transport in African and Middle Eastern cities, much of it the informal minibuses and shared taxis that most people ride but that rarely appear in official data. We collect this data in the field, turn it into GTFS feeds and GIS layers, and publish it openly so that city agencies, researchers and students can use it.
+
+[Our open data portal](https://data.transportforcairo.com/) holds 45 datasets, including 5 GTFS feeds, from Greater Cairo, Alexandria, Port Said, Lusaka, Kampala and Greater Accra, with the maps and stories we built from them.
+
+<PostFigure
+  n={1}
+  plain
+  src="/img/case-studies/transport-for-cairo-home.webp"
+  href="https://data.transportforcairo.com/"
+  ratio="1279 / 720"
+  alt="The home page of the Transport for Cairo open data portal: the heading Data for communities over a dark blue map of the Cairo network, a search box, a list of five GTFS feeds and, below, cards for Greater Cairo, Lusaka, Greater Accra and Alexandria with their route maps."
+  caption="The home page of the portal, with the GTFS feeds on top and the data browsed by place."
+/>
+
+## The challenge
+
+Until December 2026 the portal ran on GeoNode, on a server of its own in the cloud. The server cost about USD 70 a month, a real expense for a team of our size, and it needed regular care: updates, restarts, disk space and memory. Large downloads could fail when the server ran out of memory, and every upgrade of GeoNode was a project in itself.
+
+The data, meanwhile, changes rarely. Most datasets are published once, at the end of a project, and rarely change after that. We were paying for a server and its upkeep to serve what are, in the end, files.
+
+## The approach
+
+We rebuilt the portal as a [Portolan](https://portolan-sdi.org/) catalog. Each dataset is now plain files in cloud storage, behind a content delivery network:
+
+- **GeoParquet** for the data, so that QGIS, Python, R and DuckDB read each dataset straight from its link
+- **PMTiles** for the maps on the portal and in our stories
+- **A STAC catalogue** that lists every dataset with its description, licence, columns and processing notes
+- **GTFS zips** for the feeds, and zipped GeoPackage and GeoJSON copies for people who work offline
+
+The Portolan CLI builds and checks the catalog. A small static website reads it to show each dataset with its map, legend and download links, and a STAC browser lets anyone explore the catalog itself.
+
+<PostFigure
+  n={2}
+  plain
+  src="/img/case-studies/transport-for-cairo-dataset.webp"
+  href="https://data.transportforcairo.com/data/cairo/public-transport-commercial-speeds/"
+  ratio="1120 / 610"
+  alt="A dataset page of the portal: Public Transport Commercial Speeds in Cairo, with a summary, a map of Greater Cairo with road segments coloured from red for slow to green for fast, a legend of speed classes, and a download panel offering a zipped GeoPackage, GeoParquet and zipped GeoJSON."
+  caption="A dataset page: the summary, a map drawn from PMTiles with its legend, and the downloads, GeoPackage first. Basemap © OpenFreeMap, OpenMapTiles, OpenStreetMap contributors."
+/>
+
+We moved everything the old portal had: the datasets, their styles, the web maps and the GeoStories. The links that people and other sites had used for years still work. Old GeoNode addresses for datasets, maps and stories lead to the new pages, and the GTFS download links still return the original files.
+
+To keep publishing simple for our team, we added a small upload page behind our Microsoft sign-in. A colleague adds or updates a dataset, its map style or a story there, and a build in the cloud updates the catalog and the website about ten minutes later. Nobody needs to run a command or keep a machine running.
+
+<PostFigure
+  n={3}
+  plain
+  src="/img/case-studies/transport-for-cairo-story-map.webp"
+  href="https://data.transportforcairo.com/stories/mapping-lusaka-public-transport/"
+  ratio="712 / 420"
+  alt="A map of Lusaka from one of the portal's stories: bus routes in dark blue and bus terminals as orange dots over a light basemap, with a legend in the top left corner."
+  caption="Bus routes and terminals in Lusaka, one of the maps in the story Mapping Lusaka's Public Transport. Basemap © OpenFreeMap, OpenMapTiles, OpenStreetMap contributors."
+/>
+
+## The catalog
+
+- [Transport for Cairo open data](https://data.transportforcairo.com/catalog/catalog.json), also in the [STAC browser](https://data.transportforcairo.com/explore/)
+
+## The result
+
+- **Cost.** Running the portal dropped from about USD 70 a month for the server to a few dollars a month for storage and delivery.
+- **Upkeep.** There is no server to patch, restart or upgrade. The portal stays online without our attention.
+- **Access.** Every dataset can be downloaded, or read directly from its link in QGIS, Python or DuckDB, without going through the portal.
+- **Publishing.** Colleagues without a technical background add and update datasets and stories from a web page.
+
+We think the same set-up suits many organisations like ours: city agencies, research groups and small teams with valuable data and limited IT capacity.
+
+## What comes next
+
+We plan to add more of the data from our past projects, and to submit the catalog to the [Portolan registry](https://www.portolan-sdi.org/registry) so that it is easier to find.
