@@ -1,0 +1,93 @@
+import { TryStep } from "@/components/blog/try-step";
+import { PostCta } from "@/components/blog/post-cta";
+
+export const BASE = "https://data.source.coop/nlebovits/phl-housing-demo";
+
+In this tutorial, we look inside a real Portolan catalog.
+You don't install anything.
+Each step loads one real file from the catalog, and you look at what comes back.
+
+The catalog holds housing and land use data for Philadelphia.
+It is a folder of files on [Source Cooperative](https://source.coop/nlebovits/phl-housing-demo).
+There is no server and no database behind it.
+
+At the end, you will know how a catalog is built, where its data is, and how a person or an agent learns to use it.
+
+## 1. Open the catalog
+
+A catalog starts with one file, `catalog.json`.
+It is the only address you need.
+
+<TryStep
+  kind="json"
+  src={`${BASE}/catalog.json`}
+  keys={["type", "title", "stac_extensions", "links"]}
+  action="Open catalog.json"
+  notice={<>Notice the <code className="font-mono">child</code> links. Each one points to a collection, which is one dataset. The catalog itself holds no data, only links.</>}
+/>
+
+The file is [STAC](https://stacspec.org/), a common format for describing geospatial data.
+The `stac_extensions` line names the Portolan version that the catalog follows.
+
+## 2. Open one collection
+
+Follow the first `child` link to Affordable Housing Production.
+
+<TryStep
+  kind="json"
+  src={`${BASE}/affordable_housing/collection.json`}
+  keys={["title", "description", "license", "providers", "extent", "assets"]}
+  action="Open the collection"
+  notice={<>Find the asset with the role <code className="font-mono">data</code>. Its <code className="font-mono">href</code> is the GeoParquet file with the real rows. The <code className="font-mono">visual</code> asset is a PMTiles file for maps.</>}
+/>
+
+A collection tells you what the data is, who made it, where and when it applies, and where the files are.
+The files sit next to the collection in the same folder.
+
+## 3. Read the notes for agents
+
+Every Portolan collection has an `AGENTS.md` file.
+It tells an agent, or a person, how to use the data without mistakes.
+
+<TryStep
+  kind="text"
+  src={`${BASE}/affordable_housing/AGENTS.md`}
+  lines={42}
+  action="Open AGENTS.md"
+  notice={<>Find the trap. One <code className="font-mono">project_type</code> value can hold several types joined with a semicolon, such as <code className="font-mono">Rental;Special Needs</code>. If you count the raw values, you count too few rental projects.</>}
+/>
+
+Nothing in the file name or the columns shows this trap.
+The publisher wrote it down once, and now every reader gets it.
+
+## 4. See the data on a map
+
+The PMTiles file draws the projects on a map.
+Here, the Portolan tile service serves it with the collection's own style.
+
+<TryStep
+  kind="map"
+  style="https://tiles.portolan-sdi.org/styles/phl-housing-demo/affordable_housing/default.json"
+  bounds={[-75.249, 39.9, -74.982, 40.122]}
+  action="Show the map"
+  notice="Each dot is one affordable housing project. The color shows its project type. The combined types have their own colors, the same trap that AGENTS.md describes."
+/>
+
+## What you did
+
+You started from one address and found everything else through links:
+
+1. `catalog.json` listed the datasets.
+2. `collection.json` described one dataset and pointed to its files.
+3. `AGENTS.md` told you how to use the data correctly.
+4. The PMTiles file showed the data on a map.
+
+Any Portolan catalog has the same shape.
+Pick another catalog in the [registry](/registry) and try the same steps.
+
+## Next steps
+
+To make a catalog of your own, follow the Philadelphia tutorial.
+It builds a smaller copy of this catalog with the Portolan CLI.
+
+<PostCta href="/tutorials/philadelphia-housing" label="Publish your first catalog" track="ten-minutes-philadelphia" />
